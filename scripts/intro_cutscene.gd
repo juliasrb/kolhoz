@@ -156,7 +156,7 @@ func _play_wood_step() -> void:
 		_sfx.call("play_footstep", "wood", false)
 
 
-func _show_thought(title: String, message: String, auto_hold_seconds: float, speak_voice: bool = true) -> void:
+func _show_thought(title: String, message: String, post_vo_hold: float, vo_id: String = "") -> void:
 	if _skip_requested:
 		return
 
@@ -167,38 +167,41 @@ func _show_thought(title: String, message: String, auto_hold_seconds: float, spe
 	thought_panel.visible = true
 	thought_panel.modulate.a = 1.0
 
+	var vo_dur := 0.0
+	if vo_id != "" and _sfx and _sfx.has_method("play_vo"):
+		vo_dur = float(_sfx.call("play_vo", vo_id))
+
 	_is_typing = true
 	_advance_requested = false
 
-	var plain := thought_label.get_parsed_text()
 	var total_chars := thought_label.get_total_character_count()
-	var chars_per_sec := 34.0
+	var chars_per_sec := 32.0
+	if vo_dur > 0.4:
+		chars_per_sec = clampf(float(total_chars) / (vo_dur * 0.90), 14.0, 42.0)
 	var shown := 0.0
-	var last_spoken_idx := -4
 
 	while _is_typing and not _skip_requested:
 		await get_tree().process_frame
 		shown += get_process_delta_time() * chars_per_sec
 		var count := int(shown)
 		thought_label.visible_characters = count
-		if speak_voice and _sfx and count - last_spoken_idx >= 3 and count < plain.length():
-			var ch := plain[count]
-			if ch != " " and ch != "«" and ch != "»" and ch != "." and ch != ",":
-				last_spoken_idx = count
-				_sfx.call("play_voice", "misha")
 		if count >= total_chars:
 			_is_typing = false
-
-	if _sfx and _sfx.has_method("stop_voice"):
-		_sfx.call("stop_voice")
 
 	thought_label.visible_characters = -1
 	continue_label.visible = true
 
+	# Wait until real voiceover finishes speaking + comfortable reading pause, unless user clicks next
+	while _sfx and _sfx.has_method("is_vo_playing") and bool(_sfx.call("is_vo_playing")) and not _advance_requested and not _skip_requested:
+		await get_tree().process_frame
+
 	var waited := 0.0
-	while waited < auto_hold_seconds and not _advance_requested and not _skip_requested:
+	while waited < post_vo_hold and not _advance_requested and not _skip_requested:
 		await get_tree().process_frame
 		waited += get_process_delta_time()
+
+	if _sfx and _sfx.has_method("stop_voice"):
+		_sfx.call("stop_voice")
 
 
 func _hide_thought() -> void:
@@ -208,7 +211,6 @@ func _hide_thought() -> void:
 func _run_cutscene() -> void:
 	await _wait_seconds(0.8)
 
-	# Step 1: Misha wakes up, sits up in bed
 	if not _skip_requested:
 		_active_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 		_active_tween.tween_property(torso_pivot, "rotation:x", deg_to_rad(4.0), 1.2)
@@ -219,7 +221,6 @@ func _run_cutscene() -> void:
 		_active_tween.tween_property(blanket, "position:z", -0.55, 1.0)
 		await _wait_seconds(1.25)
 
-	# Step 2: Swings legs over the edge of the bed and stands up on the wooden floor (with wood footsteps!)
 	if not _skip_requested:
 		_active_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		_active_tween.tween_property(boy, "rotation:y", deg_to_rad(-90.0), 0.75)
@@ -241,16 +242,15 @@ func _run_cutscene() -> void:
 		await _wait_seconds(0.45)
 		_play_wood_step()
 
-	# Step 3: Thought 1
+	# Thought 1 (spoken in Russian!)
 	await _show_thought(
 		"💭 Мысли Миши",
 		"«Надо бы поиграть в телефон»",
-		2.8,
-		true
+		1.4,
+		"intro_misha_1"
 	)
 	_hide_thought()
 
-	# Step 4: Misha picks up phone — broken!
 	if not _skip_requested:
 		_tween_camera_local(Vector3(0.28, 1.38, 0.62), Vector3(-0.72, 1.08, 0.02), 0.8, 46.0)
 		_active_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
@@ -292,12 +292,11 @@ func _run_cutscene() -> void:
 		await _show_thought(
 			"📵 Телефон Миши",
 			"[i]Экран покрыт трещинами, мигнул и погас — телефон совсем не работает, сломался.[/i]",
-			2.4,
-			false
+			2.2,
+			""
 		)
 		_hide_thought()
 
-	# Step 5: Misha throws broken phone out the open window
 	if not _skip_requested:
 		_tween_camera_local(Vector3(-1.55, 1.55, -1.20), Vector3(1.85, 1.22, -0.10), 0.55, 58.0)
 		_active_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
@@ -323,12 +322,12 @@ func _run_cutscene() -> void:
 	else:
 		_launch_phone_out_window()
 
-	# Step 6: Thought 2
+	# Thought 2 (spoken in Russian!)
 	await _show_thought(
 		"💭 Мысли Миши",
 		"«Как бы заработать на новый телефон? Он стоит всего 100 рублей. Надо бы на какую-то работу устроиться. Пойду спрошу у дяди Вани»",
-		6.5,
-		true
+		1.8,
+		"intro_misha_2"
 	)
 	_hide_thought()
 
