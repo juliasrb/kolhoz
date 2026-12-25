@@ -8,6 +8,7 @@ extends CharacterBody3D
 
 var controls_enabled: bool = true
 var in_water: bool = false
+var in_boat: bool = false
 var water_surface_y: float = -0.10
 var has_new_phone: bool = false
 
@@ -16,7 +17,14 @@ var _last_bob_step: int = 0
 var _water_step_timer: float = 0.0
 var _base_neck_y: float = 1.6
 var _held_phone_node: Node3D = null
+var _held_wheat_node: Node3D = null
 var _sfx: Node = null
+
+var _shadow_rig: Node3D = null
+var _sh_arm_l: Node3D = null
+var _sh_arm_r: Node3D = null
+var _sh_leg_l: Node3D = null
+var _sh_leg_r: Node3D = null
 
 @onready var neck: Node3D = $Neck
 @onready var camera: Camera3D = $Neck/Camera3D
@@ -24,11 +32,56 @@ var _sfx: Node = null
 
 
 func _ready() -> void:
+	# Hide default pill mesh and build a realistic articulated human shadow-only rig!
 	body_mesh.visible = false
 	_base_neck_y = neck.position.y
 	_sfx = get_parent().get_node_or_null("SFX")
+	_create_player_shadow_rig()
 	_create_held_phone_visual()
+	_create_held_wheat_visual()
 	set_controls_enabled(controls_enabled)
+
+
+func _add_shadow_part(parent: Node3D, r: float, h: float, pos: Vector3) -> MeshInstance3D:
+	var mi := MeshInstance3D.new()
+	mi.position = pos
+	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_SHADOWS_ONLY
+	var cap := CapsuleMesh.new()
+	cap.radius = r
+	cap.height = h
+	mi.mesh = cap
+	parent.add_child(mi)
+	return mi
+
+
+func _create_player_shadow_rig() -> void:
+	_shadow_rig = Node3D.new()
+	_shadow_rig.name = "PlayerShadowRig"
+	add_child(_shadow_rig)
+
+	# Head & Torso shadow casters (invisible to first-person camera, cast crisp 3D human shadow!)
+	_add_shadow_part(_shadow_rig, 0.14, 0.30, Vector3(0.0, 1.56, 0.0))
+	_add_shadow_part(_shadow_rig, 0.17, 0.62, Vector3(0.0, 1.12, 0.0))
+
+	_sh_arm_l = Node3D.new()
+	_sh_arm_l.position = Vector3(-0.23, 1.36, 0.0)
+	_shadow_rig.add_child(_sh_arm_l)
+	_add_shadow_part(_sh_arm_l, 0.055, 0.52, Vector3(0.0, -0.22, 0.0))
+
+	_sh_arm_r = Node3D.new()
+	_sh_arm_r.position = Vector3(0.23, 1.36, 0.0)
+	_shadow_rig.add_child(_sh_arm_r)
+	_add_shadow_part(_sh_arm_r, 0.055, 0.52, Vector3(0.0, -0.22, 0.0))
+
+	_sh_leg_l = Node3D.new()
+	_sh_leg_l.position = Vector3(-0.10, 0.84, 0.0)
+	_shadow_rig.add_child(_sh_leg_l)
+	_add_shadow_part(_sh_leg_l, 0.072, 0.84, Vector3(0.0, -0.40, 0.0))
+
+	_sh_leg_r = Node3D.new()
+	_sh_leg_r.position = Vector3(0.10, 0.84, 0.0)
+	_shadow_rig.add_child(_sh_leg_r)
+	_add_shadow_part(_sh_leg_r, 0.072, 0.84, Vector3(0.0, -0.40, 0.0))
 
 
 func _create_held_phone_visual() -> void:
@@ -64,15 +117,81 @@ func _create_held_phone_visual() -> void:
 	_held_phone_node.add_child(scr_mi)
 
 
+func _create_held_wheat_visual() -> void:
+	_held_wheat_node = Node3D.new()
+	_held_wheat_node.name = "HeldWheatStack"
+	_held_wheat_node.position = Vector3(-0.27, -0.26, -0.42)
+	_held_wheat_node.rotation_degrees = Vector3(22.0, 16.0, -14.0)
+	_held_wheat_node.visible = false
+	camera.add_child(_held_wheat_node)
+
+	var gold_mat := StandardMaterial3D.new()
+	gold_mat.albedo_color = Color(0.95, 0.79, 0.22)
+	gold_mat.roughness = 0.72
+
+	var band_mat := StandardMaterial3D.new()
+	band_mat.albedo_color = Color(0.80, 0.20, 0.16)
+
+	var stalks := MeshInstance3D.new()
+	var cm := CylinderMesh.new()
+	cm.top_radius = 0.075
+	cm.bottom_radius = 0.095
+	cm.height = 0.34
+	cm.material = gold_mat
+	stalks.mesh = cm
+	_held_wheat_node.add_child(stalks)
+
+	var ribbon := MeshInstance3D.new()
+	var rm := CylinderMesh.new()
+	rm.top_radius = 0.082
+	rm.bottom_radius = 0.082
+	rm.height = 0.04
+	rm.material = band_mat
+	ribbon.mesh = rm
+	_held_wheat_node.add_child(ribbon)
+
+
 func equip_new_phone() -> void:
 	has_new_phone = true
 	if _held_phone_node:
 		_held_phone_node.visible = true
 
 
+func set_phone_in_hand_visible(vis: bool) -> void:
+	if _held_phone_node:
+		_held_phone_node.visible = vis
+
+
+func set_carrying_wheat(carrying: bool) -> void:
+	if _held_wheat_node:
+		_held_wheat_node.visible = carrying
+
+
+func enter_boat() -> void:
+	in_boat = true
+	velocity = Vector3.ZERO
+	neck.position.y = 1.15
+	if _shadow_rig:
+		_sh_leg_l.rotation.x = deg_to_rad(75.0)
+		_sh_leg_r.rotation.x = deg_to_rad(75.0)
+
+
+func exit_boat(exit_world_pos: Vector3) -> void:
+	in_boat = false
+	in_water = false
+	velocity = Vector3.ZERO
+	global_position = exit_world_pos
+	neck.position.y = _base_neck_y
+	if _shadow_rig:
+		_sh_leg_l.rotation.x = 0.0
+		_sh_leg_r.rotation.x = 0.0
+
+
 func set_controls_enabled(enabled: bool) -> void:
 	controls_enabled = enabled
 	set_physics_process(enabled)
+	if _shadow_rig:
+		_shadow_rig.visible = enabled
 	if enabled:
 		camera.make_current()
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -81,6 +200,8 @@ func set_controls_enabled(enabled: bool) -> void:
 
 
 func enter_water(surface_y: float) -> void:
+	if in_boat:
+		return
 	in_water = true
 	water_surface_y = surface_y
 	if velocity.y < -2.0:
@@ -92,12 +213,14 @@ func exit_water() -> void:
 
 
 func is_camera_underwater() -> bool:
-	return in_water and camera.global_position.y < water_surface_y
+	return (not in_boat) and in_water and camera.global_position.y < water_surface_y
 
 
 func look_in_direction(yaw_radians: float, pitch_radians: float = 0.0) -> void:
 	neck.rotation.y = yaw_radians
 	camera.rotation.x = clampf(pitch_radians, deg_to_rad(-80.0), deg_to_rad(80.0))
+	if _shadow_rig:
+		_shadow_rig.rotation.y = yaw_radians
 
 
 func _detect_floor_surface() -> String:
@@ -113,7 +236,6 @@ func _detect_floor_surface() -> String:
 					return "dirt"
 				obj = obj.get_parent()
 
-	# Check dirt road & garden path zones by world coordinates
 	var p := global_position
 	if absf(p.z - (-20.5)) < 2.8 or (absf(p.x - 26.5) < 2.5 and p.z > -24.0 and p.z < 20.0):
 		return "dirt"
@@ -149,10 +271,12 @@ func _unhandled_input(event: InputEvent) -> void:
 		neck.rotate_y(-event.relative.x * mouse_sensitivity)
 		camera.rotate_x(-event.relative.y * mouse_sensitivity)
 		camera.rotation.x = clampf(camera.rotation.x, deg_to_rad(-80.0), deg_to_rad(80.0))
+		if _shadow_rig:
+			_shadow_rig.rotation.y = neck.rotation.y
 
 
 func _physics_process(delta: float) -> void:
-	if not controls_enabled:
+	if not controls_enabled or in_boat:
 		return
 
 	var submerge_depth := water_surface_y - global_position.y
@@ -191,11 +315,9 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-	# Landing thud on touching floor from a jump
 	if not was_on_floor and is_on_floor() and not actively_in_water:
 		_emit_step(_detect_floor_surface(), true)
 
-	# Realistic walking head-bob & stride-synchronized surface footsteps
 	var horiz_speed := Vector2(velocity.x, velocity.z).length()
 	if actively_in_water and horiz_speed > 0.45:
 		_water_step_timer += delta
@@ -213,5 +335,17 @@ func _physics_process(delta: float) -> void:
 	else:
 		neck.position.y = lerpf(neck.position.y, _base_neck_y, delta * 10.0)
 
+	# Animate Misha's 3D ground shadow arms & legs while walking/running!
+	if _shadow_rig:
+		_shadow_rig.rotation.y = neck.rotation.y
+		var swing_amp := clampf(horiz_speed / move_speed, 0.0, 1.35) * deg_to_rad(28.0)
+		var sw := sin(_bob_time) * swing_amp
+		_sh_arm_l.rotation.x = sw
+		_sh_arm_r.rotation.x = -sw
+		_sh_leg_l.rotation.x = -sw
+		_sh_leg_r.rotation.x = sw
+
 	if _held_phone_node and _held_phone_node.visible:
 		_held_phone_node.position.y = -0.24 + sin(_bob_time * 0.5) * 0.008
+	if _held_wheat_node and _held_wheat_node.visible:
+		_held_wheat_node.position.y = -0.26 + cos(_bob_time * 0.5) * 0.008

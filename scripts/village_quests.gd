@@ -6,6 +6,9 @@ extends Node
 @export var shop_path: NodePath
 @export var garden_path: NodePath
 @export var pond_path: NodePath
+@export var treehouse_path: NodePath
+@export var friends_group_path: NodePath
+@export var friends_cutscene_path: NodePath
 @export var hud_path: NodePath
 @export var intro_cutscene_path: NodePath
 @export var sfx_path: NodePath
@@ -24,6 +27,7 @@ var garden_watered: bool = false
 var wheat_picked: bool = false
 var lena_paid: bool = false
 var phone_bought: bool = false
+var phone_placed_on_desk: bool = false
 var celebration_shown: bool = false
 
 var gameplay_active: bool = false
@@ -54,7 +58,17 @@ var _fish_data: Array[Dictionary] = []
 @onready var garden: Node3D = get_node(garden_path)
 @onready var pond: Node3D = get_node(pond_path)
 @onready var water_area: Area3D = pond.get_node("WaterZone")
+@onready var rowboat: StaticBody3D = pond.get_node("WoodenRowboat")
 @onready var fish_school: Node3D = pond.get_node_or_null("FishSchool")
+
+@onready var treehouse: Node3D = get_node(treehouse_path)
+@onready var study_desk: Node3D = treehouse.get_node("Furniture/CozyDecor/StudyDesk")
+@onready var desk_marker_label: Label3D = treehouse.get_node_or_null("Furniture/CozyDecor/DeskPhoneLabel")
+
+@onready var friends_group: Node3D = get_node(friends_group_path)
+@onready var kolya: Node3D = friends_group.get_node("Kolya")
+@onready var friends_cutscene: Node = get_node(friends_cutscene_path)
+
 @onready var hud: CanvasLayer = get_node(hud_path)
 @onready var intro_cutscene: Node = get_node(intro_cutscene_path)
 @onready var sfx: Node = get_node_or_null(sfx_path)
@@ -94,12 +108,18 @@ func _ready() -> void:
 	prompt_panel.visible = false
 	dialogue_panel.visible = false
 	underwater_tint.visible = false
+	if desk_marker_label:
+		desk_marker_label.visible = false
+
 	if phone_minigame:
 		phone_minigame.visible = false
 		if phone_minigame.has_signal("phone_closed"):
 			phone_minigame.connect("phone_closed", _on_phone_game_closed)
 
-	for pid in ["misha", "vanya", "lena", "seller"]:
+	if friends_cutscene and friends_cutscene.has_signal("friends_scene_finished"):
+		friends_cutscene.connect("friends_scene_finished", _on_friends_scene_finished)
+
+	for pid in ["misha", "vanya", "lena", "seller", "kolya"]:
 		var ppath := "res://assets/textures/portrait_%s.png" % pid
 		if ResourceLoader.exists(ppath):
 			_portraits[pid] = load(ppath)
@@ -142,7 +162,7 @@ func _on_intro_finished() -> void:
 
 
 func _on_water_body_entered(body: Node3D) -> void:
-	if body == player and player.has_method("enter_water"):
+	if body == player and not bool(rowboat.get("occupied")) and player.has_method("enter_water"):
 		player.call("enter_water", -0.10)
 		_play_sfx("splash")
 
@@ -167,11 +187,26 @@ func _process(delta: float) -> void:
 	if player.has_method("is_camera_underwater"):
 		underwater_tint.visible = bool(player.call("is_camera_underwater"))
 
-	if crosshair:
-		crosshair.visible = gameplay_active and not dialogue_open and not phone_game_open
+	var friends_running := friends_cutscene != null and bool(friends_cutscene.get("running"))
 
-	if not gameplay_active or dialogue_open or phone_game_open:
-		prompt_panel.visible = false
+	if crosshair:
+		crosshair.visible = gameplay_active and not dialogue_open and not phone_game_open and not friends_running
+
+	if not gameplay_active or dialogue_open or phone_game_open or friends_running:
+		if not friends_running:
+			prompt_panel.visible = false
+		return
+
+	# Auto-trigger home desk -> yard friends scene when Misha walks into his treehouse room with the newly bought phone!
+	if phone_bought and not phone_placed_on_desk and not bool(rowboat.get("occupied")):
+		if player.global_position.distance_to(study_desk.global_position) < 2.25:
+			_start_home_and_friends_scene()
+			return
+
+	if bool(rowboat.get("occupied")):
+		_current_target_id = "boat_exit"
+		prompt_label.text = "🚣 В лодке: W/S — грести | A/D — поворот | [E] — выйти на пирс/берег"
+		prompt_panel.visible = true
 		return
 
 	_update_interaction_target()
@@ -236,6 +271,27 @@ func _update_interaction_target() -> void:
 			"enabled": true,
 		},
 		{
+			"id": "kolya",
+			"pos": kolya.global_position + Vector3(0.0, 1.0, 0.0),
+			"radius": 3.6,
+			"prompt": "[E] Поговорить с Колей и ребятами",
+			"enabled": true,
+		},
+		{
+			"id": "boat_enter",
+			"pos": rowboat.global_position + Vector3(0.0, 0.4, 0.0),
+			"radius": 4.2,
+			"prompt": "[E] Сесть в лодку и поплыть по озеру",
+			"enabled": not bool(rowboat.get("occupied")),
+		},
+		{
+			"id": "desk_phone",
+			"pos": study_desk.global_position,
+			"radius": 3.2,
+			"prompt": "[E] Положить новый телефон на стол" if not phone_placed_on_desk else "[E] Поиграть в телефон за столом",
+			"enabled": phone_bought,
+		},
+		{
 			"id": "mold",
 			"pos": mold_spot.global_position,
 			"radius": 3.2,
@@ -260,7 +316,7 @@ func _update_interaction_target() -> void:
 			"id": "wheat",
 			"pos": wheat_spot.global_position,
 			"radius": 3.4,
-			"prompt": "[E] Сорвать немного пшеницы для бабы Лены",
+			"prompt": "[E] Взять один стог пшеницы с грядки для бабы Лены",
 			"enabled": vanya_talked and not wheat_picked,
 		},
 	]
@@ -303,6 +359,8 @@ func _is_garden_work_done() -> bool:
 func _unhandled_input(event: InputEvent) -> void:
 	if not gameplay_active:
 		return
+	if friends_cutscene != null and bool(friends_cutscene.get("running")):
+		return
 
 	if phone_game_open:
 		if event.is_action_pressed("toggle_phone") or event.is_action_pressed("ui_cancel"):
@@ -323,14 +381,20 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		return
 
-	if event.is_action_pressed("toggle_phone") and phone_bought and phone_minigame:
+	if event.is_action_pressed("toggle_phone") and phone_bought and phone_minigame and not bool(rowboat.get("occupied")):
 		_open_phone_game()
 		get_viewport().set_input_as_handled()
 		return
 
-	if event.is_action_pressed("interact") and _current_target_id != "":
-		_trigger_interaction(_current_target_id)
-		get_viewport().set_input_as_handled()
+	if event.is_action_pressed("interact"):
+		if bool(rowboat.get("occupied")):
+			rowboat.call("disembark")
+			_current_target_id = ""
+			get_viewport().set_input_as_handled()
+			return
+		elif _current_target_id != "":
+			_trigger_interaction(_current_target_id)
+			get_viewport().set_input_as_handled()
 
 
 func _on_dialogue_key_or_click() -> void:
@@ -364,6 +428,15 @@ func _trigger_interaction(target_id: String) -> void:
 			_interact_baba_lena()
 		"seller":
 			_interact_seller()
+		"kolya":
+			_interact_kolya()
+		"boat_enter":
+			rowboat.call("board_boat", player, sfx)
+		"desk_phone":
+			if not phone_placed_on_desk:
+				_start_home_and_friends_scene()
+			else:
+				_open_phone_game()
 		"mold":
 			_do_clean_mold()
 		"plant":
@@ -372,6 +445,64 @@ func _trigger_interaction(target_id: String) -> void:
 			_do_water_garden()
 		"wheat":
 			_do_pick_wheat()
+
+
+func _start_home_and_friends_scene() -> void:
+	if phone_placed_on_desk:
+		return
+	phone_placed_on_desk = true
+	if desk_marker_label:
+		desk_marker_label.visible = false
+	_update_hud()
+	friends_cutscene.call("play_scene", hud, _portraits)
+
+
+func _on_friends_scene_finished() -> void:
+	_update_hud()
+
+
+func _interact_kolya() -> void:
+	if phone_placed_on_desk:
+		var after_k: Array[Dictionary] = [
+			{
+				"speaker": "Коля",
+				"voice": "kolya",
+				"vo": "kolya_chat_after",
+				"color": Color(1.0, 0.78, 0.42),
+				"text": "«Классно! Крутой у тебя телефон, Миша! Дашь потом поиграть?»",
+			},
+		]
+		_start_dialogue(after_k)
+	elif phone_bought:
+		# If player walked straight to Kolya with the new phone before visiting the desk, still let them brag or remind about desk!
+		var pre_desk: Array[Dictionary] = [
+			{
+				"speaker": HERO_NAME,
+				"voice": "misha",
+				"vo": "friends_misha_brag",
+				"color": Color(0.62, 0.85, 1.0),
+				"text": "«Братки, я купил новый телефон!»",
+			},
+			{
+				"speaker": "Коля",
+				"voice": "kolya",
+				"vo": "friends_kolya_cool",
+				"color": Color(1.0, 0.78, 0.42),
+				"text": "«Классно!»",
+			},
+		]
+		_start_dialogue(pre_desk)
+	else:
+		var before_k: Array[Dictionary] = [
+			{
+				"speaker": "Коля",
+				"voice": "kolya",
+				"vo": "kolya_chat_before",
+				"color": Color(1.0, 0.78, 0.42),
+				"text": "«Привет, Миша! Мы тут с пацанами во дворе гуляем. Слышали, у тебя телефон сломался?»",
+			},
+		]
+		_start_dialogue(before_k)
 
 
 func _interact_seller() -> void:
@@ -468,20 +599,22 @@ func _on_phone_purchased() -> void:
 	if shop_price_label:
 		shop_price_label.text = "✅ ПРОДАНО"
 		shop_price_label.modulate = Color(0.55, 0.95, 0.55)
+	if desk_marker_label:
+		desk_marker_label.visible = true
 	if player.has_method("equip_new_phone"):
 		player.call("equip_new_phone")
 	_update_hud()
 
-	var joy_lines: Array[Dictionary] = [
+	var home_lines: Array[Dictionary] = [
 		{
 			"speaker": "💭 Мысли Миши",
 			"voice": "misha",
-			"vo": "misha_phone_joy",
+			"vo": "misha_go_home",
 			"color": Color(0.98, 0.88, 0.38),
-			"text": "«Ура, у меня новый рабочий телефон! Нажму клавишу [F], чтобы наконец-то поиграть в телефон!»",
+			"text": "«Ура, у меня новый телефон! Пойду зайду к себе в домик, положу телефон на стол и похвастаюсь ребятам во дворе!»",
 		},
 	]
-	call_deferred("_start_dialogue", joy_lines)
+	call_deferred("_start_dialogue", home_lines)
 
 
 func _interact_uncle_vanya() -> void:
@@ -556,13 +689,13 @@ func _interact_uncle_vanya() -> void:
 				"voice": "vanya",
 				"vo": "vanya_remind",
 				"color": Color(0.65, 0.92, 0.58),
-				"text": "«Заходи в калитку на огород, Миша! Закончи дела на грядках (%s) и не забудь сорвать немного пшеницы для бабы Лены — её синяя изба сразу за моим огородом.»" % ", ".join(todo),
+				"text": "«Заходи в калитку на огород, Миша! Закончи дела на грядках (%s) и возьми один стог пшеницы с грядки для бабы Лены — её синяя изба сразу за моим огородом.»" % ", ".join(todo),
 			},
 		]
 		_start_dialogue(reminder)
 	else:
 		var vo_id := "vanya_after_bought" if phone_bought else ("vanya_after_lena" if not lena_paid else "vanya_after_100")
-		var msg := "«Вижу, уже с обновкой ходишь, Миша! Молодец, сам заработал!»" if phone_bought else ("«Спасибо за помощь с огородом! Если ещё не отнёс пшеницу бабе Лене — её дом сразу за восточной калиткой огорода.»" if not lena_paid else "«Все 100 рублей собрал? Беги в магазин слева от моей избы, покупай телефон!»")
+		var msg := "«Вижу, уже с обновкой ходишь, Миша! Молодец, сам заработал!»" if phone_bought else ("«Спасибо за помощь с огородом! Если ещё не отнёс стог пшеницы бабе Лене — её дом сразу за восточной калиткой огорода.»" if not lena_paid else "«Все 100 рублей собрал? Беги в магазин слева от моей избы, покупай телефон!»")
 		var after_lines: Array[Dictionary] = [
 			{
 				"speaker": "Дядя Ваня",
@@ -609,7 +742,7 @@ func _interact_baba_lena() -> void:
 				"voice": "lena",
 				"vo": "lena_need_wheat",
 				"color": Color(1.0, 0.78, 0.58),
-				"text": "«Здравствуй, Мишенька! Мне для хлеба пшеница ой как нужна. Сорви немного золотой пшеницы на огороде дяди Вани и приноси мне!»",
+				"text": "«Здравствуй, Мишенька! Мне для хлеба пшеница ой как нужна. Возьми один стог пшеницы с новой грядки на огороде дяди Вани и приноси мне!»",
 			},
 		]
 		_start_dialogue(need_wheat_lines)
@@ -650,6 +783,8 @@ func _on_lena_reward() -> void:
 	if not lena_paid:
 		lena_paid = true
 		money += 30
+		if player.has_method("set_carrying_wheat"):
+			player.call("set_carrying_wheat", false)
 		_play_sfx("coin")
 		_update_hud()
 		_check_goal_reached()
@@ -688,6 +823,8 @@ func _do_pick_wheat() -> void:
 	wheat_picked = true
 	wheat_bundle.visible = false
 	wheat_label.visible = false
+	if player.has_method("set_carrying_wheat"):
+		player.call("set_carrying_wheat", true)
 	_play_sfx("task")
 	_update_hud()
 
@@ -779,8 +916,12 @@ func _advance_dialogue() -> void:
 
 
 func _update_hud() -> void:
+	if phone_placed_on_desk:
+		quest_label.text = "👦 %s  |  🎉 Друзья в восторге! [F] — играть в телефон, на озере ждёт лодка!" % HERO_NAME
+		return
+
 	if phone_bought:
-		quest_label.text = "👦 %s  |  🎉 Новый телефон куплен! Нажми [F], чтобы поиграть  |  💰 %d ₽" % [HERO_NAME, money]
+		quest_label.text = "👦 %s  |  🏠 Зайти в свой домик на дереве и положить телефон на стол!  |  [F] — игра" % HERO_NAME
 		return
 
 	var task_text := ""
@@ -798,10 +939,10 @@ func _update_hud() -> void:
 				parts.append("Огород (%d/3)" % done_cnt)
 		if not lena_paid:
 			if not wheat_picked:
-				parts.append("Сорвать пшеницу")
+				parts.append("Взять 1 стог пшеницы с грядки")
 			else:
-				parts.append("Отнести пшеницу бабе Лене (30 ₽)")
+				parts.append("Отнести стог пшеницы бабе Лене (30 ₽)")
 		task_text = "📋 " + "  •  ".join(parts)
 
-	var inv := "  |  🌾 Пшеница" if (wheat_picked and not lena_paid) else ""
+	var inv := "  |  🌾 Стог пшеницы" if (wheat_picked and not lena_paid) else ""
 	quest_label.text = "👦 %s   |   %s   |   💰 %d / %d ₽%s" % [HERO_NAME, task_text, money, target_money, inv]

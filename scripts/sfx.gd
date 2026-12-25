@@ -78,6 +78,8 @@ func _infer_speaker(vo_id: String) -> String:
 		return "lena"
 	if vo_id.begins_with("seller_"):
 		return "seller"
+	if vo_id.begins_with("kolya_") or vo_id.begins_with("friends_kolya"):
+		return "kolya"
 	return "misha"
 
 

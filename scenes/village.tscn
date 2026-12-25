@@ -22,6 +22,7 @@
 [ext_resource type="Texture2D" path="res://assets/textures/planks_albedo.png" id="20_lifri"]
 [ext_resource type="Texture2D" path="res://assets/textures/planks_normal.png" id="21_csdd4"]
 [ext_resource type="Texture2D" path="res://assets/textures/meadow_flowers_2d.png" id="22_2vb3e"]
+[ext_resource type="Script" path="res://scripts/rowboat.gd" id="22_hxukt"]
 [ext_resource type="Texture2D" path="res://assets/textures/forest_horizon_2d.png" id="23_ci1yp"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v06ig"]
@@ -8692,7 +8693,8 @@ material_override = SubResource("StandardMaterial3D_2dqt7")
 mesh = SubResource("CylinderMesh_fj5fp")
 
 [node name="WoodenRowboat" type="StaticBody3D" parent="VillagePond" unique_id=1668945674]
-transform = Transform3D(0.9702957, 0, 0.2419219, 0, 1, 0, -0.2419219, 0, 0.9702957, 13.8, -0.02, -6.9)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11, -0.02, -7.2)
+script = ExtResource("22_hxukt")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="VillagePond/WoodenRowboat" unique_id=2087033363]
 shape = SubResource("BoxShape3D_pv07e")
@@ -8712,6 +8714,14 @@ mesh = SubResource("BoxMesh_q7jpr")
 [node name="Bench2" type="MeshInstance3D" parent="VillagePond/WoodenRowboat" unique_id=871211468]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.24, 0)
 mesh = SubResource("BoxMesh_ljr61")
+
+[node name="BoatLabel" type="Label3D" parent="VillagePond/WoodenRowboat" unique_id=1801146735]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
+billboard = 1
+modulate = Color(0.82, 0.95, 1, 1)
+text = "🚣 Лодка [E — плыть]"
+font_size = 34
+outline_size = 8
 
 [node name="LilyPad_0" type="MeshInstance3D" parent="VillagePond" unique_id=230290560]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.948986, -0.08, 9.406129)

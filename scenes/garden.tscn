@@ -2846,6 +2846,289 @@ bottom_radius = 0.21
 height = 0.09
 radial_segments = 12
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_t3x5t"]
+size = Vector3(1.85, 0.22, 4.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4iwim"]
+albedo_color = Color(0.27, 0.18, 0.12, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_8csfy"]
+material = SubResource("StandardMaterial3D_4iwim")
+size = Vector3(1.85, 0.22, 4.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dfwg7"]
+albedo_color = Color(0.44, 0.29, 0.16, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_21fhi"]
+material = SubResource("StandardMaterial3D_dfwg7")
+size = Vector3(0.08, 0.26, 4.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_js7m7"]
+material = SubResource("StandardMaterial3D_dfwg7")
+size = Vector3(0.08, 0.26, 4.28)
+
+[sub_resource type="BoxMesh" id="BoxMesh_s5y3a"]
+material = SubResource("StandardMaterial3D_dfwg7")
+size = Vector3(1.92, 0.26, 0.08)
+
+[sub_resource type="BoxMesh" id="BoxMesh_o0dgr"]
+material = SubResource("StandardMaterial3D_dfwg7")
+size = Vector3(1.92, 0.26, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eqdcu"]
+albedo_color = Color(0.92, 0.77, 0.22, 1)
+roughness = 0.74
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_iawwd"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_vlubd"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_c4msi"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_llbuk"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fr55t"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3q564"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1mbgh"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4fd86"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4yw7j"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_yudwb"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jmvh5"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ndws5"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_777mu"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pea8c"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_n2tv5"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_so8w1"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qoyd1"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_8i1m3"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5e8ew"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_3lt57"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_bbxqg"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_wgn52"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_n0vj8"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_aqvui"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_417fc"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_0lgre"]
+material = SubResource("StandardMaterial3D_eqdcu")
+top_radius = 0.022
+bottom_radius = 0.026
+height = 0.72
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ghs6q"]
+albedo_color = Color(0.95, 0.79, 0.22, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_hfunk"]
+material = SubResource("StandardMaterial3D_ghs6q")
+top_radius = 0.2
+bottom_radius = 0.28
+height = 0.68
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sw6xa"]
+albedo_color = Color(0.98, 0.84, 0.28, 1)
+roughness = 0.68
+
+[sub_resource type="SphereMesh" id="SphereMesh_8ld6r"]
+material = SubResource("StandardMaterial3D_sw6xa")
+radius = 0.24
+height = 0.48
+radial_segments = 22
+rings = 14
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ojkmt"]
+albedo_color = Color(0.8, 0.18, 0.16, 1)
+roughness = 0.75
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2mrye"]
+material = SubResource("StandardMaterial3D_ojkmt")
+top_radius = 0.22
+bottom_radius = 0.22
+height = 0.06
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xw0bv"]
+albedo_color = Color(0.95, 0.79, 0.22, 1)
+roughness = 0.7
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_lahrj"]
+material = SubResource("StandardMaterial3D_xw0bv")
+top_radius = 0.2
+bottom_radius = 0.28
+height = 0.68
+radial_segments = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_75hhj"]
+albedo_color = Color(0.98, 0.84, 0.28, 1)
+roughness = 0.68
+
+[sub_resource type="SphereMesh" id="SphereMesh_h61sj"]
+material = SubResource("StandardMaterial3D_75hhj")
+radius = 0.24
+height = 0.48
+radial_segments = 22
+rings = 14
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nlkyg"]
+albedo_color = Color(0.8, 0.18, 0.16, 1)
+roughness = 0.75
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_mx2wh"]
+material = SubResource("StandardMaterial3D_nlkyg")
+top_radius = 0.22
+bottom_radius = 0.22
+height = 0.06
+radial_segments = 16
+
 [node name="UncleVanyaGarden" type="Node3D" unique_id=333462934]
 
 [node name="Fences" type="Node3D" parent="." unique_id=1203010760]
@@ -4566,7 +4849,7 @@ font_size = 36
 outline_size = 9
 
 [node name="WheatSpot" type="Node3D" parent="InteractiveTasks" unique_id=1584160851]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.1, 0, 7.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.55, 0.22, 5.45)
 
 [node name="SheafVisual" type="Node3D" parent="InteractiveTasks/WheatSpot" unique_id=2004552615]
 
@@ -4583,10 +4866,169 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
 mesh = SubResource("CylinderMesh_fnot6")
 
 [node name="TaskLabel" type="Label3D" parent="InteractiveTasks/WheatSpot" unique_id=1068084425]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
 billboard = 1
 modulate = Color(1, 0.9, 0.45, 1)
-text = "🌾 Спелая пшеница
-[E — сорвать для бабы Лены]"
+text = "🌾 Грядка с пшеницей
+[E — взять один стог для бабы Лены]"
 font_size = 36
 outline_size = 9
+
+[node name="WheatGardenBed" type="StaticBody3D" parent="." unique_id=251192305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.55, 0.11, 5.4)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="WheatGardenBed" unique_id=453501867]
+shape = SubResource("BoxShape3D_t3x5t")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="WheatGardenBed" unique_id=2083678617]
+mesh = SubResource("BoxMesh_8csfy")
+
+[node name="BorderW" type="MeshInstance3D" parent="WheatGardenBed" unique_id=1465482322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.92, 0.02, 0)
+mesh = SubResource("BoxMesh_21fhi")
+
+[node name="BorderE" type="MeshInstance3D" parent="WheatGardenBed" unique_id=1583132215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.02, 0)
+mesh = SubResource("BoxMesh_js7m7")
+
+[node name="BorderS" type="MeshInstance3D" parent="WheatGardenBed" unique_id=468877124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, -2.1)
+mesh = SubResource("BoxMesh_s5y3a")
+
+[node name="BorderN" type="MeshInstance3D" parent="WheatGardenBed" unique_id=793182986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.02, 2.1)
+mesh = SubResource("BoxMesh_o0dgr")
+
+[node name="BedStalk_0_-0_55" type="MeshInstance3D" parent="WheatGardenBed" unique_id=1448315567]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.46, -1.75)
+mesh = SubResource("CylinderMesh_iawwd")
+
+[node name="BedStalk_0_-0_18" type="MeshInstance3D" parent="WheatGardenBed" unique_id=282999508]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.46, -1.75)
+mesh = SubResource("CylinderMesh_vlubd")
+
+[node name="BedStalk_0_0_18" type="MeshInstance3D" parent="WheatGardenBed" unique_id=582908820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.46, -1.75)
+mesh = SubResource("CylinderMesh_c4msi")
+
+[node name="BedStalk_0_0_55" type="MeshInstance3D" parent="WheatGardenBed" unique_id=814023032]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.46, -1.75)
+mesh = SubResource("CylinderMesh_llbuk")
+
+[node name="BedStalk_1_-0_55" type="MeshInstance3D" parent="WheatGardenBed" unique_id=41306713]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.46, -1.3125)
+mesh = SubResource("CylinderMesh_fr55t")
+
+[node name="BedStalk_1_0_55" type="MeshInstance3D" parent="WheatGardenBed" unique_id=294394263]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.46, -1.3125)
+mesh = SubResource("CylinderMesh_3q564")
+
+[node name="BedStalk_2_-0_55" type="MeshInstance3D" parent="WheatGardenBed" unique_id=208240357]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.46, -0.875)
+mesh = SubResource("CylinderMesh_1mbgh")
+
+[node name="BedStalk_2_0_55" type="MeshInstance3D" parent="WheatGardenBed" unique_id=571758606]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.46, -0.875)
+mesh = SubResource("CylinderMesh_4fd86")
+
+[node name="BedStalk_3_-0_55" type="MeshInstance3D" parent="WheatGardenBed" unique_id=133207349]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.46, -0.4375)
+mesh = SubResource("CylinderMesh_4yw7j")
+
+[node name="BedStalk_3_-0_18" type="MeshInstance3D" parent="WheatGardenBed" unique_id=1581482176]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.46, -0.4375)
+mesh = SubResource("CylinderMesh_yudwb")
+
+[node name="BedStalk_3_0_18" type="MeshInstance3D" parent="WheatGardenBed" unique_id=799848307]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.46, -0.4375)
+mesh = SubResource("CylinderMesh_jmvh5")
+
+[node name="BedStalk_3_0_55" type="MeshInstance3D" parent="WheatGardenBed" unique_id=1496749843]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.46, -0.4375)
+mesh = SubResource("CylinderMesh_ndws5")
+
+[node name="BedStalk_4_-0_55" type="MeshInstance3D" parent="WheatGardenBed" unique_id=246506800]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.46, 0)
+mesh = SubResource("CylinderMesh_777mu")
+
+[node name="BedStalk_4_0_55" type="MeshInstance3D" parent="WheatGardenBed" unique_id=1324941021]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.46, 0)
+mesh = SubResource("CylinderMesh_pea8c")
+
+[node name="BedStalk_5_-0_55" type="MeshInstance3D" parent="WheatGardenBed" unique_id=1712498856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.46, 0.4375)
+mesh = SubResource("CylinderMesh_n2tv5")
+
+[node name="BedStalk_5_0_55" type="MeshInstance3D" parent="WheatGardenBed" unique_id=1892903016]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.46, 0.4375)
+mesh = SubResource("CylinderMesh_so8w1")
+
+[node name="BedStalk_6_-0_55" type="MeshInstance3D" parent="WheatGardenBed" unique_id=469821533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.46, 0.875)
+mesh = SubResource("CylinderMesh_qoyd1")
+
+[node name="BedStalk_6_-0_18" type="MeshInstance3D" parent="WheatGardenBed" unique_id=1761691637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.46, 0.875)
+mesh = SubResource("CylinderMesh_8i1m3")
+
+[node name="BedStalk_6_0_18" type="MeshInstance3D" parent="WheatGardenBed" unique_id=1360496228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.46, 0.875)
+mesh = SubResource("CylinderMesh_5e8ew")
+
+[node name="BedStalk_6_0_55" type="MeshInstance3D" parent="WheatGardenBed" unique_id=1809692155]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.46, 0.875)
+mesh = SubResource("CylinderMesh_3lt57")
+
+[node name="BedStalk_7_-0_55" type="MeshInstance3D" parent="WheatGardenBed" unique_id=1626822743]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.46, 1.3125)
+mesh = SubResource("CylinderMesh_bbxqg")
+
+[node name="BedStalk_7_0_55" type="MeshInstance3D" parent="WheatGardenBed" unique_id=1935423198]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.46, 1.3125)
+mesh = SubResource("CylinderMesh_wgn52")
+
+[node name="BedStalk_8_-0_55" type="MeshInstance3D" parent="WheatGardenBed" unique_id=2111864310]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, 0.46, 1.75)
+mesh = SubResource("CylinderMesh_n0vj8")
+
+[node name="BedStalk_8_-0_18" type="MeshInstance3D" parent="WheatGardenBed" unique_id=748903916]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.18, 0.46, 1.75)
+mesh = SubResource("CylinderMesh_aqvui")
+
+[node name="BedStalk_8_0_18" type="MeshInstance3D" parent="WheatGardenBed" unique_id=1801584038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.18, 0.46, 1.75)
+mesh = SubResource("CylinderMesh_417fc")
+
+[node name="BedStalk_8_0_55" type="MeshInstance3D" parent="WheatGardenBed" unique_id=349989859]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, 0.46, 1.75)
+mesh = SubResource("CylinderMesh_0lgre")
+
+[node name="RemainingWheatStack1" type="Node3D" parent="WheatGardenBed" unique_id=94494138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, -1.15)
+
+[node name="StackBase" type="MeshInstance3D" parent="WheatGardenBed/RemainingWheatStack1" unique_id=1663822946]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+mesh = SubResource("CylinderMesh_hfunk")
+
+[node name="StackCrown" type="MeshInstance3D" parent="WheatGardenBed/RemainingWheatStack1" unique_id=1327465903]
+transform = Transform3D(1.05, 0, 0, 0, 0.9, 0, 0, 0, 1.05, 0, 0.7, 0)
+mesh = SubResource("SphereMesh_8ld6r")
+
+[node name="TieBand" type="MeshInstance3D" parent="WheatGardenBed/RemainingWheatStack1" unique_id=987729352]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("CylinderMesh_2mrye")
+
+[node name="RemainingWheatStack2" type="Node3D" parent="WheatGardenBed" unique_id=1651942213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 1.25)
+
+[node name="StackBase" type="MeshInstance3D" parent="WheatGardenBed/RemainingWheatStack2" unique_id=582281327]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+mesh = SubResource("CylinderMesh_lahrj")
+
+[node name="StackCrown" type="MeshInstance3D" parent="WheatGardenBed/RemainingWheatStack2" unique_id=2070984250]
+transform = Transform3D(1.05, 0, 0, 0, 0.9, 0, 0, 0, 1.05, 0, 0.7, 0)
+mesh = SubResource("SphereMesh_h61sj")
+
+[node name="TieBand" type="MeshInstance3D" parent="WheatGardenBed/RemainingWheatStack2" unique_id=963861823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("CylinderMesh_mx2wh")
