@@ -1,0 +1,78 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_3hp4m"]
+size = Vector3(0.12, 0.022, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ujvd3"]
+albedo_color = Color(0.16, 0.18, 0.22, 1)
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_dy440"]
+material = SubResource("StandardMaterial3D_ujvd3")
+size = Vector3(0.12, 0.018, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tq3ws"]
+albedo_color = Color(0.04, 0.05, 0.07, 1)
+roughness = 0.15
+
+[sub_resource type="BoxMesh" id="BoxMesh_vyjhr"]
+material = SubResource("StandardMaterial3D_tq3ws")
+size = Vector3(0.104, 0.004, 0.192)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ka3px"]
+albedo_color = Color(0.85, 0.9, 0.95, 1)
+roughness = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_2a6nr"]
+material = SubResource("StandardMaterial3D_ka3px")
+size = Vector3(0.006, 0.002, 0.16)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5744j"]
+albedo_color = Color(0.85, 0.9, 0.95, 1)
+roughness = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_b1wj4"]
+material = SubResource("StandardMaterial3D_5744j")
+size = Vector3(0.005, 0.002, 0.11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g2rjf"]
+albedo_color = Color(0.85, 0.9, 0.95, 1)
+roughness = 0.2
+
+[sub_resource type="BoxMesh" id="BoxMesh_pi1e1"]
+material = SubResource("StandardMaterial3D_g2rjf")
+size = Vector3(0.004, 0.002, 0.09)
+
+[node name="BrokenPhone" type="RigidBody3D" unique_id=308234548]
+mass = 0.35
+freeze = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=106092262]
+shape = SubResource("BoxShape3D_3hp4m")
+
+[node name="BodyMesh" type="MeshInstance3D" parent="." unique_id=2091402352]
+mesh = SubResource("BoxMesh_dy440")
+
+[node name="ScreenMesh" type="MeshInstance3D" parent="." unique_id=579357128]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
+mesh = SubResource("BoxMesh_vyjhr")
+
+[node name="CrackOverlay" type="Node3D" parent="." unique_id=1744286304]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.013, 0)
+
+[node name="Crack1" type="MeshInstance3D" parent="CrackOverlay" unique_id=1953129540]
+transform = Transform3D(0.9135454, 0, 0.40673664, 0, 1, 0, -0.40673664, 0, 0.9135454, 0, 0, 0)
+mesh = SubResource("BoxMesh_2a6nr")
+
+[node name="Crack2" type="MeshInstance3D" parent="CrackOverlay" unique_id=1980076414]
+transform = Transform3D(0.7431448, 0, -0.6691306, 0, 1, 0, 0.6691306, 0, 0.7431448, 0.015, 0, -0.02)
+mesh = SubResource("BoxMesh_b1wj4")
+
+[node name="Crack3" type="MeshInstance3D" parent="CrackOverlay" unique_id=2046968230]
+transform = Transform3D(0.4694716, 0, 0.88294756, 0, 1, 0, -0.88294756, 0, 0.4694716, -0.02, 0, 0.03)
+mesh = SubResource("BoxMesh_pi1e1")
+
+[node name="ScreenLight" type="OmniLight3D" parent="." unique_id=558005369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+light_energy = 0.0
+omni_range = 1.2

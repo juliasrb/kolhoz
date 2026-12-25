@@ -1,0 +1,210 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ikh5k"]
+albedo_color = Color(0.24, 0.52, 0.85, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_vgvjv"]
+material = SubResource("StandardMaterial3D_ikh5k")
+size = Vector3(0.36, 0.44, 0.2)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d61dx"]
+albedo_color = Color(0.95, 0.77, 0.62, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_opl66"]
+material = SubResource("StandardMaterial3D_d61dx")
+radius = 0.14
+height = 0.28
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hop5f"]
+albedo_color = Color(0.36, 0.22, 0.13, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_n6q1m"]
+material = SubResource("StandardMaterial3D_hop5f")
+radius = 0.148
+height = 0.21
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pyash"]
+albedo_color = Color(0.12, 0.12, 0.15, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_ls776"]
+material = SubResource("StandardMaterial3D_pyash")
+radius = 0.02
+height = 0.04
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c0jjc"]
+albedo_color = Color(0.12, 0.12, 0.15, 1)
+roughness = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_nkpbb"]
+material = SubResource("StandardMaterial3D_c0jjc")
+radius = 0.02
+height = 0.04
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8cj14"]
+albedo_color = Color(0.24, 0.52, 0.85, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_mryqq"]
+material = SubResource("StandardMaterial3D_8cj14")
+size = Vector3(0.12, 0.14, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wpl41"]
+albedo_color = Color(0.95, 0.77, 0.62, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_xab12"]
+material = SubResource("StandardMaterial3D_wpl41")
+size = Vector3(0.095, 0.34, 0.095)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_01ckk"]
+albedo_color = Color(0.24, 0.52, 0.85, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_lkpu6"]
+material = SubResource("StandardMaterial3D_01ckk")
+size = Vector3(0.12, 0.14, 0.12)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jen3n"]
+albedo_color = Color(0.95, 0.77, 0.62, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_sybq4"]
+material = SubResource("StandardMaterial3D_jen3n")
+size = Vector3(0.095, 0.34, 0.095)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cuxqg"]
+albedo_color = Color(0.22, 0.28, 0.42, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_wvl3k"]
+material = SubResource("StandardMaterial3D_cuxqg")
+size = Vector3(0.14, 0.24, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_d6r1d"]
+albedo_color = Color(0.95, 0.77, 0.62, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_m4rwj"]
+material = SubResource("StandardMaterial3D_d6r1d")
+size = Vector3(0.11, 0.28, 0.11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2piph"]
+albedo_color = Color(0.75, 0.24, 0.2, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_g40d7"]
+material = SubResource("StandardMaterial3D_2piph")
+size = Vector3(0.12, 0.08, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6ygag"]
+albedo_color = Color(0.22, 0.28, 0.42, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_hosl1"]
+material = SubResource("StandardMaterial3D_6ygag")
+size = Vector3(0.14, 0.24, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_14mck"]
+albedo_color = Color(0.95, 0.77, 0.62, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_k3rdm"]
+material = SubResource("StandardMaterial3D_14mck")
+size = Vector3(0.11, 0.28, 0.11)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dnfo0"]
+albedo_color = Color(0.75, 0.24, 0.2, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_3r18c"]
+material = SubResource("StandardMaterial3D_dnfo0")
+size = Vector3(0.12, 0.08, 0.18)
+
+[node name="BoyActor" type="Node3D" unique_id=1121259600]
+
+[node name="Pelvis" type="Node3D" parent="." unique_id=1110626573]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
+
+[node name="TorsoPivot" type="Node3D" parent="Pelvis" unique_id=1672094014]
+
+[node name="ShirtMesh" type="MeshInstance3D" parent="Pelvis/TorsoPivot" unique_id=2003534027]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
+mesh = SubResource("BoxMesh_vgvjv")
+
+[node name="NeckPivot" type="Node3D" parent="Pelvis/TorsoPivot" unique_id=612072138]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+
+[node name="HeadMesh" type="MeshInstance3D" parent="Pelvis/TorsoPivot/NeckPivot" unique_id=2133693659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
+mesh = SubResource("SphereMesh_opl66")
+
+[node name="HairMesh" type="MeshInstance3D" parent="Pelvis/TorsoPivot/NeckPivot" unique_id=1367553801]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18, 0.02)
+mesh = SubResource("SphereMesh_n6q1m")
+
+[node name="EyeLeft" type="MeshInstance3D" parent="Pelvis/TorsoPivot/NeckPivot" unique_id=908582195]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.048, 0.14, -0.125)
+mesh = SubResource("SphereMesh_ls776")
+
+[node name="EyeRight" type="MeshInstance3D" parent="Pelvis/TorsoPivot/NeckPivot" unique_id=650897583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.048, 0.14, -0.125)
+mesh = SubResource("SphereMesh_nkpbb")
+
+[node name="ShoulderLeft" type="Node3D" parent="Pelvis/TorsoPivot" unique_id=741413286]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.23, 0.4, 0)
+
+[node name="SleeveLeft" type="MeshInstance3D" parent="Pelvis/TorsoPivot/ShoulderLeft" unique_id=682485788]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("BoxMesh_mryqq")
+
+[node name="ArmLeftMesh" type="MeshInstance3D" parent="Pelvis/TorsoPivot/ShoulderLeft" unique_id=1565598044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+mesh = SubResource("BoxMesh_xab12")
+
+[node name="ShoulderRight" type="Node3D" parent="Pelvis/TorsoPivot" unique_id=90224883]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.23, 0.4, 0)
+
+[node name="SleeveRight" type="MeshInstance3D" parent="Pelvis/TorsoPivot/ShoulderRight" unique_id=1044262039]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.05, 0)
+mesh = SubResource("BoxMesh_lkpu6")
+
+[node name="ArmRightMesh" type="MeshInstance3D" parent="Pelvis/TorsoPivot/ShoulderRight" unique_id=61329262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.18, 0)
+mesh = SubResource("BoxMesh_sybq4")
+
+[node name="HandRightSocket" type="Marker3D" parent="Pelvis/TorsoPivot/ShoulderRight" unique_id=341779047]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34, -0.03)
+
+[node name="HipLeft" type="Node3D" parent="Pelvis" unique_id=616387428]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.1, 0, 0)
+
+[node name="ShortsLeft" type="MeshInstance3D" parent="Pelvis/HipLeft" unique_id=1398258808]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0)
+mesh = SubResource("BoxMesh_wvl3k")
+
+[node name="LegLeftMesh" type="MeshInstance3D" parent="Pelvis/HipLeft" unique_id=1559502316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
+mesh = SubResource("BoxMesh_m4rwj")
+
+[node name="ShoeLeft" type="MeshInstance3D" parent="Pelvis/HipLeft" unique_id=589255977]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48, -0.03)
+mesh = SubResource("BoxMesh_g40d7")
+
+[node name="HipRight" type="Node3D" parent="Pelvis" unique_id=485240557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, 0)
+
+[node name="ShortsRight" type="MeshInstance3D" parent="Pelvis/HipRight" unique_id=810064238]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.11, 0)
+mesh = SubResource("BoxMesh_hosl1")
+
+[node name="LegRightMesh" type="MeshInstance3D" parent="Pelvis/HipRight" unique_id=749906237]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.35, 0)
+mesh = SubResource("BoxMesh_k3rdm")
+
+[node name="ShoeRight" type="MeshInstance3D" parent="Pelvis/HipRight" unique_id=704158637]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.48, -0.03)
+mesh = SubResource("BoxMesh_3r18c")
