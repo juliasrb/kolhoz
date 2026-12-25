@@ -10,6 +10,8 @@ extends Node
 @export var intro_cutscene_path: NodePath
 @export var sfx_path: NodePath
 
+const HERO_NAME := "Миша"
+
 var money: int = 0
 var target_money: int = 100
 
@@ -30,6 +32,13 @@ var phone_game_open: bool = false
 var _dialogue_lines: Array[Dictionary] = []
 var _dialogue_index: int = 0
 var _dialogue_callback: Callable = Callable()
+
+var _line_typing: bool = false
+var _typed_chars: float = 0.0
+var _total_line_chars: int = 0
+var _last_voice_char: int = -4
+var _current_voice_id: String = "misha"
+var _portraits: Dictionary = {}
 
 var _current_target_id: String = ""
 var _anim_time: float = 0.0
@@ -77,8 +86,9 @@ var _fish_data: Array[Dictionary] = []
 @onready var phone_minigame: Control = hud.get_node_or_null("PhoneMinigame")
 
 @onready var dialogue_panel: PanelContainer = hud.get_node("DialoguePanel")
-@onready var speaker_label: Label = hud.get_node("DialoguePanel/Margin/VBox/SpeakerLabel")
-@onready var dialogue_text: RichTextLabel = hud.get_node("DialoguePanel/Margin/VBox/DialogueText")
+@onready var speaker_label: Label = hud.get_node("DialoguePanel/Margin/HBox/VBox/SpeakerLabel")
+@onready var dialogue_text: RichTextLabel = hud.get_node("DialoguePanel/Margin/HBox/VBox/DialogueText")
+@onready var portrait_rect: TextureRect = hud.get_node_or_null("DialoguePanel/Margin/HBox/PortraitRect")
 
 
 func _ready() -> void:
@@ -89,6 +99,11 @@ func _ready() -> void:
 		phone_minigame.visible = false
 		if phone_minigame.has_signal("phone_closed"):
 			phone_minigame.connect("phone_closed", _on_phone_game_closed)
+
+	for pid in ["misha", "vanya", "lena", "seller"]:
+		var ppath := "res://assets/textures/portrait_%s.png" % pid
+		if ResourceLoader.exists(ppath):
+			_portraits[pid] = load(ppath)
 
 	new_plants.visible = false
 	wet_patches.visible = false
@@ -148,6 +163,7 @@ func _set_garden_labels_visible(vis: bool) -> void:
 func _process(delta: float) -> void:
 	_anim_time += delta
 	_animate_world(delta)
+	_process_dialogue_speech(delta)
 
 	if player.has_method("is_camera_underwater"):
 		underwater_tint.visible = bool(player.call("is_camera_underwater"))
@@ -162,12 +178,32 @@ func _process(delta: float) -> void:
 	_update_interaction_target()
 
 
+func _process_dialogue_speech(delta: float) -> void:
+	if not dialogue_open or not _line_typing:
+		return
+
+	_typed_chars += delta * 42.0
+	var count := int(_typed_chars)
+	dialogue_text.visible_characters = count
+
+	var plain := dialogue_text.get_parsed_text()
+	if sfx and sfx.has_method("play_voice") and count - _last_voice_char >= 3 and count < plain.length():
+		var ch := plain[count]
+		if ch != " " and ch != "«" and ch != "»" and ch != "." and ch != "," and ch != "!" and ch != "?":
+			_last_voice_char = count
+			sfx.call("play_voice", _current_voice_id)
+
+	if count >= _total_line_chars:
+		_line_typing = false
+		dialogue_text.visible_characters = -1
+		if sfx and sfx.has_method("stop_voice"):
+			sfx.call("stop_voice")
+
+
 func _animate_world(delta: float) -> void:
-	# Rotate display phone in the shop showcase
 	if shop_phone_display and shop_phone_display.visible:
 		shop_phone_display.rotate_y(delta * 1.35)
 
-	# Swim fish smoothly in circular paths under the transparent pond surface
 	for fd in _fish_data:
 		var fn := fd["node"] as Node3D
 		var c := fd["center"] as Vector3
@@ -288,11 +324,11 @@ func _unhandled_input(event: InputEvent) -> void:
 	if dialogue_open:
 		if event is InputEventKey and event.pressed and not event.echo:
 			if event.physical_keycode in [KEY_E, KEY_SPACE, KEY_ENTER, KEY_KP_ENTER]:
-				_advance_dialogue()
+				_on_dialogue_key_or_click()
 				get_viewport().set_input_as_handled()
 				return
 		if event is InputEventMouseButton and event.pressed and event.button_index == MOUSE_BUTTON_LEFT:
-			_advance_dialogue()
+			_on_dialogue_key_or_click()
 			get_viewport().set_input_as_handled()
 			return
 		return
@@ -305,6 +341,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("interact") and _current_target_id != "":
 		_trigger_interaction(_current_target_id)
 		get_viewport().set_input_as_handled()
+
+
+func _on_dialogue_key_or_click() -> void:
+	if _line_typing:
+		_line_typing = false
+		dialogue_text.visible_characters = -1
+		if sfx and sfx.has_method("stop_voice"):
+			sfx.call("stop_voice")
+	else:
+		_advance_dialogue()
 
 
 func _open_phone_game() -> void:
@@ -345,35 +391,41 @@ func _interact_seller() -> void:
 		var bought_lines: Array[Dictionary] = [
 			{
 				"speaker": "Продавец",
+				"voice": "seller",
 				"color": Color(0.58, 0.94, 0.78),
-				"text": "«Носи новый телефон с удовольствием! Нажми клавишу [F], чтобы включить на нём аркадную игру. Хорошего дня!»",
+				"text": "«Носи новый телефон с удовольствием, Миша! Нажми клавишу [F], чтобы включить на нём аркадную игру. Хорошего дня!»",
 			},
 		]
 		_start_dialogue(bought_lines)
 	elif money >= target_money:
 		var buy_lines: Array[Dictionary] = [
 			{
-				"speaker": "Мальчик",
+				"speaker": HERO_NAME,
+				"voice": "misha",
 				"color": Color(0.62, 0.85, 1.0),
 				"text": "«Можно мне вот этот телефон за 100 рублей?»",
 			},
 			{
 				"speaker": "Продавец",
+				"voice": "seller",
 				"color": Color(0.58, 0.94, 0.78),
 				"text": "«Да, пожалуйста, держи. Твои 100 рублей.»",
 			},
 			{
-				"speaker": "Мальчик",
+				"speaker": HERO_NAME,
+				"voice": "misha",
 				"color": Color(0.62, 0.85, 1.0),
 				"text": "«Нате, держите.»",
 			},
 			{
 				"speaker": "Продавец",
+				"voice": "seller",
 				"color": Color(0.58, 0.94, 0.78),
 				"text": "«Хорошего вам дня.»",
 			},
 			{
-				"speaker": "Мальчик",
+				"speaker": HERO_NAME,
+				"voice": "misha",
 				"color": Color(0.62, 0.85, 1.0),
 				"text": "«До свидания.»",
 			},
@@ -383,14 +435,16 @@ func _interact_seller() -> void:
 		var need := target_money - money
 		var browse_lines: Array[Dictionary] = [
 			{
-				"speaker": "Мальчик",
+				"speaker": HERO_NAME,
+				"voice": "misha",
 				"color": Color(0.62, 0.85, 1.0),
 				"text": "«Здравствуйте! Это тот самый новый телефон за 100 рублей?»",
 			},
 			{
 				"speaker": "Продавец",
+				"voice": "seller",
 				"color": Color(0.58, 0.94, 0.78),
-				"text": "«Да, новенький смартфон с игрой! Стоит 100 рублей. У тебя сейчас %d ₽ — заработай ещё %d ₽ в деревне и приходи!»" % [money, need],
+				"text": "«Да, Миша, новенький смартфон с игрой! Стоит 100 рублей. У тебя сейчас %d ₽ — заработай ещё %d ₽ в деревне и приходи!»" % [money, need],
 			},
 		]
 		_start_dialogue(browse_lines)
@@ -413,7 +467,8 @@ func _on_phone_purchased() -> void:
 
 	var joy_lines: Array[Dictionary] = [
 		{
-			"speaker": "💭 Мысли мальчика",
+			"speaker": "💭 Мысли Миши",
+			"voice": "misha",
 			"color": Color(0.98, 0.88, 0.38),
 			"text": "«Ура, у меня новый рабочий телефон! Нажму [F], чтобы наконец-то поиграть в телефон!»",
 		},
@@ -425,27 +480,32 @@ func _interact_uncle_vanya() -> void:
 	if not vanya_talked:
 		var lines: Array[Dictionary] = [
 			{
-				"speaker": "Мальчик",
+				"speaker": HERO_NAME,
+				"voice": "misha",
 				"color": Color(0.62, 0.85, 1.0),
 				"text": "«Привет, дядя Ваня. Слушай, у меня тут телефон сломался, а телефон стоит в ближайшем магазине 100 рублей. Подскажешь, как мне накопить?»",
 			},
 			{
 				"speaker": "Дядя Ваня",
+				"voice": "vanya",
 				"color": Color(0.65, 0.92, 0.58),
-				"text": "«Накопить легко. Поработай у кого-нибудь в деревне. Например, у меня тут огород весь уже в плесени. Помоги, пожалуйста, милок. А я тебе и дам денег.»",
+				"text": "«Накопить легко, Миша. Поработай у кого-нибудь в деревне. Например, у меня тут огород весь уже в плесени. Помоги, пожалуйста, милок. А я тебе и дам денег.»",
 			},
 			{
 				"speaker": "Дядя Ваня",
+				"voice": "vanya",
 				"color": Color(0.65, 0.92, 0.58),
 				"text": "«Всего лишь полить, добавить новые растения в пустые места и это всё засадить. И ещё я помню, баба Лена печёт хлеб, ей нужна пшеница. Я разрешаю тебе сорвать немного и отдать ей.»",
 			},
 			{
-				"speaker": "Мальчик",
+				"speaker": HERO_NAME,
+				"voice": "misha",
 				"color": Color(0.62, 0.85, 1.0),
 				"text": "«А сколько денег ты мне дашь?»",
 			},
 			{
 				"speaker": "Дядя Ваня",
+				"voice": "vanya",
 				"color": Color(0.65, 0.92, 0.58),
 				"text": "«Ну, думаю, где-то 70 рублей.»",
 			},
@@ -454,14 +514,16 @@ func _interact_uncle_vanya() -> void:
 	elif not vanya_paid and _is_garden_work_done():
 		var pay_lines: Array[Dictionary] = [
 			{
-				"speaker": "Мальчик",
+				"speaker": HERO_NAME,
+				"voice": "misha",
 				"color": Color(0.62, 0.85, 1.0),
 				"text": "«Дядя Ваня, я всё сделал: плесень убрал, новые растения в пустые места посадил и весь огород полил!»",
 			},
 			{
 				"speaker": "Дядя Ваня",
+				"voice": "vanya",
 				"color": Color(0.65, 0.92, 0.58),
-				"text": "«Вот спасибо, милок! Огород теперь чистый да свежий. Держи свои 70 рублей, честно заработал!»",
+				"text": "«Вот спасибо, Миша! Огород теперь чистый да свежий. Держи свои 70 рублей, честно заработал!»",
 			},
 		]
 		_start_dialogue(pay_lines, _on_vanya_reward)
@@ -476,16 +538,18 @@ func _interact_uncle_vanya() -> void:
 		var reminder: Array[Dictionary] = [
 			{
 				"speaker": "Дядя Ваня",
+				"voice": "vanya",
 				"color": Color(0.65, 0.92, 0.58),
-				"text": "«Заходи в калитку на огород, милок! Осталось ещё: %s. И не забудь сорвать немного пшеницы для бабы Лены — её синяя изба сразу за моим огородом.»" % ", ".join(todo),
+				"text": "«Заходи в калитку на огород, Миша! Осталось ещё: %s. И не забудь сорвать немного пшеницы для бабы Лены — её синяя изба сразу за моим огородом.»" % ", ".join(todo),
 			},
 		]
 		_start_dialogue(reminder)
 	else:
-		var msg := "«Вижу, уже с обновкой ходишь! Молодец, сам заработал!»" if phone_bought else ("«Спасибо за помощь с огородом! Если ещё не отнёс пшеницу бабе Лене — её дом сразу за восточной калиткой огорода.»" if not lena_paid else "«Все 100 рублей собрал? Беги в магазин слева от моей избы, покупай телефон!»")
+		var msg := "«Вижу, уже с обновкой ходишь, Миша! Молодец, сам заработал!»" if phone_bought else ("«Спасибо за помощь с огородом! Если ещё не отнёс пшеницу бабе Лене — её дом сразу за восточной калиткой огорода.»" if not lena_paid else "«Все 100 рублей собрал? Беги в магазин слева от моей избы, покупай телефон!»")
 		var after_lines: Array[Dictionary] = [
 			{
 				"speaker": "Дядя Ваня",
+				"voice": "vanya",
 				"color": Color(0.65, 0.92, 0.58),
 				"text": msg,
 			},
@@ -513,8 +577,9 @@ func _interact_baba_lena() -> void:
 		var pre_lines: Array[Dictionary] = [
 			{
 				"speaker": "Баба Лена",
+				"voice": "lena",
 				"color": Color(1.0, 0.78, 0.58),
-				"text": "«Здравствуй, внучок! Я тут печь растопила, хлеб собираюсь печь. Поговори сперва с дядей Ваней у его избы — он вроде помощника по хозяйству искал.»",
+				"text": "«Здравствуй, Мишенька! Я тут печь растопила, хлеб собираюсь печь. Поговори сперва с дядей Ваней у его избы — он вроде помощника по хозяйству искал.»",
 			},
 		]
 		_start_dialogue(pre_lines)
@@ -522,30 +587,34 @@ func _interact_baba_lena() -> void:
 		var need_wheat_lines: Array[Dictionary] = [
 			{
 				"speaker": "Баба Лена",
+				"voice": "lena",
 				"color": Color(1.0, 0.78, 0.58),
-				"text": "«Здравствуй, внучок! Мне для хлеба пшеница ой как нужна. Сорви немного золотой пшеницы на огороде дяди Вани и приноси мне!»",
+				"text": "«Здравствуй, Мишенька! Мне для хлеба пшеница ой как нужна. Сорви немного золотой пшеницы на огороде дяди Вани и приноси мне!»",
 			},
 		]
 		_start_dialogue(need_wheat_lines)
 	elif not lena_paid and wheat_picked:
 		var lena_lines: Array[Dictionary] = [
 			{
-				"speaker": "Мальчик",
+				"speaker": HERO_NAME,
+				"voice": "misha",
 				"color": Color(0.62, 0.85, 1.0),
 				"text": "«Здравствуйте, баба Лена. Слушайте, мне дядя Ваня сказал, что вы печёте хлеб. И сказал принести немного пшеницы с его огорода.»",
 			},
 			{
 				"speaker": "Баба Лена",
+				"voice": "lena",
 				"color": Color(1.0, 0.78, 0.58),
 				"text": "«Спасибо, внучок. Давай я тебе дам 30 рублей. Я слышала ваш разговор с дядей Ваней и знаю, что тебе ещё нужно где-то 30 рублей. Так что держи.»",
 			},
 		]
 		_start_dialogue(lena_lines, _on_lena_reward)
 	else:
-		var lmsg := "«Ох, какой красивый телефон купил, внучок! Рада за тебя!»" if phone_bought else "«Спасибо за пшеницу, внучок! Славный хлебушек получится. Беги в сельский магазин за новым телефоном!»"
+		var lmsg := "«Ох, какой красивый телефон купил, Мишенька! Рада за тебя!»" if phone_bought else "«Спасибо за пшеницу, внучок! Славный хлебушек получится. Беги в сельский магазин за новым телефоном!»"
 		var thanks_lines: Array[Dictionary] = [
 			{
 				"speaker": "Баба Лена",
+				"voice": "lena",
 				"color": Color(1.0, 0.78, 0.58),
 				"text": lmsg,
 			},
@@ -603,7 +672,8 @@ func _check_garden_just_finished() -> void:
 	if _is_garden_work_done() and not vanya_paid:
 		var done_lines: Array[Dictionary] = [
 			{
-				"speaker": "💭 Мысли мальчика",
+				"speaker": "💭 Мысли Миши",
+				"voice": "misha",
 				"color": Color(0.62, 0.85, 1.0),
 				"text": "«Отлично! Плесень убрал, пустые места засадил и весь огород полил. Пойду скажу дяде Ване и заберу 70 рублей!»",
 			},
@@ -616,7 +686,8 @@ func _check_goal_reached() -> void:
 		celebration_shown = true
 		var win_lines: Array[Dictionary] = [
 			{
-				"speaker": "💭 Мысли мальчика",
+				"speaker": "💭 Мысли Миши",
+				"voice": "misha",
 				"color": Color(0.98, 0.88, 0.38),
 				"text": "«Ура! Я накопил ровно %d рублей! Побегу в деревенский магазин и куплю новый телефон за 100 рублей!»" % money,
 			},
@@ -635,7 +706,6 @@ func _start_dialogue(lines: Array[Dictionary], on_complete: Callable = Callable(
 	player.call("set_controls_enabled", false)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	dialogue_panel.visible = true
-	_play_sfx("blip")
 	_show_current_dialogue_line()
 
 
@@ -645,10 +715,24 @@ func _show_current_dialogue_line() -> void:
 	speaker_label.modulate = entry.get("color", Color.WHITE) as Color
 	dialogue_text.text = String(entry["text"])
 
+	_current_voice_id = String(entry.get("voice", "misha"))
+	if portrait_rect and _portraits.has(_current_voice_id):
+		portrait_rect.texture = _portraits[_current_voice_id]
+
+	_total_line_chars = dialogue_text.get_total_character_count()
+	dialogue_text.visible_characters = 0
+	_typed_chars = 0.0
+	_last_voice_char = -4
+	_line_typing = true
+	if sfx and sfx.has_method("play_voice"):
+		sfx.call("play_voice", _current_voice_id)
+
 
 func _advance_dialogue() -> void:
+	if sfx and sfx.has_method("stop_voice"):
+		sfx.call("stop_voice")
+	_line_typing = false
 	_dialogue_index += 1
-	_play_sfx("blip")
 	if _dialogue_index < _dialogue_lines.size():
 		_show_current_dialogue_line()
 	else:
@@ -663,14 +747,14 @@ func _advance_dialogue() -> void:
 
 func _update_hud() -> void:
 	if phone_bought:
-		quest_label.text = "🎉 Новый телефон куплен! Нажми [F], чтобы поиграть   |   💰 Деньги: %d ₽" % money
+		quest_label.text = "👦 %s  |  🎉 Новый телефон куплен! Нажми [F], чтобы поиграть  |  💰 %d ₽" % [HERO_NAME, money]
 		return
 
 	var task_text := ""
 	if money >= target_money:
-		task_text = "🏪 Цель: Купить телефон за 100 ₽ у продавца в магазине!"
+		task_text = "🏪 Купить телефон за 100 ₽ у продавца в магазине!"
 	elif not vanya_talked:
-		task_text = "📋 Цель: Поговорить с дядей Ваней у избы"
+		task_text = "📋 Поговорить с дядей Ваней у избы"
 	else:
 		var parts: PackedStringArray = []
 		if not vanya_paid:
@@ -687,4 +771,4 @@ func _update_hud() -> void:
 		task_text = "📋 " + "  •  ".join(parts)
 
 	var inv := "  |  🌾 Пшеница" if (wheat_picked and not lena_paid) else ""
-	quest_label.text = "%s   |   💰 Деньги: %d / %d ₽%s" % [task_text, money, target_money, inv]
+	quest_label.text = "👦 %s   |   %s   |   💰 %d / %d ₽%s" % [HERO_NAME, task_text, money, target_money, inv]

@@ -1,7 +1,22 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/textures/planks_albedo.png" id="1_032fp"]
+[ext_resource type="Texture2D" path="res://assets/textures/planks_normal.png" id="2_2fc2m"]
+[ext_resource type="Texture2D" path="res://assets/textures/roof_albedo.png" id="3_8r1wq"]
+[ext_resource type="Texture2D" path="res://assets/textures/roof_normal.png" id="4_ajxib"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_bdmwb"]
 size = Vector3(8.4, 0.06, 6.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y6sft"]
+albedo_color = Color(0.76, 0.63, 0.46, 1)
+albedo_texture = ExtResource("1_032fp")
+roughness = 0.76
+normal_enabled = true
+normal_texture = ExtResource("2_2fc2m")
+uv1_scale = Vector3(0.65, 0.65, 0.65)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lx5au"]
 albedo_color = Color(0.76, 0.66, 0.52, 1)
@@ -21,6 +36,17 @@ size = Vector3(1.6, 0.02, 0.9)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_2fc2m"]
 size = Vector3(8.4, 3.2, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m4ofw"]
+albedo_color = Color(0.95, 0.89, 0.74, 1)
+albedo_texture = ExtResource("1_032fp")
+roughness = 0.82
+normal_enabled = true
+normal_scale = 0.9
+normal_texture = ExtResource("2_2fc2m")
+uv1_scale = Vector3(0.55, 0.55, 0.55)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8r1wq"]
 albedo_color = Color(0.93, 0.87, 0.72, 1)
@@ -136,6 +162,17 @@ size = Vector3(8.6, 0.16, 7)
 [sub_resource type="BoxMesh" id="BoxMesh_ovj2c"]
 material = SubResource("StandardMaterial3D_yuijs")
 size = Vector3(8.6, 0.16, 7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_heatd"]
+albedo_color = Color(0.22, 0.54, 0.34, 1)
+albedo_texture = ExtResource("3_8r1wq")
+roughness = 0.74
+normal_enabled = true
+normal_scale = 1.35
+normal_texture = ExtResource("4_ajxib")
+uv1_scale = Vector3(0.55, 0.55, 0.55)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dfcnn"]
 albedo_color = Color(0.18, 0.48, 0.3, 1)
@@ -598,6 +635,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03, 0)
 shape = SubResource("BoxShape3D_bdmwb")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Building/ShopFloor" unique_id=1306126658]
+material_override = SubResource("StandardMaterial3D_y6sft")
 mesh = SubResource("BoxMesh_xfvoa")
 
 [node name="EntranceMat" type="MeshInstance3D" parent="Building" unique_id=1677241572]
@@ -611,6 +649,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.63, -3.29)
 shape = SubResource("BoxShape3D_2fc2m")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Building/BackWall" unique_id=1784245218]
+material_override = SubResource("StandardMaterial3D_m4ofw")
 mesh = SubResource("BoxMesh_ajxib")
 
 [node name="LeftWall" type="StaticBody3D" parent="Building" unique_id=1384797943]
@@ -620,6 +659,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.09, 1.63, 0)
 shape = SubResource("BoxShape3D_y6sft")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Building/LeftWall" unique_id=1144106130]
+material_override = SubResource("StandardMaterial3D_m4ofw")
 mesh = SubResource("BoxMesh_m4ofw")
 
 [node name="RightWall" type="StaticBody3D" parent="Building" unique_id=792615024]
@@ -629,6 +669,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.09, 1.63, 0)
 shape = SubResource("BoxShape3D_heatd")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Building/RightWall" unique_id=1857396541]
+material_override = SubResource("StandardMaterial3D_m4ofw")
 mesh = SubResource("BoxMesh_1v8qu")
 
 [node name="FrontDoorHeader" type="StaticBody3D" parent="Building" unique_id=1275997832]
@@ -638,6 +679,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.855, 3.29)
 shape = SubResource("BoxShape3D_44xle")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Building/FrontDoorHeader" unique_id=105018710]
+material_override = SubResource("StandardMaterial3D_m4ofw")
 mesh = SubResource("BoxMesh_24it5")
 
 [node name="FrontLow_-1_0" type="StaticBody3D" parent="Building" unique_id=328194128]
@@ -647,6 +689,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.575, 0.505, 3.29)
 shape = SubResource("BoxShape3D_7mqwv")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Building/FrontLow_-1_0" unique_id=1053545232]
+material_override = SubResource("StandardMaterial3D_m4ofw")
 mesh = SubResource("BoxMesh_gobkm")
 
 [node name="FrontHigh_-1_0" type="StaticBody3D" parent="Building" unique_id=2034307608]
@@ -656,6 +699,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.575, 2.855, 3.29)
 shape = SubResource("BoxShape3D_j14q8")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Building/FrontHigh_-1_0" unique_id=1230737243]
+material_override = SubResource("StandardMaterial3D_m4ofw")
 mesh = SubResource("BoxMesh_5u241")
 
 [node name="PillarOuter_-1_0" type="StaticBody3D" parent="Building" unique_id=1365236416]
@@ -692,6 +736,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.575, 0.505, 3.29)
 shape = SubResource("BoxShape3D_5lclc")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Building/FrontLow_1_0" unique_id=793641935]
+material_override = SubResource("StandardMaterial3D_m4ofw")
 mesh = SubResource("BoxMesh_ouqob")
 
 [node name="FrontHigh_1_0" type="StaticBody3D" parent="Building" unique_id=454332750]
@@ -701,6 +746,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.575, 2.855, 3.29)
 shape = SubResource("BoxShape3D_p0at6")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Building/FrontHigh_1_0" unique_id=1219102333]
+material_override = SubResource("StandardMaterial3D_m4ofw")
 mesh = SubResource("BoxMesh_c8dfh")
 
 [node name="PillarOuter_1_0" type="StaticBody3D" parent="Building" unique_id=1824938068]
@@ -741,10 +787,12 @@ mesh = SubResource("BoxMesh_ovj2c")
 
 [node name="RoofSlopeF" type="MeshInstance3D" parent="Building" unique_id=115398325]
 transform = Transform3D(1, 0, 0, 0, 0.9335804, -0.35836795, 0, 0.35836795, 0.9335804, 0, 3.98, 1.72)
+material_override = SubResource("StandardMaterial3D_heatd")
 mesh = SubResource("BoxMesh_3mj5r")
 
 [node name="RoofSlopeB" type="MeshInstance3D" parent="Building" unique_id=716007258]
 transform = Transform3D(1, 0, 0, 0, 0.9335804, 0.35836795, 0, -0.35836795, 0.9335804, 0, 3.98, -1.72)
+material_override = SubResource("StandardMaterial3D_heatd")
 mesh = SubResource("BoxMesh_l0cfq")
 
 [node name="SignBoard" type="MeshInstance3D" parent="Building" unique_id=2059057238]

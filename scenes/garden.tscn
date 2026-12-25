@@ -1,5 +1,8 @@
 [gd_scene format=3]
 
+[ext_resource type="Texture2D" path="res://assets/textures/earth_albedo.png" id="1_t3x5t"]
+[ext_resource type="Texture2D" path="res://assets/textures/earth_normal.png" id="2_4iwim"]
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_b0h10"]
 size = Vector3(0.12, 1, 4.2)
 
@@ -171,6 +174,17 @@ size = Vector3(0.18, 1.25, 0.18)
 [sub_resource type="BoxMesh" id="BoxMesh_d0o5p"]
 material = SubResource("StandardMaterial3D_js7m7")
 size = Vector3(0.18, 1.25, 0.18)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_k83q7"]
+albedo_color = Color(0.6, 0.48, 0.34, 1)
+albedo_texture = ExtResource("1_t3x5t")
+roughness = 0.94
+normal_enabled = true
+normal_scale = 1.2
+normal_texture = ExtResource("2_4iwim")
+uv1_scale = Vector3(0.45, 0.45, 0.45)
+uv1_triplanar = true
+uv1_world_triplanar = true
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3q564"]
 albedo_color = Color(0.58, 0.46, 0.32, 1)
@@ -2973,10 +2987,12 @@ mesh = SubResource("BoxMesh_d0o5p")
 
 [node name="MainGardenPath" type="MeshInstance3D" parent="." unique_id=1853908691]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.1, 0.015, 5.3)
+material_override = SubResource("StandardMaterial3D_k83q7")
 mesh = SubResource("BoxMesh_1mbgh")
 
 [node name="CrossGardenPath" type="MeshInstance3D" parent="." unique_id=990018611]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.9, 0.015, 7.5)
+material_override = SubResource("StandardMaterial3D_k83q7")
 mesh = SubResource("BoxMesh_4yw7j")
 
 [node name="WaterBarrelCol" type="StaticBody3D" parent="." unique_id=2112472339]

@@ -12,8 +12,11 @@ var water_surface_y: float = -0.10
 var has_new_phone: bool = false
 
 var _bob_time: float = 0.0
+var _last_bob_step: int = 0
+var _water_step_timer: float = 0.0
 var _base_neck_y: float = 1.6
 var _held_phone_node: Node3D = null
+var _sfx: Node = null
 
 @onready var neck: Node3D = $Neck
 @onready var camera: Camera3D = $Neck/Camera3D
@@ -23,6 +26,7 @@ var _held_phone_node: Node3D = null
 func _ready() -> void:
 	body_mesh.visible = false
 	_base_neck_y = neck.position.y
+	_sfx = get_parent().get_node_or_null("SFX")
 	_create_held_phone_visual()
 	set_controls_enabled(controls_enabled)
 
@@ -96,6 +100,37 @@ func look_in_direction(yaw_radians: float, pitch_radians: float = 0.0) -> void:
 	camera.rotation.x = clampf(pitch_radians, deg_to_rad(-80.0), deg_to_rad(80.0))
 
 
+func _detect_floor_surface() -> String:
+	for i in range(get_slide_collision_count()):
+		var col := get_slide_collision(i)
+		if col.get_normal().y > 0.55:
+			var obj := col.get_collider() as Node
+			while obj != null and obj != get_parent():
+				var nm := obj.name
+				if nm in ["Treehouse", "VillageShop", "WoodenPier", "WoodenRowboat", "PorchStep", "BalconyFloor", "StairsCollider"]:
+					return "wood"
+				if nm.begins_with("Slope") or nm == "DeepLakeBottom":
+					return "dirt"
+				obj = obj.get_parent()
+
+	# Check dirt road & garden path zones by world coordinates
+	var p := global_position
+	if absf(p.z - (-20.5)) < 2.8 or (absf(p.x - 26.5) < 2.5 and p.z > -24.0 and p.z < 20.0):
+		return "dirt"
+	if (p.x > 6.0 and p.x < 22.0 and p.z > -3.5 and p.z < 11.5):
+		return "dirt"
+	if (p.x > -17.0 and p.x < -5.5 and p.z > -10.5 and p.z < -4.5):
+		return "dirt"
+	return "grass"
+
+
+func _emit_step(surface: String, sprinting: bool) -> void:
+	if _sfx == null:
+		_sfx = get_parent().get_node_or_null("SFX")
+	if _sfx and _sfx.has_method("play_footstep"):
+		_sfx.call("play_footstep", surface, sprinting)
+
+
 func _unhandled_input(event: InputEvent) -> void:
 	if not controls_enabled:
 		return
@@ -122,6 +157,7 @@ func _physics_process(delta: float) -> void:
 
 	var submerge_depth := water_surface_y - global_position.y
 	var actively_in_water := in_water and submerge_depth > 0.12
+	var was_on_floor := is_on_floor()
 
 	if actively_in_water:
 		if not is_on_floor():
@@ -139,6 +175,7 @@ func _physics_process(delta: float) -> void:
 
 		if Input.is_action_just_pressed("jump") and is_on_floor():
 			velocity.y = jump_velocity
+			_emit_step(_detect_floor_surface(), true)
 
 	var sprinting := Input.is_action_pressed("sprint") and not actively_in_water
 	var cur_speed := water_move_speed if actively_in_water else (sprint_speed if sprinting else move_speed)
@@ -154,11 +191,25 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-	# Subtle realistic walking head-bob & held phone sway
+	# Landing thud on touching floor from a jump
+	if not was_on_floor and is_on_floor() and not actively_in_water:
+		_emit_step(_detect_floor_surface(), true)
+
+	# Realistic walking head-bob & stride-synchronized surface footsteps
 	var horiz_speed := Vector2(velocity.x, velocity.z).length()
-	if is_on_floor() and horiz_speed > 0.4 and not actively_in_water:
-		_bob_time += delta * horiz_speed * 2.1
+	if actively_in_water and horiz_speed > 0.45:
+		_water_step_timer += delta
+		if _water_step_timer >= 0.52:
+			_water_step_timer = 0.0
+			_emit_step("water", false)
+		neck.position.y = lerpf(neck.position.y, _base_neck_y, delta * 8.0)
+	elif is_on_floor() and horiz_speed > 0.45:
+		_bob_time += delta * horiz_speed * 2.05
 		neck.position.y = _base_neck_y + sin(_bob_time) * 0.038
+		var cur_step := int((_bob_time + PI * 0.5) / PI)
+		if cur_step > _last_bob_step:
+			_last_bob_step = cur_step
+			_emit_step(_detect_floor_surface(), sprinting)
 	else:
 		neck.position.y = lerpf(neck.position.y, _base_neck_y, delta * 10.0)
 

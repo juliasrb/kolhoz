@@ -15,6 +15,7 @@ var _skip_requested: bool = false
 var _is_typing: bool = false
 var _finished: bool = false
 var _active_tween: Tween = null
+var _sfx: Node = null
 
 @onready var treehouse: Node3D = get_node(treehouse_path)
 @onready var boy: Node3D = get_node(boy_path)
@@ -46,6 +47,7 @@ var _active_tween: Tween = null
 
 
 func _ready() -> void:
+	_sfx = get_parent().get_node_or_null("SFX")
 	player.set_controls_enabled(false)
 	gameplay_hud.visible = false
 	intro_ui.visible = true
@@ -106,10 +108,9 @@ func _tween_camera_local(local_pos: Vector3, local_target: Vector3, duration: fl
 
 
 func _setup_initial_pose() -> void:
-	# Boy starts lying on his back on the bed in the treehouse
 	boy.visible = true
 	boy.global_position = _th_pos(Vector3(-1.85, 0.08, -0.15))
-	boy.rotation = Vector3(0.0, 0.0, 0.0)
+	boy.rotation = Vector3.ZERO
 
 	torso_pivot.rotation = Vector3(deg_to_rad(84.0), 0.0, 0.0)
 	neck_pivot.rotation = Vector3(deg_to_rad(-10.0), 0.0, 0.0)
@@ -118,7 +119,6 @@ func _setup_initial_pose() -> void:
 	shoulder_left.rotation = Vector3(deg_to_rad(75.0), 0.0, deg_to_rad(8.0))
 	shoulder_right.rotation = Vector3(deg_to_rad(75.0), 0.0, deg_to_rad(-8.0))
 
-	# Phone starts resting on the bedside nightstand
 	phone.freeze = true
 	phone.linear_velocity = Vector3.ZERO
 	phone.angular_velocity = Vector3.ZERO
@@ -128,7 +128,6 @@ func _setup_initial_pose() -> void:
 	phone_light.light_energy = 0.0
 	_set_phone_screen_color(Color(0.04, 0.05, 0.07), Color(0.0, 0.0, 0.0))
 
-	# Shot 1: cozy morning view inside the treehouse framing bed, window & boy
 	_set_camera_local(Vector3(1.15, 1.62, -1.65), Vector3(-1.45, 0.78, -0.05), 56.0)
 
 
@@ -152,7 +151,12 @@ func _wait_seconds(duration: float) -> void:
 		elapsed += get_process_delta_time()
 
 
-func _show_thought(title: String, message: String, auto_hold_seconds: float) -> void:
+func _play_wood_step() -> void:
+	if _sfx and _sfx.has_method("play_footstep") and not _skip_requested:
+		_sfx.call("play_footstep", "wood", false)
+
+
+func _show_thought(title: String, message: String, auto_hold_seconds: float, speak_voice: bool = true) -> void:
 	if _skip_requested:
 		return
 
@@ -166,17 +170,27 @@ func _show_thought(title: String, message: String, auto_hold_seconds: float) -> 
 	_is_typing = true
 	_advance_requested = false
 
+	var plain := thought_label.get_parsed_text()
 	var total_chars := thought_label.get_total_character_count()
 	var chars_per_sec := 34.0
 	var shown := 0.0
+	var last_spoken_idx := -4
 
 	while _is_typing and not _skip_requested:
 		await get_tree().process_frame
 		shown += get_process_delta_time() * chars_per_sec
 		var count := int(shown)
 		thought_label.visible_characters = count
+		if speak_voice and _sfx and count - last_spoken_idx >= 3 and count < plain.length():
+			var ch := plain[count]
+			if ch != " " and ch != "«" and ch != "»" and ch != "." and ch != ",":
+				last_spoken_idx = count
+				_sfx.call("play_voice", "misha")
 		if count >= total_chars:
 			_is_typing = false
+
+	if _sfx and _sfx.has_method("stop_voice"):
+		_sfx.call("stop_voice")
 
 	thought_label.visible_characters = -1
 	continue_label.visible = true
@@ -192,10 +206,9 @@ func _hide_thought() -> void:
 
 
 func _run_cutscene() -> void:
-	# Small morning pause while lying in bed
 	await _wait_seconds(0.8)
 
-	# Step 1: Boy wakes up, sits up in bed, pushes blanket back slightly
+	# Step 1: Misha wakes up, sits up in bed
 	if not _skip_requested:
 		_active_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN_OUT)
 		_active_tween.tween_property(torso_pivot, "rotation:x", deg_to_rad(4.0), 1.2)
@@ -206,7 +219,7 @@ func _run_cutscene() -> void:
 		_active_tween.tween_property(blanket, "position:z", -0.55, 1.0)
 		await _wait_seconds(1.25)
 
-	# Step 2: Swings legs over the edge of the bed and stands up on the wooden floor
+	# Step 2: Swings legs over the edge of the bed and stands up on the wooden floor (with wood footsteps!)
 	if not _skip_requested:
 		_active_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		_active_tween.tween_property(boy, "rotation:y", deg_to_rad(-90.0), 0.75)
@@ -223,25 +236,29 @@ func _run_cutscene() -> void:
 		_active_tween.tween_property(hip_right, "rotation:x", 0.0, 0.85)
 		_active_tween.tween_property(shoulder_left, "rotation:x", 0.0, 0.85)
 		_active_tween.tween_property(shoulder_right, "rotation:x", 0.0, 0.85)
-		await _wait_seconds(0.95)
+		await _wait_seconds(0.45)
+		_play_wood_step()
+		await _wait_seconds(0.45)
+		_play_wood_step()
 
-	# Step 3: Thought 1 — "Надо бы поиграть в телефон"
+	# Step 3: Thought 1
 	await _show_thought(
-		"💭 Мысли мальчика",
+		"💭 Мысли Миши",
 		"«Надо бы поиграть в телефон»",
-		2.8
+		2.8,
+		true
 	)
 	_hide_thought()
 
-	# Step 4: Turns toward nightstand, picks up phone, tries to turn it on — it's broken!
+	# Step 4: Misha picks up phone — broken!
 	if not _skip_requested:
 		_tween_camera_local(Vector3(0.28, 1.38, 0.62), Vector3(-0.72, 1.08, 0.02), 0.8, 46.0)
 		_active_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		_active_tween.tween_property(boy, "rotation:y", deg_to_rad(-45.0), 0.45)
 		_active_tween.tween_property(shoulder_right, "rotation:x", deg_to_rad(68.0), 0.45)
+		_play_wood_step()
 		await _wait_seconds(0.45)
 
-	# Attach phone to boy's right hand and hold it up in front of him
 	if not _skip_requested:
 		phone.reparent(hand_socket, false)
 		phone.position = Vector3(0.0, -0.04, -0.04)
@@ -254,7 +271,6 @@ func _run_cutscene() -> void:
 		_active_tween.tween_property(neck_pivot, "rotation:x", deg_to_rad(16.0), 0.5)
 		await _wait_seconds(0.55)
 
-	# Phone tries to turn on: flickers red/broken crack, boy taps & shakes it, screen dies completely
 	if not _skip_requested:
 		phone_crack.visible = true
 		for i in range(3):
@@ -266,7 +282,6 @@ func _run_cutscene() -> void:
 			phone_light.light_energy = 0.0
 			await _wait_seconds(0.10)
 
-		# Boy shakes the dead phone & shakes head in frustration
 		var shake_tw := create_tween().set_trans(Tween.TRANS_SINE)
 		shake_tw.tween_property(shoulder_right, "rotation:x", deg_to_rad(82.0), 0.12)
 		shake_tw.tween_property(shoulder_right, "rotation:x", deg_to_rad(60.0), 0.12)
@@ -275,33 +290,31 @@ func _run_cutscene() -> void:
 		await _wait_seconds(0.55)
 
 		await _show_thought(
-			"📵 Сломанный телефон",
+			"📵 Телефон Миши",
 			"[i]Экран покрыт трещинами, мигнул и погас — телефон совсем не работает, сломался.[/i]",
-			2.4
+			2.4,
+			false
 		)
 		_hide_thought()
 
-	# Step 5: Camera frames boy + open treehouse window; boy winds up and throws the phone out!
+	# Step 5: Misha throws broken phone out the open window
 	if not _skip_requested:
 		_tween_camera_local(Vector3(-1.55, 1.55, -1.20), Vector3(1.85, 1.22, -0.10), 0.55, 58.0)
 		_active_tween = create_tween().set_parallel(true).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 		_active_tween.tween_property(neck_pivot, "rotation:x", 0.0, 0.35)
 		_active_tween.tween_property(shoulder_left, "rotation", Vector3(deg_to_rad(15.0), 0.0, 0.0), 0.35)
-		# Wind-up arm back overhead
 		_active_tween.tween_property(shoulder_right, "rotation", Vector3(deg_to_rad(185.0), deg_to_rad(-10.0), 0.0), 0.45)
+		_play_wood_step()
 		await _wait_seconds(0.5)
 
 	if not _skip_requested:
-		# Swing arm forward toward the open window to throw!
 		var throw_tw := create_tween().set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
 		throw_tw.tween_property(shoulder_right, "rotation", Vector3(deg_to_rad(78.0), deg_to_rad(4.0), 0.0), 0.18)
 		await _wait_seconds(0.10)
 
-		# Release phone as physics RigidBody3D flying out the open +X window!
 		_launch_phone_out_window()
 		await _wait_seconds(1.25)
 
-		# Lower arm back to relaxed stance
 		var relax_tw := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE)
 		relax_tw.tween_property(shoulder_right, "rotation", Vector3.ZERO, 0.5)
 		relax_tw.tween_property(shoulder_left, "rotation", Vector3.ZERO, 0.5)
@@ -310,11 +323,12 @@ func _run_cutscene() -> void:
 	else:
 		_launch_phone_out_window()
 
-	# Step 6: Thought 2 — earning 100 rubles for a new phone, go ask Uncle Vanya!
+	# Step 6: Thought 2
 	await _show_thought(
-		"💭 Мысли мальчика",
+		"💭 Мысли Миши",
 		"«Как бы заработать на новый телефон? Он стоит всего 100 рублей. Надо бы на какую-то работу устроиться. Пойду спрошу у дяди Вани»",
-		6.5
+		6.5,
+		true
 	)
 	_hide_thought()
 
@@ -328,7 +342,6 @@ func _launch_phone_out_window() -> void:
 	phone_light.light_energy = 0.0
 	_set_phone_screen_color(Color(0.03, 0.03, 0.04), Color(0.0, 0.0, 0.0))
 
-	# Position cleanly aimed toward the open +X window so even on skip it lands outside
 	if _skip_requested:
 		phone.global_position = _th_pos(Vector3(3.6, 1.2, -0.1))
 	else:
@@ -347,10 +360,11 @@ func _finish_cutscene() -> void:
 	_finished = true
 	if _active_tween and _active_tween.is_running():
 		_active_tween.kill()
+	if _sfx and _sfx.has_method("stop_voice"):
+		_sfx.call("stop_voice")
 
 	thought_panel.visible = false
 
-	# Place player right where the boy stood inside the treehouse, facing the exit doorway (-Z)
 	player.global_position = _th_pos(Vector3(-0.65, 0.05, -0.15))
 	player.rotation = Vector3.ZERO
 	player.look_in_direction(treehouse.global_rotation.y, deg_to_rad(-4.0))
