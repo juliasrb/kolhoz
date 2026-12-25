@@ -13,6 +13,7 @@
 [ext_resource type="PackedScene" path="res://scenes/shop.tscn" id="4_trceg"]
 [ext_resource type="Script" path="res://scripts/player.gd" id="5_choun"]
 [ext_resource type="Texture2D" path="res://assets/textures/grass_albedo.png" id="5_y6deb"]
+[ext_resource type="Script" path="res://scripts/human_character.gd" id="5_yc10j"]
 [ext_resource type="Texture2D" path="res://assets/textures/grass_normal.png" id="6_og1vs"]
 [ext_resource type="Script" path="res://scripts/intro_cutscene.gd" id="6_ya4ey"]
 [ext_resource type="Script" path="res://scripts/village_quests.gd" id="9_85g3d"]
@@ -146,151 +147,930 @@ size = Vector3(1.4, 1, 1.4)
 radius = 0.38
 height = 1.9
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5poiv"]
-albedo_color = Color(0.18, 0.15, 0.13, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jscy8"]
+albedo_color = Color(0.17, 0.14, 0.12, 1)
+roughness = 0.72
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_pm3ni"]
+material = SubResource("StandardMaterial3D_jscy8")
+radius = 0.068
+height = 0.23
+radial_segments = 20
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_y6deb"]
+material = SubResource("StandardMaterial3D_jscy8")
+top_radius = 0.072
+bottom_radius = 0.068
+height = 0.28
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_og1vs"]
+albedo_color = Color(0.22, 0.27, 0.34, 1)
 roughness = 0.85
 
-[sub_resource type="BoxMesh" id="BoxMesh_2cjbq"]
-material = SubResource("StandardMaterial3D_5poiv")
-size = Vector3(0.38, 0.26, 0.28)
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2wyq8"]
+material = SubResource("StandardMaterial3D_og1vs")
+radius = 0.086
+height = 0.66
+radial_segments = 20
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vxglm"]
+material = SubResource("StandardMaterial3D_jscy8")
+radius = 0.068
+height = 0.23
+radial_segments = 20
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_2f3dj"]
+material = SubResource("StandardMaterial3D_jscy8")
+top_radius = 0.072
+bottom_radius = 0.068
+height = 0.28
+radial_segments = 20
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_yq6so"]
+material = SubResource("StandardMaterial3D_og1vs")
+radius = 0.086
+height = 0.66
+radial_segments = 20
+
+[sub_resource type="SphereMesh" id="SphereMesh_fv21b"]
+material = SubResource("StandardMaterial3D_og1vs")
+radius = 0.19
+height = 0.38
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5q0nq"]
+albedo_color = Color(0.25, 0.46, 0.31, 1)
+roughness = 0.82
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_dgi5k"]
+material = SubResource("StandardMaterial3D_5q0nq")
+radius = 0.2
+height = 0.64
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kmb1v"]
+albedo_color = Color(0.3, 0.18, 0.1, 1)
+roughness = 0.65
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_fuf3a"]
+material = SubResource("StandardMaterial3D_kmb1v")
+top_radius = 0.198
+bottom_radius = 0.198
+height = 0.065
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c6pm6"]
+albedo_color = Color(0.88, 0.72, 0.26, 1)
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_5he1u"]
+material = SubResource("StandardMaterial3D_c6pm6")
+size = Vector3(0.065, 0.075, 0.03)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5poiv"]
+material = SubResource("StandardMaterial3D_5q0nq")
+top_radius = 0.088
+bottom_radius = 0.11
+height = 0.06
+radial_segments = 20
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_chjal"]
-albedo_color = Color(0.24, 0.28, 0.34, 1)
-roughness = 0.85
+albedo_color = Color(0.85, 0.82, 0.74, 1)
+roughness = 0.78
 
-[sub_resource type="BoxMesh" id="BoxMesh_cjqg0"]
+[sub_resource type="SphereMesh" id="SphereMesh_vchkt"]
 material = SubResource("StandardMaterial3D_chjal")
-size = Vector3(0.38, 0.62, 0.24)
+radius = 0.012
+height = 0.024
+radial_segments = 24
+rings = 16
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vchkt"]
-albedo_color = Color(0.26, 0.45, 0.32, 1)
-roughness = 0.85
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_txyw0"]
+albedo_color = Color(0.85, 0.82, 0.74, 1)
+roughness = 0.78
 
-[sub_resource type="BoxMesh" id="BoxMesh_txyw0"]
-material = SubResource("StandardMaterial3D_vchkt")
-size = Vector3(0.48, 0.62, 0.28)
+[sub_resource type="SphereMesh" id="SphereMesh_vc5cj"]
+material = SubResource("StandardMaterial3D_txyw0")
+radius = 0.012
+height = 0.024
+radial_segments = 24
+rings = 16
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vc5cj"]
-albedo_color = Color(0.26, 0.45, 0.32, 1)
-roughness = 0.85
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nvyfr"]
+albedo_color = Color(0.85, 0.82, 0.74, 1)
+roughness = 0.78
 
-[sub_resource type="BoxMesh" id="BoxMesh_nvyfr"]
-material = SubResource("StandardMaterial3D_vc5cj")
-size = Vector3(0.13, 0.54, 0.13)
+[sub_resource type="SphereMesh" id="SphereMesh_ty1g6"]
+material = SubResource("StandardMaterial3D_nvyfr")
+radius = 0.012
+height = 0.024
+radial_segments = 24
+rings = 16
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ty1g6"]
-albedo_color = Color(0.26, 0.45, 0.32, 1)
-roughness = 0.85
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_j2jfr"]
+material = SubResource("StandardMaterial3D_5q0nq")
+radius = 0.068
+height = 0.3
+radial_segments = 20
 
-[sub_resource type="BoxMesh" id="BoxMesh_j2jfr"]
-material = SubResource("StandardMaterial3D_ty1g6")
-size = Vector3(0.13, 0.54, 0.13)
+[sub_resource type="CylinderMesh" id="CylinderMesh_bjg73"]
+material = SubResource("StandardMaterial3D_5q0nq")
+top_radius = 0.073
+bottom_radius = 0.073
+height = 0.05
+radial_segments = 20
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bjg73"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bu4jf"]
 albedo_color = Color(0.92, 0.73, 0.58, 1)
+roughness = 0.62
+rim_enabled = true
+rim = 0.22
+rim_tint = 0.45
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_o7ddy"]
+material = SubResource("StandardMaterial3D_bu4jf")
+radius = 0.054
+height = 0.28
+radial_segments = 20
+
+[sub_resource type="SphereMesh" id="SphereMesh_0loja"]
+material = SubResource("StandardMaterial3D_bu4jf")
+radius = 0.055
+height = 0.11
+radial_segments = 24
+rings = 16
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_ids8r"]
+material = SubResource("StandardMaterial3D_5q0nq")
+radius = 0.068
+height = 0.3
+radial_segments = 20
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_dnhof"]
+material = SubResource("StandardMaterial3D_5q0nq")
+top_radius = 0.073
+bottom_radius = 0.073
+height = 0.05
+radial_segments = 20
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1v6qk"]
+material = SubResource("StandardMaterial3D_bu4jf")
+radius = 0.054
+height = 0.28
+radial_segments = 20
+
+[sub_resource type="SphereMesh" id="SphereMesh_augu2"]
+material = SubResource("StandardMaterial3D_bu4jf")
+radius = 0.055
+height = 0.11
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tm6hj"]
+albedo_color = Color(0.92, 0.73, 0.58, 1)
+roughness = 0.62
+rim_enabled = true
+rim = 0.22
+rim_tint = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_kf5aa"]
+material = SubResource("StandardMaterial3D_tm6hj")
+top_radius = 0.05
+bottom_radius = 0.058
+height = 0.11
+radial_segments = 20
+
+[sub_resource type="SphereMesh" id="SphereMesh_t5ykj"]
+material = SubResource("StandardMaterial3D_tm6hj")
+radius = 0.135
+height = 0.27
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_e755i"]
+material = SubResource("StandardMaterial3D_tm6hj")
+radius = 0.052
+height = 0.104
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ro3en"]
+albedo_color = Color(0.92, 0.66620004, 0.5448, 1)
+roughness = 0.62
+rim_enabled = true
+rim = 0.22
+rim_tint = 0.45
+
+[sub_resource type="SphereMesh" id="SphereMesh_od4ux"]
+material = SubResource("StandardMaterial3D_ro3en")
+radius = 0.028
+height = 0.056
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xhfw6"]
+albedo_color = Color(0.8878, 0.70445, 0.55969995, 1)
+roughness = 0.62
+rim_enabled = true
+rim = 0.22
+rim_tint = 0.45
+
+[sub_resource type="SphereMesh" id="SphereMesh_1epgm"]
+material = SubResource("StandardMaterial3D_xhfw6")
+radius = 0.025
+height = 0.05
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_152kg"]
+material = SubResource("StandardMaterial3D_ro3en")
+radius = 0.028
+height = 0.056
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_r4e17"]
+material = SubResource("StandardMaterial3D_xhfw6")
+radius = 0.025
+height = 0.05
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y57op"]
+albedo_color = Color(0.97, 0.97, 0.98, 1)
+roughness = 0.22
+
+[sub_resource type="SphereMesh" id="SphereMesh_mlv25"]
+material = SubResource("StandardMaterial3D_y57op")
+radius = 0.02
+height = 0.04
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a82wo"]
+albedo_color = Color(0.45, 0.29, 0.14, 1)
+roughness = 0.18
+
+[sub_resource type="SphereMesh" id="SphereMesh_gdvew"]
+material = SubResource("StandardMaterial3D_a82wo")
+radius = 0.0112
+height = 0.0224
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kjtvk"]
+albedo_color = Color(0.05, 0.05, 0.07, 1)
+roughness = 0.1
+
+[sub_resource type="SphereMesh" id="SphereMesh_xrs0c"]
+material = SubResource("StandardMaterial3D_kjtvk")
+radius = 0.0058
+height = 0.0116
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xljpf"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_j4bwh"]
+material = SubResource("StandardMaterial3D_xljpf")
+radius = 0.0023
+height = 0.0046
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_ksmap"]
+material = SubResource("StandardMaterial3D_xhfw6")
+radius = 0.0215
+height = 0.043
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ygd8o"]
+albedo_color = Color(0.32, 0.25, 0.19, 1)
+roughness = 0.82
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2s0kr"]
+material = SubResource("StandardMaterial3D_ygd8o")
+radius = 0.0052
+height = 0.038
+radial_segments = 20
+
+[sub_resource type="SphereMesh" id="SphereMesh_xaipn"]
+material = SubResource("StandardMaterial3D_y57op")
+radius = 0.02
+height = 0.04
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_ndrjj"]
+material = SubResource("StandardMaterial3D_a82wo")
+radius = 0.0112
+height = 0.0224
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_ih3m7"]
+material = SubResource("StandardMaterial3D_kjtvk")
+radius = 0.0058
+height = 0.0116
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_11yus"]
+material = SubResource("StandardMaterial3D_xljpf")
+radius = 0.0023
+height = 0.0046
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_b6ruc"]
+material = SubResource("StandardMaterial3D_xhfw6")
+radius = 0.0215
+height = 0.043
+radial_segments = 24
+rings = 16
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_155or"]
+material = SubResource("StandardMaterial3D_ygd8o")
+radius = 0.0052
+height = 0.038
+radial_segments = 20
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vtx2l"]
+material = SubResource("StandardMaterial3D_xhfw6")
+radius = 0.0095
+height = 0.044
+radial_segments = 20
+
+[sub_resource type="SphereMesh" id="SphereMesh_63lxy"]
+material = SubResource("StandardMaterial3D_xhfw6")
+radius = 0.0132
+height = 0.0264
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_fjhjs"]
+material = SubResource("StandardMaterial3D_xhfw6")
+radius = 0.0085
+height = 0.017
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bfu41"]
+albedo_color = Color(0.2, 0.05, 0.06, 1)
+roughness = 0.92
+
+[sub_resource type="SphereMesh" id="SphereMesh_r4ag1"]
+material = SubResource("StandardMaterial3D_bfu41")
+radius = 0.0032
+height = 0.0064
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_v0wtd"]
+material = SubResource("StandardMaterial3D_xhfw6")
+radius = 0.0085
+height = 0.017
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_sgvw8"]
+material = SubResource("StandardMaterial3D_bfu41")
+radius = 0.0032
+height = 0.0064
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_6nfnn"]
+material = SubResource("StandardMaterial3D_bfu41")
+radius = 0.02
+height = 0.04
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ue30"]
+albedo_color = Color(0.95, 0.94, 0.9, 1)
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_k42av"]
+material = SubResource("StandardMaterial3D_4ue30")
+size = Vector3(0.026, 0.0045, 0.005)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gr8w0"]
+albedo_color = Color(0.76, 0.34, 0.36, 1)
+roughness = 0.65
+
+[sub_resource type="SphereMesh" id="SphereMesh_673bd"]
+material = SubResource("StandardMaterial3D_gr8w0")
+radius = 0.011
+height = 0.022
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_akjxb"]
+albedo_color = Color(0.76, 0.44, 0.4, 1)
+roughness = 0.48
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_vrx01"]
+material = SubResource("StandardMaterial3D_akjxb")
+radius = 0.0048
+height = 0.043
+radial_segments = 20
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1uevf"]
+material = SubResource("StandardMaterial3D_akjxb")
+radius = 0.0054
+height = 0.04
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tc087"]
+albedo_color = Color(0.36, 0.29, 0.23, 1)
+roughness = 0.82
+
+[sub_resource type="SphereMesh" id="SphereMesh_73205"]
+material = SubResource("StandardMaterial3D_tc087")
+radius = 0.138
+height = 0.276
+radial_segments = 24
+rings = 16
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_0tljd"]
+material = SubResource("StandardMaterial3D_tc087")
+radius = 0.012
+height = 0.048
+radial_segments = 20
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_mgpkq"]
+material = SubResource("StandardMaterial3D_tc087")
+radius = 0.012
+height = 0.048
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xmrkg"]
+albedo_color = Color(0.85, 0.73, 0.38, 1)
 roughness = 0.8
 
-[sub_resource type="SphereMesh" id="SphereMesh_bu4jf"]
-material = SubResource("StandardMaterial3D_bjg73")
-radius = 0.17
-height = 0.34
+[sub_resource type="CylinderMesh" id="CylinderMesh_wvlrk"]
+material = SubResource("StandardMaterial3D_xmrkg")
+top_radius = 0.25
+bottom_radius = 0.27
+height = 0.022
+radial_segments = 20
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o7ddy"]
-albedo_color = Color(0.35, 0.28, 0.22, 1)
-roughness = 0.85
+[sub_resource type="CylinderMesh" id="CylinderMesh_engxj"]
+material = SubResource("StandardMaterial3D_xmrkg")
+top_radius = 0.132
+bottom_radius = 0.148
+height = 0.115
+radial_segments = 20
 
-[sub_resource type="BoxMesh" id="BoxMesh_0loja"]
-material = SubResource("StandardMaterial3D_o7ddy")
-size = Vector3(0.14, 0.04, 0.05)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_raiwf"]
+albedo_color = Color(0.58, 0.22, 0.18, 1)
+roughness = 0.78
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ids8r"]
-albedo_color = Color(0.84, 0.72, 0.38, 1)
-roughness = 0.85
-
-[sub_resource type="BoxMesh" id="BoxMesh_dnhof"]
-material = SubResource("StandardMaterial3D_ids8r")
-size = Vector3(0.52, 0.04, 0.52)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1v6qk"]
-albedo_color = Color(0.8, 0.67, 0.34, 1)
-roughness = 0.85
-
-[sub_resource type="BoxMesh" id="BoxMesh_augu2"]
-material = SubResource("StandardMaterial3D_1v6qk")
-size = Vector3(0.32, 0.14, 0.32)
+[sub_resource type="CylinderMesh" id="CylinderMesh_roort"]
+material = SubResource("StandardMaterial3D_raiwf")
+top_radius = 0.149
+bottom_radius = 0.151
+height = 0.026
+radial_segments = 20
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0ld40"]
 radius = 0.38
 height = 1.76
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gqmmt"]
-albedo_color = Color(0.2, 0.15, 0.12, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gm02q"]
+albedo_color = Color(0.22, 0.16, 0.13, 1)
+roughness = 0.75
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_07pt3"]
+material = SubResource("StandardMaterial3D_gm02q")
+radius = 0.056
+height = 0.2
+radial_segments = 20
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_37xlc"]
+material = SubResource("StandardMaterial3D_gm02q")
+radius = 0.056
+height = 0.2
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_83607"]
+albedo_color = Color(0.24, 0.42, 0.65, 1)
 roughness = 0.85
 
-[sub_resource type="BoxMesh" id="BoxMesh_yc10j"]
-material = SubResource("StandardMaterial3D_gqmmt")
-size = Vector3(0.34, 0.14, 0.26)
+[sub_resource type="CylinderMesh" id="CylinderMesh_vny5k"]
+material = SubResource("StandardMaterial3D_83607")
+top_radius = 0.17
+bottom_radius = 0.34
+height = 0.88
+radial_segments = 20
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jscy8"]
-albedo_color = Color(0.26, 0.42, 0.64, 1)
-roughness = 0.85
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_pm3ni"]
-material = SubResource("StandardMaterial3D_jscy8")
-top_radius = 0.24
-bottom_radius = 0.38
-height = 0.86
-radial_segments = 12
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_og1vs"]
-albedo_color = Color(0.95, 0.94, 0.9, 1)
-roughness = 0.8
-
-[sub_resource type="BoxMesh" id="BoxMesh_2wyq8"]
-material = SubResource("StandardMaterial3D_og1vs")
-size = Vector3(0.36, 0.72, 0.06)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2f3dj"]
-albedo_color = Color(0.58, 0.26, 0.32, 1)
-roughness = 0.85
-
-[sub_resource type="BoxMesh" id="BoxMesh_yq6so"]
-material = SubResource("StandardMaterial3D_2f3dj")
-size = Vector3(0.44, 0.5, 0.26)
-
-[sub_resource type="BoxMesh" id="BoxMesh_tel4y"]
-material = SubResource("StandardMaterial3D_2f3dj")
-size = Vector3(0.12, 0.46, 0.12)
-
-[sub_resource type="BoxMesh" id="BoxMesh_qkpxi"]
-material = SubResource("StandardMaterial3D_2f3dj")
-size = Vector3(0.12, 0.46, 0.12)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5q0nq"]
-albedo_color = Color(0.94, 0.77, 0.63, 1)
-roughness = 0.8
-
-[sub_resource type="SphereMesh" id="SphereMesh_dgi5k"]
-material = SubResource("StandardMaterial3D_5q0nq")
-radius = 0.16
-height = 0.32
-radial_segments = 14
-rings = 8
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kmb1v"]
-albedo_color = Color(0.82, 0.18, 0.18, 1)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8lcmr"]
+albedo_color = Color(0.96, 0.95, 0.92, 1)
 roughness = 0.78
 
-[sub_resource type="SphereMesh" id="SphereMesh_fuf3a"]
-material = SubResource("StandardMaterial3D_kmb1v")
-radius = 0.174
-height = 0.28
-radial_segments = 14
-rings = 8
+[sub_resource type="CylinderMesh" id="CylinderMesh_ga3rw"]
+material = SubResource("StandardMaterial3D_8lcmr")
+top_radius = 0.176
+bottom_radius = 0.29
+height = 0.7
+radial_segments = 20
 
-[sub_resource type="BoxMesh" id="BoxMesh_pibwh"]
-material = SubResource("StandardMaterial3D_kmb1v")
-size = Vector3(0.12, 0.1, 0.06)
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f5chs"]
+albedo_color = Color(0.6, 0.25, 0.33, 1)
+roughness = 0.84
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_eh25q"]
+material = SubResource("StandardMaterial3D_f5chs")
+radius = 0.185
+height = 0.54
+radial_segments = 20
+
+[sub_resource type="BoxMesh" id="BoxMesh_joh2r"]
+material = SubResource("StandardMaterial3D_8lcmr")
+size = Vector3(0.22, 0.24, 0.04)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_yton5"]
+material = SubResource("StandardMaterial3D_f5chs")
+radius = 0.06
+height = 0.36
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4ahvx"]
+albedo_color = Color(0.95, 0.79, 0.66, 1)
+roughness = 0.62
+rim_enabled = true
+rim = 0.22
+rim_tint = 0.45
+
+[sub_resource type="SphereMesh" id="SphereMesh_2cr71"]
+material = SubResource("StandardMaterial3D_4ahvx")
+radius = 0.046
+height = 0.092
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_1hbcg"]
+material = SubResource("StandardMaterial3D_4ahvx")
+radius = 0.048
+height = 0.096
+radial_segments = 24
+rings = 16
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_m4o51"]
+material = SubResource("StandardMaterial3D_f5chs")
+radius = 0.06
+height = 0.36
+radial_segments = 20
+
+[sub_resource type="SphereMesh" id="SphereMesh_jp61a"]
+material = SubResource("StandardMaterial3D_4ahvx")
+radius = 0.046
+height = 0.092
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_esrwe"]
+material = SubResource("StandardMaterial3D_4ahvx")
+radius = 0.048
+height = 0.096
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4b36k"]
+albedo_color = Color(0.95, 0.79, 0.66, 1)
+roughness = 0.62
+rim_enabled = true
+rim = 0.22
+rim_tint = 0.45
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_1v8b0"]
+material = SubResource("StandardMaterial3D_4b36k")
+top_radius = 0.05
+bottom_radius = 0.058
+height = 0.11
+radial_segments = 20
+
+[sub_resource type="SphereMesh" id="SphereMesh_683hg"]
+material = SubResource("StandardMaterial3D_4b36k")
+radius = 0.135
+height = 0.27
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_ow8of"]
+material = SubResource("StandardMaterial3D_4b36k")
+radius = 0.052
+height = 0.104
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hj4tt"]
+albedo_color = Color(0.94339997, 0.713, 0.6072, 1)
+roughness = 0.62
+rim_enabled = true
+rim = 0.22
+rim_tint = 0.45
+
+[sub_resource type="SphereMesh" id="SphereMesh_kqx4a"]
+material = SubResource("StandardMaterial3D_hj4tt")
+radius = 0.028
+height = 0.056
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pfcs8"]
+albedo_color = Color(0.91674995, 0.76235, 0.6369, 1)
+roughness = 0.62
+rim_enabled = true
+rim = 0.22
+rim_tint = 0.45
+
+[sub_resource type="SphereMesh" id="SphereMesh_50d7c"]
+material = SubResource("StandardMaterial3D_pfcs8")
+radius = 0.025
+height = 0.05
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_ruytr"]
+material = SubResource("StandardMaterial3D_hj4tt")
+radius = 0.028
+height = 0.056
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_la3dr"]
+material = SubResource("StandardMaterial3D_pfcs8")
+radius = 0.025
+height = 0.05
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hcsi8"]
+albedo_color = Color(0.97, 0.97, 0.98, 1)
+roughness = 0.22
+
+[sub_resource type="SphereMesh" id="SphereMesh_wi1le"]
+material = SubResource("StandardMaterial3D_hcsi8")
+radius = 0.02
+height = 0.04
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_o7pr5"]
+albedo_color = Color(0.28, 0.54, 0.38, 1)
+roughness = 0.18
+
+[sub_resource type="SphereMesh" id="SphereMesh_hyj2l"]
+material = SubResource("StandardMaterial3D_o7pr5")
+radius = 0.0112
+height = 0.0224
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vuqay"]
+albedo_color = Color(0.05, 0.05, 0.07, 1)
+roughness = 0.1
+
+[sub_resource type="SphereMesh" id="SphereMesh_wfmv0"]
+material = SubResource("StandardMaterial3D_vuqay")
+radius = 0.0058
+height = 0.0116
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wxrqn"]
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 1.4
+
+[sub_resource type="SphereMesh" id="SphereMesh_n756u"]
+material = SubResource("StandardMaterial3D_wxrqn")
+radius = 0.0023
+height = 0.0046
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_k33j2"]
+material = SubResource("StandardMaterial3D_pfcs8")
+radius = 0.0215
+height = 0.043
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2cjf7"]
+albedo_color = Color(0.68, 0.66, 0.66, 1)
+roughness = 0.82
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_4e8e3"]
+material = SubResource("StandardMaterial3D_2cjf7")
+radius = 0.0052
+height = 0.038
+radial_segments = 20
+
+[sub_resource type="SphereMesh" id="SphereMesh_5gihh"]
+material = SubResource("StandardMaterial3D_hcsi8")
+radius = 0.02
+height = 0.04
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_407df"]
+material = SubResource("StandardMaterial3D_o7pr5")
+radius = 0.0112
+height = 0.0224
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_4sqen"]
+material = SubResource("StandardMaterial3D_vuqay")
+radius = 0.0058
+height = 0.0116
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_w6a6y"]
+material = SubResource("StandardMaterial3D_wxrqn")
+radius = 0.0023
+height = 0.0046
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_knlx5"]
+material = SubResource("StandardMaterial3D_pfcs8")
+radius = 0.0215
+height = 0.043
+radial_segments = 24
+rings = 16
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_pes4l"]
+material = SubResource("StandardMaterial3D_2cjf7")
+radius = 0.0052
+height = 0.038
+radial_segments = 20
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_s5e0g"]
+material = SubResource("StandardMaterial3D_pfcs8")
+radius = 0.0095
+height = 0.044
+radial_segments = 20
+
+[sub_resource type="SphereMesh" id="SphereMesh_uya8e"]
+material = SubResource("StandardMaterial3D_pfcs8")
+radius = 0.0132
+height = 0.0264
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_2tiby"]
+material = SubResource("StandardMaterial3D_pfcs8")
+radius = 0.0085
+height = 0.017
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1m7le"]
+albedo_color = Color(0.2, 0.05, 0.06, 1)
+roughness = 0.92
+
+[sub_resource type="SphereMesh" id="SphereMesh_qqwal"]
+material = SubResource("StandardMaterial3D_1m7le")
+radius = 0.0032
+height = 0.0064
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_qr8e4"]
+material = SubResource("StandardMaterial3D_pfcs8")
+radius = 0.0085
+height = 0.017
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_d7502"]
+material = SubResource("StandardMaterial3D_1m7le")
+radius = 0.0032
+height = 0.0064
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_avynn"]
+material = SubResource("StandardMaterial3D_1m7le")
+radius = 0.02
+height = 0.04
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eo1ke"]
+albedo_color = Color(0.95, 0.94, 0.9, 1)
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_j5vj0"]
+material = SubResource("StandardMaterial3D_eo1ke")
+size = Vector3(0.026, 0.0045, 0.005)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kec7f"]
+albedo_color = Color(0.76, 0.34, 0.36, 1)
+roughness = 0.65
+
+[sub_resource type="SphereMesh" id="SphereMesh_jgau6"]
+material = SubResource("StandardMaterial3D_kec7f")
+radius = 0.011
+height = 0.022
+radial_segments = 24
+rings = 16
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6a1ct"]
+albedo_color = Color(0.8, 0.44, 0.44, 1)
+roughness = 0.48
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_xhrfq"]
+material = SubResource("StandardMaterial3D_6a1ct")
+radius = 0.0048
+height = 0.043
+radial_segments = 20
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_2xesh"]
+material = SubResource("StandardMaterial3D_6a1ct")
+radius = 0.0054
+height = 0.04
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jexbj"]
+albedo_color = Color(0.84, 0.84, 0.86, 1)
+roughness = 0.75
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_0n3pv"]
+material = SubResource("StandardMaterial3D_jexbj")
+radius = 0.022
+height = 0.08
+radial_segments = 20
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_lgnnt"]
+material = SubResource("StandardMaterial3D_jexbj")
+radius = 0.022
+height = 0.08
+radial_segments = 20
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6r4by"]
+albedo_color = Color(0.82, 0.17, 0.19, 1)
+roughness = 0.76
+
+[sub_resource type="SphereMesh" id="SphereMesh_0gito"]
+material = SubResource("StandardMaterial3D_6r4by")
+radius = 0.146
+height = 0.292
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_oh722"]
+material = SubResource("StandardMaterial3D_6r4by")
+radius = 0.034
+height = 0.068
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_m4lup"]
+material = SubResource("StandardMaterial3D_8lcmr")
+radius = 0.011
+height = 0.022
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_redio"]
+material = SubResource("StandardMaterial3D_8lcmr")
+radius = 0.011
+height = 0.022
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_aiee3"]
+material = SubResource("StandardMaterial3D_8lcmr")
+radius = 0.011
+height = 0.022
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_8ojta"]
+material = SubResource("StandardMaterial3D_8lcmr")
+radius = 0.011
+height = 0.022
+radial_segments = 24
+rings = 16
+
+[sub_resource type="SphereMesh" id="SphereMesh_kmcm6"]
+material = SubResource("StandardMaterial3D_8lcmr")
+radius = 0.011
+height = 0.022
+radial_segments = 24
+rings = 16
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_c6pm6"]
 size = Vector3(1.1, 0.78, 1.5)
@@ -508,46 +1288,11 @@ mesh = SubResource("BoxMesh_c6pm6")
 
 [node name="UncleVanya" type="StaticBody3D" parent="World" unique_id=1777815567]
 transform = Transform3D(0.7660444, 0, -0.6427875, 0, 1, 0, 0.6427875, 0, 0.7660444, 3.6, 0, -3.2)
+script = ExtResource("5_yc10j")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="World/UncleVanya" unique_id=1280946235]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0)
 shape = SubResource("CapsuleShape3D_5he1u")
-
-[node name="Boots" type="MeshInstance3D" parent="World/UncleVanya" unique_id=1605115264]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.13, 0)
-mesh = SubResource("BoxMesh_2cjbq")
-
-[node name="Pants" type="MeshInstance3D" parent="World/UncleVanya" unique_id=538090662]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.56, 0)
-mesh = SubResource("BoxMesh_cjqg0")
-
-[node name="WorkShirt" type="MeshInstance3D" parent="World/UncleVanya" unique_id=846693911]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.18, 0)
-mesh = SubResource("BoxMesh_txyw0")
-
-[node name="ArmL" type="MeshInstance3D" parent="World/UncleVanya" unique_id=726348280]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.32, 1.15, 0)
-mesh = SubResource("BoxMesh_nvyfr")
-
-[node name="ArmR" type="MeshInstance3D" parent="World/UncleVanya" unique_id=84861091]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 1.15, 0)
-mesh = SubResource("BoxMesh_j2jfr")
-
-[node name="Head" type="MeshInstance3D" parent="World/UncleVanya" unique_id=1478475056]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.66, 0)
-mesh = SubResource("SphereMesh_bu4jf")
-
-[node name="Mustache" type="MeshInstance3D" parent="World/UncleVanya" unique_id=1584312039]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.61, -0.15)
-mesh = SubResource("BoxMesh_0loja")
-
-[node name="HatBrim" type="MeshInstance3D" parent="World/UncleVanya" unique_id=837698797]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
-mesh = SubResource("BoxMesh_dnhof")
-
-[node name="HatCrown" type="MeshInstance3D" parent="World/UncleVanya" unique_id=1419242158]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.88, 0)
-mesh = SubResource("BoxMesh_augu2")
 
 [node name="NameLabel" type="Label3D" parent="World/UncleVanya" unique_id=748485832]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.22, 0)
@@ -556,48 +1301,289 @@ text = "Дядя Ваня"
 font_size = 44
 outline_size = 10
 
+[node name="BootFoot_-1_0" type="MeshInstance3D" parent="World/UncleVanya" unique_id=975940231]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.115, 0.065, -0.04)
+mesh = SubResource("CapsuleMesh_pm3ni")
+
+[node name="BootShaft_-1_0" type="MeshInstance3D" parent="World/UncleVanya" unique_id=1340610264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.115, 0.2, 0)
+mesh = SubResource("CylinderMesh_y6deb")
+
+[node name="TrouserLeg_-1_0" type="MeshInstance3D" parent="World/UncleVanya" unique_id=172241624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.115, 0.58, 0)
+mesh = SubResource("CapsuleMesh_2wyq8")
+
+[node name="BootFoot_1_0" type="MeshInstance3D" parent="World/UncleVanya" unique_id=316849659]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.115, 0.065, -0.04)
+mesh = SubResource("CapsuleMesh_vxglm")
+
+[node name="BootShaft_1_0" type="MeshInstance3D" parent="World/UncleVanya" unique_id=2146787898]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.115, 0.2, 0)
+mesh = SubResource("CylinderMesh_2f3dj")
+
+[node name="TrouserLeg_1_0" type="MeshInstance3D" parent="World/UncleVanya" unique_id=1240085585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.115, 0.58, 0)
+mesh = SubResource("CapsuleMesh_yq6so")
+
+[node name="HipBase" type="MeshInstance3D" parent="World/UncleVanya" unique_id=1213431342]
+transform = Transform3D(1.12, 0, 0, 0, 0.7, 0, 0, 0, 0.85, 0, 0.86, 0)
+mesh = SubResource("SphereMesh_fv21b")
+
+[node name="TorsoPivot" type="Node3D" parent="World/UncleVanya" unique_id=942541028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+
+[node name="ChestTunic" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot" unique_id=1814701297]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0)
+mesh = SubResource("CapsuleMesh_dgi5k")
+
+[node name="LeatherBelt" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot" unique_id=281069562]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0)
+mesh = SubResource("CylinderMesh_fuf3a")
+
+[node name="BeltBuckle" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot" unique_id=1399943517]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, -0.195)
+mesh = SubResource("BoxMesh_5he1u")
+
+[node name="Collar" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot" unique_id=1270840763]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.59, 0)
+mesh = SubResource("CylinderMesh_5poiv")
+
+[node name="Button_0" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot" unique_id=902853915]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.48, -0.195)
+mesh = SubResource("SphereMesh_vchkt")
+
+[node name="Button_1" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot" unique_id=1792446106]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37, -0.195)
+mesh = SubResource("SphereMesh_vc5cj")
+
+[node name="Button_2" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot" unique_id=1801506831]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.26, -0.195)
+mesh = SubResource("SphereMesh_ty1g6")
+
+[node name="Shoulder_-1_0" type="Node3D" parent="World/UncleVanya/TorsoPivot" unique_id=1630273222]
+transform = Transform3D(0.9961947, -0.08715574, 0, 0.08667829, 0.9907375, -0.104528464, 0.009110255, 0.10413071, 0.9945219, -0.255, 0.53, 0)
+
+[node name="UpperSleeve" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/Shoulder_-1_0" unique_id=888157543]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("CapsuleMesh_j2jfr")
+
+[node name="RolledCuff" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/Shoulder_-1_0" unique_id=1429472369]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24, 0)
+mesh = SubResource("CylinderMesh_bjg73")
+
+[node name="Forearm" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/Shoulder_-1_0" unique_id=2134076561]
+transform = Transform3D(1, 0, 0, 0, 0.99026805, -0.1391731, 0, 0.1391731, 0.99026805, 0, -0.36, -0.015)
+mesh = SubResource("CapsuleMesh_o7ddy")
+
+[node name="Hand" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/Shoulder_-1_0" unique_id=1205362429]
+transform = Transform3D(0.78, 0, 0, 0, 1.05, 0, 0, 0, 0.95, 0, -0.5, -0.035)
+mesh = SubResource("SphereMesh_0loja")
+
+[node name="Shoulder_1_0" type="Node3D" parent="World/UncleVanya/TorsoPivot" unique_id=1318594061]
+transform = Transform3D(0.9961947, 0.08715574, 0, -0.08667829, 0.9907375, -0.104528464, -0.009110255, 0.10413071, 0.9945219, 0.255, 0.53, 0)
+
+[node name="UpperSleeve" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/Shoulder_1_0" unique_id=1899655038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.12, 0)
+mesh = SubResource("CapsuleMesh_ids8r")
+
+[node name="RolledCuff" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/Shoulder_1_0" unique_id=719227572]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.24, 0)
+mesh = SubResource("CylinderMesh_dnhof")
+
+[node name="Forearm" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/Shoulder_1_0" unique_id=414504853]
+transform = Transform3D(1, 0, 0, 0, 0.99026805, -0.1391731, 0, 0.1391731, 0.99026805, 0, -0.36, -0.015)
+mesh = SubResource("CapsuleMesh_1v6qk")
+
+[node name="Hand" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/Shoulder_1_0" unique_id=1022005896]
+transform = Transform3D(0.78, 0, 0, 0, 1.05, 0, 0, 0, 0.95, 0, -0.5, -0.035)
+mesh = SubResource("SphereMesh_augu2")
+
+[node name="NeckPivot" type="Node3D" parent="World/UncleVanya/TorsoPivot" unique_id=1087081866]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6, 0)
+
+[node name="HeadDetailed" type="Node3D" parent="World/UncleVanya/TorsoPivot/NeckPivot" unique_id=1260511202]
+transform = Transform3D(1.02, 0, 0, 0, 1.02, 0, 0, 0, 1.02, 0, 0, 0)
+
+[node name="NeckMesh" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=781191386]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.01)
+mesh = SubResource("CylinderMesh_kf5aa")
+
+[node name="CraniumMesh" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1940050277]
+transform = Transform3D(0.92, 0, 0, 0, 1.08, 0, 0, 0, 0.98, 0, 0.185, 0)
+mesh = SubResource("SphereMesh_t5ykj")
+
+[node name="ChinMesh" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=2116477557]
+transform = Transform3D(1.05, 0, 0, 0, 0.82, 0, 0, 0, 0.95, 0, 0.097, -0.068)
+mesh = SubResource("SphereMesh_e755i")
+
+[node name="Cheek_-1_0" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=2124514313]
+transform = Transform3D(1.1, 0, 0, 0, 0.75, 0, 0, 0, 0.55, -0.064, 0.163, -0.098)
+mesh = SubResource("SphereMesh_od4ux")
+
+[node name="Ear_-1_0" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=539682030]
+transform = Transform3D(0.37169608, 0, 0.14969642, 0, 1.15, 0, -0.07900645, 0, 0.7042663, -0.123, 0.187, -0.008)
+mesh = SubResource("SphereMesh_1epgm")
+
+[node name="Cheek_1_0" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1651891684]
+transform = Transform3D(1.1, 0, 0, 0, 0.75, 0, 0, 0, 0.55, 0.064, 0.163, -0.098)
+mesh = SubResource("SphereMesh_152kg")
+
+[node name="Ear_1_0" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1151033726]
+transform = Transform3D(0.37169608, 0, -0.14969642, 0, 1.15, 0, 0.07900645, 0, 0.7042663, 0.123, 0.187, -0.008)
+mesh = SubResource("SphereMesh_r4e17")
+
+[node name="EyeScleraLeft" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=2009769702]
+transform = Transform3D(1.06, 0, 0, 0, 0.9, 0, 0, 0, 0.56, -0.044, 0.199, -0.118)
+mesh = SubResource("SphereMesh_mlv25")
+
+[node name="EyeIrisLeft" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=852088624]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.25, -0.044, 0.199, -0.1275)
+mesh = SubResource("SphereMesh_gdvew")
+
+[node name="EyePupilLeft" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1278328213]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.22, -0.044, 0.199, -0.1293)
+mesh = SubResource("SphereMesh_xrs0c")
+
+[node name="EyeCatchlightLeft" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=930626292]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0405, 0.2025, -0.1312)
+mesh = SubResource("SphereMesh_j4bwh")
+
+[node name="EyelidLeft" type="Node3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1191131907]
+transform = Transform3D(1, 0, 0, 0, 0.18, 0, 0, 0, 1, -0.044, 0.208, -0.119)
+
+[node name="LidMesh" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/EyelidLeft" unique_id=779045514]
+transform = Transform3D(1.08, 0, 0, 0, 0.92, 0, 0, 0, 0.62, 0, -0.006, 0)
+mesh = SubResource("SphereMesh_ksmap")
+
+[node name="BrowLeft" type="Node3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=295271807]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045, 0.225, -0.121)
+
+[node name="BrowMesh" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/BrowLeft" unique_id=608560509]
+transform = Transform3D(0.11824928, 0.9630633, 0.2419219, -0.99254614, 0.121869326, 0, -0.029482858, -0.24011865, 0.9702957, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_2s0kr")
+
+[node name="EyeScleraRight" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=2130967319]
+transform = Transform3D(1.06, 0, 0, 0, 0.9, 0, 0, 0, 0.56, 0.044, 0.199, -0.118)
+mesh = SubResource("SphereMesh_xaipn")
+
+[node name="EyeIrisRight" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1877464557]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.25, 0.044, 0.199, -0.1275)
+mesh = SubResource("SphereMesh_ndrjj")
+
+[node name="EyePupilRight" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1473702446]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.22, 0.044, 0.199, -0.1293)
+mesh = SubResource("SphereMesh_ih3m7")
+
+[node name="EyeCatchlightRight" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1640879722]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0475, 0.2025, -0.1312)
+mesh = SubResource("SphereMesh_11yus")
+
+[node name="EyelidRight" type="Node3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1896868807]
+transform = Transform3D(1, 0, 0, 0, 0.18, 0, 0, 0, 1, 0.044, 0.208, -0.119)
+
+[node name="LidMesh" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/EyelidRight" unique_id=17790093]
+transform = Transform3D(1.08, 0, 0, 0, 0.92, 0, 0, 0, 0.62, 0, -0.006, 0)
+mesh = SubResource("SphereMesh_b6ruc")
+
+[node name="BrowRight" type="Node3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=2113003148]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.045, 0.225, -0.121)
+
+[node name="BrowMesh" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/BrowRight" unique_id=58790337]
+transform = Transform3D(0.11824928, -0.9630633, -0.2419219, 0.99254614, 0.121869326, 0, 0.029482858, -0.24011865, 0.9702957, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_155or")
+
+[node name="Nose" type="Node3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1428237867]
+
+[node name="NoseBridge" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/Nose" unique_id=1793381616]
+transform = Transform3D(1, 0, 0, 0, 0.9135454, 0.40673664, 0, -0.40673664, 0.9135454, 0, 0.182, -0.131)
+mesh = SubResource("CapsuleMesh_vtx2l")
+
+[node name="NoseTip" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/Nose" unique_id=1510055439]
+transform = Transform3D(1.02, 0, 0, 0, 0.92, 0, 0, 0, 1.05, 0, 0.165, -0.144)
+mesh = SubResource("SphereMesh_63lxy")
+
+[node name="NostrilWing_-1_0" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/Nose" unique_id=1043271259]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0105, 0.162, -0.136)
+mesh = SubResource("SphereMesh_fjhjs")
+
+[node name="NostrilPore_-1_0" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/Nose" unique_id=353955506]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0068, 0.1575, -0.138)
+mesh = SubResource("SphereMesh_r4ag1")
+
+[node name="NostrilWing_1_0" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/Nose" unique_id=636588221]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0105, 0.162, -0.136)
+mesh = SubResource("SphereMesh_v0wtd")
+
+[node name="NostrilPore_1_0" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/Nose" unique_id=1605793961]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0068, 0.1575, -0.138)
+mesh = SubResource("SphereMesh_sgvw8")
+
+[node name="MouthRig" type="Node3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1671647647]
+transform = Transform3D(1, 0, 0, 0, 0.99026805, 0.1391731, 0, -0.1391731, 0.99026805, 0, 0.129, -0.122)
+
+[node name="MouthCavity" type="Node3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/MouthRig" unique_id=1769746056]
+visible = false
+
+[node name="OralInterior" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/MouthRig/MouthCavity" unique_id=1787253424]
+transform = Transform3D(1.15, 0, 0, 0, 0.58, 0, 0, 0, 0.35, 0, -0.002, -0.001)
+mesh = SubResource("SphereMesh_6nfnn")
+
+[node name="UpperTeeth" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/MouthRig/MouthCavity" unique_id=2031828585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0045, -0.0055)
+mesh = SubResource("BoxMesh_k42av")
+
+[node name="Tongue" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/MouthRig/MouthCavity" unique_id=1323214272]
+transform = Transform3D(1.1, 0, 0, 0, 0.38, 0, 0, 0, 0.55, 0, -0.006, -0.0025)
+mesh = SubResource("SphereMesh_673bd")
+
+[node name="UpperLip" type="Node3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/MouthRig" unique_id=1168390921]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0035, -0.0045)
+
+[node name="UpperLipMesh" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/MouthRig/UpperLip" unique_id=1009512727]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_vrx01")
+
+[node name="LowerLip" type="Node3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/MouthRig" unique_id=1806567929]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0038, -0.004)
+
+[node name="LowerLipMesh" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/MouthRig/LowerLip" unique_id=981801127]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_1uevf")
+
+[node name="BackHair" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=100824731]
+transform = Transform3D(0.95, 0, 0, 0, 0.85, 0, 0, 0, 0.92, 0, 0.195, 0.035)
+mesh = SubResource("SphereMesh_73205")
+
+[node name="MustacheL" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=2110055681]
+transform = Transform3D(0.23473579, -0.9414738, 0.2419219, 0.9702957, 0.2419219, 0, -0.058526207, 0.23473579, 0.9702957, -0.02, 0.144, -0.13)
+mesh = SubResource("CapsuleMesh_0tljd")
+
+[node name="MustacheR" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=473054040]
+transform = Transform3D(0.23473579, 0.9414738, -0.2419219, -0.9702957, 0.2419219, 0, 0.058526207, 0.23473579, 0.9702957, 0.02, 0.144, -0.13)
+mesh = SubResource("CapsuleMesh_mgpkq")
+
+[node name="StrawHat" type="Node3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed" unique_id=943246322]
+transform = Transform3D(1, 0, 0, 0, 0.98162717, 0.190809, 0, -0.190809, 0.98162717, 0, 0.285, 0.015)
+
+[node name="Brim" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/StrawHat" unique_id=94093975]
+mesh = SubResource("CylinderMesh_wvlrk")
+
+[node name="Crown" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/StrawHat" unique_id=1420615135]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.065, 0)
+mesh = SubResource("CylinderMesh_engxj")
+
+[node name="Ribbon" type="MeshInstance3D" parent="World/UncleVanya/TorsoPivot/NeckPivot/HeadDetailed/StrawHat" unique_id=2009245798]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.024, 0)
+mesh = SubResource("CylinderMesh_roort")
+
 [node name="BabaLena" type="StaticBody3D" parent="World" unique_id=859809180]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 28, 0, 5.2)
+script = ExtResource("5_yc10j")
+character_id = "lena"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="World/BabaLena" unique_id=1506011045]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
 shape = SubResource("CapsuleShape3D_0ld40")
-
-[node name="Shoes" type="MeshInstance3D" parent="World/BabaLena" unique_id=1565696976]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
-mesh = SubResource("BoxMesh_yc10j")
-
-[node name="Skirt" type="MeshInstance3D" parent="World/BabaLena" unique_id=164220587]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.52, 0)
-mesh = SubResource("CylinderMesh_pm3ni")
-
-[node name="Apron" type="MeshInstance3D" parent="World/BabaLena" unique_id=1369715806]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.58, -0.26)
-mesh = SubResource("BoxMesh_2wyq8")
-
-[node name="Blouse" type="MeshInstance3D" parent="World/BabaLena" unique_id=1000091666]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
-mesh = SubResource("BoxMesh_yq6so")
-
-[node name="ArmL" type="MeshInstance3D" parent="World/BabaLena" unique_id=2106312293]
-transform = Transform3D(1, 0, 0, 0, 0.95105654, -0.309017, 0, 0.309017, 0.95105654, -0.29, 1.12, -0.04)
-mesh = SubResource("BoxMesh_tel4y")
-
-[node name="ArmR" type="MeshInstance3D" parent="World/BabaLena" unique_id=1784709205]
-transform = Transform3D(1, 0, 0, 0, 0.95105654, -0.309017, 0, 0.309017, 0.95105654, 0.29, 1.12, -0.04)
-mesh = SubResource("BoxMesh_qkpxi")
-
-[node name="Head" type="MeshInstance3D" parent="World/BabaLena" unique_id=1886148084]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.56, 0)
-mesh = SubResource("SphereMesh_dgi5k")
-
-[node name="Headscarf" type="MeshInstance3D" parent="World/BabaLena" unique_id=218746618]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.59, 0.025)
-mesh = SubResource("SphereMesh_fuf3a")
-
-[node name="ScarfKnot" type="MeshInstance3D" parent="World/BabaLena" unique_id=1453507490]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.43, -0.13)
-mesh = SubResource("BoxMesh_pibwh")
 
 [node name="NameLabel" type="Label3D" parent="World/BabaLena" unique_id=1046517433]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.08, 0)
@@ -606,6 +1592,251 @@ modulate = Color(1, 0.9, 0.75, 1)
 text = "Баба Лена"
 font_size = 44
 outline_size = 10
+
+[node name="Shoe_-1_0" type="MeshInstance3D" parent="World/BabaLena" unique_id=30627485]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -0.095, 0.055, -0.03)
+mesh = SubResource("CapsuleMesh_07pt3")
+
+[node name="Shoe_1_0" type="MeshInstance3D" parent="World/BabaLena" unique_id=1696617645]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0.095, 0.055, -0.03)
+mesh = SubResource("CapsuleMesh_37xlc")
+
+[node name="LongSkirt" type="MeshInstance3D" parent="World/BabaLena" unique_id=508261179]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+mesh = SubResource("CylinderMesh_vny5k")
+
+[node name="ApronSkirt" type="MeshInstance3D" parent="World/BabaLena" unique_id=1789928965]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.54, -0.045)
+mesh = SubResource("CylinderMesh_ga3rw")
+
+[node name="TorsoPivot" type="Node3D" parent="World/BabaLena" unique_id=2074184601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+
+[node name="CardiganTorso" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot" unique_id=975587028]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, 0)
+mesh = SubResource("CapsuleMesh_eh25q")
+
+[node name="ApronBib" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot" unique_id=615727660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.24, -0.172)
+mesh = SubResource("BoxMesh_joh2r")
+
+[node name="Shoulder_-1_0" type="Node3D" parent="World/BabaLena/TorsoPivot" unique_id=1263219182]
+transform = Transform3D(0.98574764, -0.020949382, 0.16692135, 0.06705422, 0.9589201, -0.27563736, -0.1542898, 0.28290167, 0.94665796, -0.225, 0.44, 0)
+
+[node name="Sleeve" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/Shoulder_-1_0" unique_id=787876529]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+mesh = SubResource("CapsuleMesh_yton5")
+
+[node name="Wrist" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/Shoulder_-1_0" unique_id=1307672326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34, -0.01)
+mesh = SubResource("SphereMesh_2cr71")
+
+[node name="Hand" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/Shoulder_-1_0" unique_id=1747389339]
+transform = Transform3D(0.78, 0, 0, 0, 1.05, 0, 0, 0, 0.92, 0, -0.39, -0.025)
+mesh = SubResource("SphereMesh_1hbcg")
+
+[node name="Shoulder_1_0" type="Node3D" parent="World/BabaLena/TorsoPivot" unique_id=828426933]
+transform = Transform3D(0.98574764, 0.020949382, -0.16692135, -0.06705422, 0.9589201, -0.27563736, 0.1542898, 0.28290167, 0.94665796, 0.225, 0.44, 0)
+
+[node name="Sleeve" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/Shoulder_1_0" unique_id=1589748669]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15, 0)
+mesh = SubResource("CapsuleMesh_m4o51")
+
+[node name="Wrist" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/Shoulder_1_0" unique_id=653620712]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.34, -0.01)
+mesh = SubResource("SphereMesh_jp61a")
+
+[node name="Hand" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/Shoulder_1_0" unique_id=1811791578]
+transform = Transform3D(0.78, 0, 0, 0, 1.05, 0, 0, 0, 0.92, 0, -0.39, -0.025)
+mesh = SubResource("SphereMesh_esrwe")
+
+[node name="NeckPivot" type="Node3D" parent="World/BabaLena/TorsoPivot" unique_id=2085212771]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+
+[node name="HeadDetailed" type="Node3D" parent="World/BabaLena/TorsoPivot/NeckPivot" unique_id=1085883360]
+transform = Transform3D(0.97, 0, 0, 0, 0.97, 0, 0, 0, 0.97, 0, 0, 0)
+
+[node name="NeckMesh" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=952005891]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0.01)
+mesh = SubResource("CylinderMesh_1v8b0")
+
+[node name="CraniumMesh" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=223125101]
+transform = Transform3D(0.92, 0, 0, 0, 1.08, 0, 0, 0, 0.98, 0, 0.185, 0)
+mesh = SubResource("SphereMesh_683hg")
+
+[node name="ChinMesh" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1366313212]
+transform = Transform3D(1.05, 0, 0, 0, 0.82, 0, 0, 0, 0.95, 0, 0.097, -0.068)
+mesh = SubResource("SphereMesh_ow8of")
+
+[node name="Cheek_-1_0" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1466452629]
+transform = Transform3D(1.1, 0, 0, 0, 0.75, 0, 0, 0, 0.55, -0.064, 0.163, -0.098)
+mesh = SubResource("SphereMesh_kqx4a")
+
+[node name="Ear_-1_0" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=833264277]
+transform = Transform3D(0.37169608, 0, 0.14969642, 0, 1.15, 0, -0.07900645, 0, 0.7042663, -0.123, 0.187, -0.008)
+mesh = SubResource("SphereMesh_50d7c")
+
+[node name="Cheek_1_0" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1210208684]
+transform = Transform3D(1.1, 0, 0, 0, 0.75, 0, 0, 0, 0.55, 0.064, 0.163, -0.098)
+mesh = SubResource("SphereMesh_ruytr")
+
+[node name="Ear_1_0" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=761983725]
+transform = Transform3D(0.37169608, 0, -0.14969642, 0, 1.15, 0, 0.07900645, 0, 0.7042663, 0.123, 0.187, -0.008)
+mesh = SubResource("SphereMesh_la3dr")
+
+[node name="EyeScleraLeft" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=50621878]
+transform = Transform3D(1.06, 0, 0, 0, 0.9, 0, 0, 0, 0.56, -0.044, 0.199, -0.118)
+mesh = SubResource("SphereMesh_wi1le")
+
+[node name="EyeIrisLeft" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=824414976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.25, -0.044, 0.199, -0.1275)
+mesh = SubResource("SphereMesh_hyj2l")
+
+[node name="EyePupilLeft" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=193710305]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.22, -0.044, 0.199, -0.1293)
+mesh = SubResource("SphereMesh_wfmv0")
+
+[node name="EyeCatchlightLeft" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1343902435]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0405, 0.2025, -0.1312)
+mesh = SubResource("SphereMesh_n756u")
+
+[node name="EyelidLeft" type="Node3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=713063127]
+transform = Transform3D(1, 0, 0, 0, 0.18, 0, 0, 0, 1, -0.044, 0.208, -0.119)
+
+[node name="LidMesh" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed/EyelidLeft" unique_id=1322433680]
+transform = Transform3D(1.08, 0, 0, 0, 0.92, 0, 0, 0, 0.62, 0, -0.006, 0)
+mesh = SubResource("SphereMesh_k33j2")
+
+[node name="BrowLeft" type="Node3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=997766371]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.045, 0.225, -0.121)
+
+[node name="BrowMesh" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed/BrowLeft" unique_id=735833359]
+transform = Transform3D(0.11824928, 0.9630633, 0.2419219, -0.99254614, 0.121869326, 0, -0.029482858, -0.24011865, 0.9702957, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_4e8e3")
+
+[node name="EyeScleraRight" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=122283756]
+transform = Transform3D(1.06, 0, 0, 0, 0.9, 0, 0, 0, 0.56, 0.044, 0.199, -0.118)
+mesh = SubResource("SphereMesh_5gihh")
+
+[node name="EyeIrisRight" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=943714595]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.25, 0.044, 0.199, -0.1275)
+mesh = SubResource("SphereMesh_407df")
+
+[node name="EyePupilRight" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1532745983]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.22, 0.044, 0.199, -0.1293)
+mesh = SubResource("SphereMesh_4sqen")
+
+[node name="EyeCatchlightRight" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1757702095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0475, 0.2025, -0.1312)
+mesh = SubResource("SphereMesh_w6a6y")
+
+[node name="EyelidRight" type="Node3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1509258353]
+transform = Transform3D(1, 0, 0, 0, 0.18, 0, 0, 0, 1, 0.044, 0.208, -0.119)
+
+[node name="LidMesh" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed/EyelidRight" unique_id=48621947]
+transform = Transform3D(1.08, 0, 0, 0, 0.92, 0, 0, 0, 0.62, 0, -0.006, 0)
+mesh = SubResource("SphereMesh_knlx5")
+
+[node name="BrowRight" type="Node3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1589026978]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.045, 0.225, -0.121)
+
+[node name="BrowMesh" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed/BrowRight" unique_id=1532588154]
+transform = Transform3D(0.11824928, -0.9630633, -0.2419219, 0.99254614, 0.121869326, 0, 0.029482858, -0.24011865, 0.9702957, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_pes4l")
+
+[node name="Nose" type="Node3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=141076294]
+
+[node name="NoseBridge" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed/Nose" unique_id=863811882]
+transform = Transform3D(1, 0, 0, 0, 0.9135454, 0.40673664, 0, -0.40673664, 0.9135454, 0, 0.182, -0.131)
+mesh = SubResource("CapsuleMesh_s5e0g")
+
+[node name="NoseTip" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed/Nose" unique_id=1054760536]
+transform = Transform3D(1.02, 0, 0, 0, 0.92, 0, 0, 0, 1.05, 0, 0.165, -0.144)
+mesh = SubResource("SphereMesh_uya8e")
+
+[node name="NostrilWing_-1_0" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed/Nose" unique_id=570164414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0105, 0.162, -0.136)
+mesh = SubResource("SphereMesh_2tiby")
+
+[node name="NostrilPore_-1_0" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed/Nose" unique_id=1445901353]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0068, 0.1575, -0.138)
+mesh = SubResource("SphereMesh_qqwal")
+
+[node name="NostrilWing_1_0" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed/Nose" unique_id=1326257716]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0105, 0.162, -0.136)
+mesh = SubResource("SphereMesh_qr8e4")
+
+[node name="NostrilPore_1_0" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed/Nose" unique_id=59716355]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0068, 0.1575, -0.138)
+mesh = SubResource("SphereMesh_d7502")
+
+[node name="MouthRig" type="Node3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1127696121]
+transform = Transform3D(1, 0, 0, 0, 0.99026805, 0.1391731, 0, -0.1391731, 0.99026805, 0, 0.129, -0.122)
+
+[node name="MouthCavity" type="Node3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed/MouthRig" unique_id=270573448]
+visible = false
+
+[node name="OralInterior" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed/MouthRig/MouthCavity" unique_id=988707738]
+transform = Transform3D(1.15, 0, 0, 0, 0.58, 0, 0, 0, 0.35, 0, -0.002, -0.001)
+mesh = SubResource("SphereMesh_avynn")
+
+[node name="UpperTeeth" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed/MouthRig/MouthCavity" unique_id=2065207926]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0045, -0.0055)
+mesh = SubResource("BoxMesh_j5vj0")
+
+[node name="Tongue" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed/MouthRig/MouthCavity" unique_id=782269962]
+transform = Transform3D(1.1, 0, 0, 0, 0.38, 0, 0, 0, 0.55, 0, -0.006, -0.0025)
+mesh = SubResource("SphereMesh_jgau6")
+
+[node name="UpperLip" type="Node3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed/MouthRig" unique_id=2066138052]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0035, -0.0045)
+
+[node name="UpperLipMesh" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed/MouthRig/UpperLip" unique_id=1059205265]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_xhrfq")
+
+[node name="LowerLip" type="Node3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed/MouthRig" unique_id=1019054631]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0038, -0.004)
+
+[node name="LowerLipMesh" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed/MouthRig/LowerLip" unique_id=1596145659]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, 0, 0, 0)
+mesh = SubResource("CapsuleMesh_2xesh")
+
+[node name="SilverTemple_-1_0" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1335700846]
+transform = Transform3D(0.9135454, -0.40673664, 0, 0.40673664, 0.9135454, 0, 0, 0, 1, -0.105, 0.23, -0.065)
+mesh = SubResource("CapsuleMesh_0n3pv")
+
+[node name="SilverTemple_1_0" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1348188093]
+transform = Transform3D(0.9135454, 0.40673664, 0, -0.40673664, 0.9135454, 0, 0, 0, 1, 0.105, 0.23, -0.065)
+mesh = SubResource("CapsuleMesh_lgnnt")
+
+[node name="HeadscarfHood" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=437680042]
+transform = Transform3D(0.98, 0, 0, 0, 1.08, 0, 0, 0, 0.96, 0, 0.205, 0.032)
+mesh = SubResource("SphereMesh_0gito")
+
+[node name="ScarfKnot" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1120679385]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.055, -0.095)
+mesh = SubResource("SphereMesh_oh722")
+
+[node name="PolkaDot_-0_07999999821186" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=1407440115]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.08, 0.31, -0.04)
+mesh = SubResource("SphereMesh_m4lup")
+
+[node name="PolkaDot_0_0" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=394823340]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.33, -0.05)
+mesh = SubResource("SphereMesh_redio")
+
+[node name="PolkaDot_0_07999999821186" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=659210232]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.08, 0.31, -0.04)
+mesh = SubResource("SphereMesh_aiee3")
+
+[node name="PolkaDot_-0_11999999731779" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=410695692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.12, 0.22, 0.02)
+mesh = SubResource("SphereMesh_8ojta")
+
+[node name="PolkaDot_0_11999999731779" type="MeshInstance3D" parent="World/BabaLena/TorsoPivot/NeckPivot/HeadDetailed" unique_id=520400658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.22, 0.02)
+mesh = SubResource("SphereMesh_kmcm6")
 
 [node name="BabaLenaBreadTable" type="StaticBody3D" parent="World" unique_id=1954487029]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28.4, 0.39, 6.7999997)
@@ -675,8 +1906,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -3.5)
 [node name="VillageShop" type="Node3D" parent="World" unique_id=515923842 instance=ExtResource("4_trceg")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 0, -13)
 
-[node name="BoyActor" type="Node3D" parent="." unique_id=1121259600 instance=ExtResource("2_o6xl0")]
+[node name="BoyActor" type="Node3D" parent="." unique_id=1911241108 instance=ExtResource("2_o6xl0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.85, 4.08, 6.85)
+script = ExtResource("5_yc10j")
+character_id = "misha"
+track_player = false
 
 [node name="BrokenPhone" type="RigidBody3D" parent="." unique_id=308234548 instance=ExtResource("3_tipki")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.95, 4.58, 7.35)

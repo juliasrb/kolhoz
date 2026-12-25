@@ -169,7 +169,7 @@ func _show_thought(title: String, message: String, post_vo_hold: float, vo_id: S
 
 	var vo_dur := 0.0
 	if vo_id != "" and _sfx and _sfx.has_method("play_vo"):
-		vo_dur = float(_sfx.call("play_vo", vo_id))
+		vo_dur = float(_sfx.call("play_vo", vo_id, "misha"))
 
 	_is_typing = true
 	_advance_requested = false

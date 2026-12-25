@@ -748,7 +748,7 @@ func _show_current_dialogue_line() -> void:
 	var vo_dur := 0.0
 	var vo_id := String(entry.get("vo", ""))
 	if vo_id != "" and sfx and sfx.has_method("play_vo"):
-		vo_dur = float(sfx.call("play_vo", vo_id))
+		vo_dur = float(sfx.call("play_vo", vo_id, portrait_id))
 
 	_total_line_chars = dialogue_text.get_total_character_count()
 	if vo_dur > 0.4:

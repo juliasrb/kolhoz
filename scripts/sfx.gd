@@ -1,10 +1,14 @@
 extends Node
 
+var current_speaker_id: String = ""
+
 var _sfx_players: Array[AudioStreamPlayer] = []
 var _step_player: AudioStreamPlayer
 var _voice_player: AudioStreamPlayer
 var _ambience_player: AudioStreamPlayer
 
+var _voice_bus_idx: int = -1
+var _vo_elapsed: float = 0.0
 var _streams: Dictionary = {}
 var _step_banks: Dictionary = {}
 var _vo_cache: Dictionary = {}
@@ -12,6 +16,14 @@ var _last_step_idx: int = -1
 
 
 func _ready() -> void:
+	# Create dedicated Voice audio bus so we can measure real-time speech amplitude for lip-sync
+	_voice_bus_idx = AudioServer.get_bus_index("Voice")
+	if _voice_bus_idx == -1:
+		AudioServer.add_bus()
+		_voice_bus_idx = AudioServer.bus_count - 1
+		AudioServer.set_bus_name(_voice_bus_idx, "Voice")
+		AudioServer.set_bus_send(_voice_bus_idx, "Master")
+
 	for i in range(4):
 		var p := AudioStreamPlayer.new()
 		p.volume_db = -8.0
@@ -24,19 +36,19 @@ func _ready() -> void:
 
 	_voice_player = AudioStreamPlayer.new()
 	_voice_player.volume_db = -1.5
+	_voice_player.bus = "Voice"
+	_voice_player.finished.connect(_on_voice_finished)
 	add_child(_voice_player)
 
 	_ambience_player = AudioStreamPlayer.new()
 	_ambience_player.volume_db = -15.5
 	add_child(_ambience_player)
 
-	# Load realistic WAV footstep banks
 	_step_banks["wood"] = _load_bank("res://assets/audio/step_wood_%d.wav", 4)
 	_step_banks["grass"] = _load_bank("res://assets/audio/step_grass_%d.wav", 4)
 	_step_banks["dirt"] = _load_bank("res://assets/audio/step_dirt_%d.wav", 4)
 	_step_banks["water"] = _load_bank("res://assets/audio/step_water_%d.wav", 3)
 
-	# Synthesized UI & reward chimes
 	_streams["blip"] = _make_tone([520.0, 660.0], 0.04, 0.22, false)
 	_streams["task"] = _make_tone([440.0, 554.37, 659.25], 0.08, 0.42, false)
 	_streams["coin"] = _make_tone([587.33, 783.99, 1046.5], 0.10, 0.48, false)
@@ -46,6 +58,75 @@ func _ready() -> void:
 	if ResourceLoader.exists("res://assets/audio/ambience_summer.wav"):
 		_ambience_player.stream = load("res://assets/audio/ambience_summer.wav")
 		_ambience_player.play()
+
+
+func _process(delta: float) -> void:
+	if is_vo_playing():
+		_vo_elapsed += delta
+	elif current_speaker_id != "":
+		current_speaker_id = ""
+
+
+func _on_voice_finished() -> void:
+	current_speaker_id = ""
+
+
+func _infer_speaker(vo_id: String) -> String:
+	if vo_id.begins_with("vanya_"):
+		return "vanya"
+	if vo_id.begins_with("lena_"):
+		return "lena"
+	if vo_id.begins_with("seller_"):
+		return "seller"
+	return "misha"
+
+
+func play_vo(vo_id: String, speaker_id: String = "") -> float:
+	stop_voice()
+	if vo_id == "":
+		return 0.0
+	if not _vo_cache.has(vo_id):
+		var path := "res://assets/audio/vo/%s.ogg" % vo_id
+		if not ResourceLoader.exists(path):
+			return 0.0
+		_vo_cache[vo_id] = load(path)
+	var stream := _vo_cache[vo_id] as AudioStream
+	if stream == null:
+		return 0.0
+
+	current_speaker_id = speaker_id if speaker_id != "" else _infer_speaker(vo_id)
+	_vo_elapsed = 0.0
+	_voice_player.stream = stream
+	_voice_player.pitch_scale = 1.0
+	_voice_player.play()
+	return stream.get_length()
+
+
+func get_voice_mouth_open() -> float:
+	if not is_vo_playing():
+		return 0.0
+
+	# Natural syllable articulation rhythm so lips close briefly on consonants
+	var syll := 0.55 + 0.45 * sin(_vo_elapsed * 17.5) * cos(_vo_elapsed * 7.2)
+
+	if _voice_bus_idx >= 0:
+		var db := AudioServer.get_bus_peak_volume_left_db(_voice_bus_idx, 0)
+		if db > -75.0:
+			var env := clampf(inverse_lerp(-40.0, -7.0, db), 0.0, 1.0)
+			return clampf(env * (0.45 + 0.65 * syll), 0.0, 1.0)
+
+	# Fallback for headless/dummy audio driver where bus peak is -200 dB
+	return clampf(syll, 0.08, 0.95)
+
+
+func is_vo_playing() -> bool:
+	return _voice_player != null and _voice_player.playing
+
+
+func stop_voice() -> void:
+	current_speaker_id = ""
+	if _voice_player and _voice_player.playing:
+		_voice_player.stop()
 
 
 func _load_bank(pattern: String, count: int) -> Array[AudioStream]:
@@ -72,33 +153,6 @@ func play_footstep(surface: String, sprinting: bool = false) -> void:
 	_step_player.pitch_scale = randf_range(0.94, 1.10) * (1.06 if sprinting else 1.0)
 	_step_player.volume_db = -4.5 if sprinting else -7.0
 	_step_player.play()
-
-
-func play_vo(vo_id: String) -> float:
-	stop_voice()
-	if vo_id == "":
-		return 0.0
-	if not _vo_cache.has(vo_id):
-		var path := "res://assets/audio/vo/%s.ogg" % vo_id
-		if not ResourceLoader.exists(path):
-			return 0.0
-		_vo_cache[vo_id] = load(path)
-	var stream := _vo_cache[vo_id] as AudioStream
-	if stream == null:
-		return 0.0
-	_voice_player.stream = stream
-	_voice_player.pitch_scale = 1.0
-	_voice_player.play()
-	return stream.get_length()
-
-
-func is_vo_playing() -> bool:
-	return _voice_player != null and _voice_player.playing
-
-
-func stop_voice() -> void:
-	if _voice_player and _voice_player.playing:
-		_voice_player.stop()
 
 
 func play(sound_name: String) -> void:
