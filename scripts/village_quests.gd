@@ -3,10 +3,12 @@ extends Node
 @export var player_path: NodePath
 @export var uncle_vanya_path: NodePath
 @export var baba_lena_path: NodePath
+@export var shop_path: NodePath
 @export var garden_path: NodePath
-@export var water_area_path: NodePath
+@export var pond_path: NodePath
 @export var hud_path: NodePath
 @export var intro_cutscene_path: NodePath
+@export var sfx_path: NodePath
 
 var money: int = 0
 var target_money: int = 100
@@ -19,23 +21,35 @@ var garden_watered: bool = false
 
 var wheat_picked: bool = false
 var lena_paid: bool = false
+var phone_bought: bool = false
 var celebration_shown: bool = false
 
 var gameplay_active: bool = false
 var dialogue_open: bool = false
+var phone_game_open: bool = false
 var _dialogue_lines: Array[Dictionary] = []
 var _dialogue_index: int = 0
 var _dialogue_callback: Callable = Callable()
 
 var _current_target_id: String = ""
+var _anim_time: float = 0.0
+var _fish_data: Array[Dictionary] = []
 
 @onready var player: CharacterBody3D = get_node(player_path)
 @onready var uncle_vanya: Node3D = get_node(uncle_vanya_path)
 @onready var baba_lena: Node3D = get_node(baba_lena_path)
+@onready var shop: Node3D = get_node(shop_path)
+@onready var seller: Node3D = shop.get_node("Seller")
+@onready var shop_phone_display: Node3D = shop.get_node("Interior/PhoneShowcase/PhoneDisplay")
+@onready var shop_price_label: Label3D = shop.get_node("Interior/PhoneShowcase/PriceLabel")
+
 @onready var garden: Node3D = get_node(garden_path)
-@onready var water_area: Area3D = get_node(water_area_path)
+@onready var pond: Node3D = get_node(pond_path)
+@onready var water_area: Area3D = pond.get_node("WaterZone")
+@onready var fish_school: Node3D = pond.get_node_or_null("FishSchool")
 @onready var hud: CanvasLayer = get_node(hud_path)
 @onready var intro_cutscene: Node = get_node(intro_cutscene_path)
+@onready var sfx: Node = get_node_or_null(sfx_path)
 
 @onready var mold_spot: Node3D = garden.get_node("InteractiveTasks/MoldSpot")
 @onready var mold_visuals: Node3D = mold_spot.get_node("MoldVisuals")
@@ -59,6 +73,8 @@ var _current_target_id: String = ""
 @onready var prompt_panel: PanelContainer = hud.get_node("InteractPromptPanel")
 @onready var prompt_label: Label = hud.get_node("InteractPromptPanel/PromptLabel")
 @onready var underwater_tint: ColorRect = hud.get_node("UnderwaterTint")
+@onready var crosshair: Control = hud.get_node_or_null("Crosshair")
+@onready var phone_minigame: Control = hud.get_node_or_null("PhoneMinigame")
 
 @onready var dialogue_panel: PanelContainer = hud.get_node("DialoguePanel")
 @onready var speaker_label: Label = hud.get_node("DialoguePanel/Margin/VBox/SpeakerLabel")
@@ -69,6 +85,10 @@ func _ready() -> void:
 	prompt_panel.visible = false
 	dialogue_panel.visible = false
 	underwater_tint.visible = false
+	if phone_minigame:
+		phone_minigame.visible = false
+		if phone_minigame.has_signal("phone_closed"):
+			phone_minigame.connect("phone_closed", _on_phone_game_closed)
 
 	new_plants.visible = false
 	wet_patches.visible = false
@@ -76,6 +96,18 @@ func _ready() -> void:
 
 	water_area.body_entered.connect(_on_water_body_entered)
 	water_area.body_exited.connect(_on_water_body_exited)
+
+	if fish_school:
+		for i in range(fish_school.get_child_count()):
+			var f := fish_school.get_child(i) as Node3D
+			if f:
+				_fish_data.append({
+					"node": f,
+					"center": f.position,
+					"radius": 2.2 + float(i % 4) * 0.85,
+					"speed": 0.55 + float(i % 3) * 0.22,
+					"phase": float(i) * 1.1,
+				})
 
 	if intro_cutscene and intro_cutscene.has_signal("cutscene_finished"):
 		intro_cutscene.connect("cutscene_finished", _on_intro_finished)
@@ -85,6 +117,11 @@ func _ready() -> void:
 	_update_hud()
 
 
+func _play_sfx(sound_name: String) -> void:
+	if sfx and sfx.has_method("play"):
+		sfx.call("play", sound_name)
+
+
 func _on_intro_finished() -> void:
 	gameplay_active = true
 	_update_hud()
@@ -92,8 +129,8 @@ func _on_intro_finished() -> void:
 
 func _on_water_body_entered(body: Node3D) -> void:
 	if body == player and player.has_method("enter_water"):
-		# Pond water surface sits at world y = -0.10
 		player.call("enter_water", -0.10)
+		_play_sfx("splash")
 
 
 func _on_water_body_exited(body: Node3D) -> void:
@@ -108,15 +145,40 @@ func _set_garden_labels_visible(vis: bool) -> void:
 	wheat_label.visible = vis and not wheat_picked
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	_anim_time += delta
+	_animate_world(delta)
+
 	if player.has_method("is_camera_underwater"):
 		underwater_tint.visible = bool(player.call("is_camera_underwater"))
 
-	if not gameplay_active or dialogue_open:
+	if crosshair:
+		crosshair.visible = gameplay_active and not dialogue_open and not phone_game_open
+
+	if not gameplay_active or dialogue_open or phone_game_open:
 		prompt_panel.visible = false
 		return
 
 	_update_interaction_target()
+
+
+func _animate_world(delta: float) -> void:
+	# Rotate display phone in the shop showcase
+	if shop_phone_display and shop_phone_display.visible:
+		shop_phone_display.rotate_y(delta * 1.35)
+
+	# Swim fish smoothly in circular paths under the transparent pond surface
+	for fd in _fish_data:
+		var fn := fd["node"] as Node3D
+		var c := fd["center"] as Vector3
+		var r := float(fd["radius"])
+		var spd := float(fd["speed"])
+		var ang := _anim_time * spd + float(fd["phase"])
+		var next_pos := Vector3(c.x + cos(ang) * r, c.y + sin(_anim_time * 1.6 + float(fd["phase"])) * 0.08, c.z + sin(ang) * r)
+		var tangent := Vector3(-sin(ang), 0.0, cos(ang))
+		fn.position = next_pos
+		if tangent.length_squared() > 0.01:
+			fn.rotation.y = atan2(-tangent.x, -tangent.z)
 
 
 func _update_interaction_target() -> void:
@@ -138,6 +200,13 @@ func _update_interaction_target() -> void:
 			"pos": baba_lena.global_position + Vector3(0.0, 1.0, 0.0),
 			"radius": 3.5,
 			"prompt": "[E] Поговорить с бабой Леной",
+			"enabled": true,
+		},
+		{
+			"id": "seller",
+			"pos": shop_phone_display.global_position,
+			"radius": 3.4,
+			"prompt": _get_seller_prompt(),
 			"enabled": true,
 		},
 		{
@@ -193,12 +262,27 @@ func _get_vanya_prompt() -> String:
 	return "[E] Поговорить с дядей Ваней"
 
 
+func _get_seller_prompt() -> String:
+	if phone_bought:
+		return "[E] Поговорить с продавцом"
+	if money >= target_money:
+		return "[E] Купить новый телефон у продавца (100 ₽)"
+	return "[E] Спросить продавца про телефон за 100 ₽"
+
+
 func _is_garden_work_done() -> bool:
 	return mold_cleaned and plants_planted and garden_watered
 
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not gameplay_active:
+		return
+
+	if phone_game_open:
+		if event.is_action_pressed("toggle_phone") or event.is_action_pressed("ui_cancel"):
+			if phone_minigame:
+				phone_minigame.call("close_phone")
+			get_viewport().set_input_as_handled()
 		return
 
 	if dialogue_open:
@@ -213,9 +297,29 @@ func _unhandled_input(event: InputEvent) -> void:
 			return
 		return
 
+	if event.is_action_pressed("toggle_phone") and phone_bought and phone_minigame:
+		_open_phone_game()
+		get_viewport().set_input_as_handled()
+		return
+
 	if event.is_action_pressed("interact") and _current_target_id != "":
 		_trigger_interaction(_current_target_id)
 		get_viewport().set_input_as_handled()
+
+
+func _open_phone_game() -> void:
+	phone_game_open = true
+	prompt_panel.visible = false
+	player.call("set_controls_enabled", false)
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	_play_sfx("blip")
+	phone_minigame.call("open_phone", sfx)
+
+
+func _on_phone_game_closed() -> void:
+	phone_game_open = false
+	_play_sfx("blip")
+	player.call("set_controls_enabled", true)
 
 
 func _trigger_interaction(target_id: String) -> void:
@@ -224,6 +328,8 @@ func _trigger_interaction(target_id: String) -> void:
 			_interact_uncle_vanya()
 		"lena":
 			_interact_baba_lena()
+		"seller":
+			_interact_seller()
 		"mold":
 			_do_clean_mold()
 		"plant":
@@ -232,6 +338,87 @@ func _trigger_interaction(target_id: String) -> void:
 			_do_water_garden()
 		"wheat":
 			_do_pick_wheat()
+
+
+func _interact_seller() -> void:
+	if phone_bought:
+		var bought_lines: Array[Dictionary] = [
+			{
+				"speaker": "Продавец",
+				"color": Color(0.58, 0.94, 0.78),
+				"text": "«Носи новый телефон с удовольствием! Нажми клавишу [F], чтобы включить на нём аркадную игру. Хорошего дня!»",
+			},
+		]
+		_start_dialogue(bought_lines)
+	elif money >= target_money:
+		var buy_lines: Array[Dictionary] = [
+			{
+				"speaker": "Мальчик",
+				"color": Color(0.62, 0.85, 1.0),
+				"text": "«Можно мне вот этот телефон за 100 рублей?»",
+			},
+			{
+				"speaker": "Продавец",
+				"color": Color(0.58, 0.94, 0.78),
+				"text": "«Да, пожалуйста, держи. Твои 100 рублей.»",
+			},
+			{
+				"speaker": "Мальчик",
+				"color": Color(0.62, 0.85, 1.0),
+				"text": "«Нате, держите.»",
+			},
+			{
+				"speaker": "Продавец",
+				"color": Color(0.58, 0.94, 0.78),
+				"text": "«Хорошего вам дня.»",
+			},
+			{
+				"speaker": "Мальчик",
+				"color": Color(0.62, 0.85, 1.0),
+				"text": "«До свидания.»",
+			},
+		]
+		_start_dialogue(buy_lines, _on_phone_purchased)
+	else:
+		var need := target_money - money
+		var browse_lines: Array[Dictionary] = [
+			{
+				"speaker": "Мальчик",
+				"color": Color(0.62, 0.85, 1.0),
+				"text": "«Здравствуйте! Это тот самый новый телефон за 100 рублей?»",
+			},
+			{
+				"speaker": "Продавец",
+				"color": Color(0.58, 0.94, 0.78),
+				"text": "«Да, новенький смартфон с игрой! Стоит 100 рублей. У тебя сейчас %d ₽ — заработай ещё %d ₽ в деревне и приходи!»" % [money, need],
+			},
+		]
+		_start_dialogue(browse_lines)
+
+
+func _on_phone_purchased() -> void:
+	if phone_bought:
+		return
+	phone_bought = true
+	money -= target_money
+	_play_sfx("coin")
+	if shop_phone_display:
+		shop_phone_display.visible = false
+	if shop_price_label:
+		shop_price_label.text = "✅ ПРОДАНО"
+		shop_price_label.modulate = Color(0.55, 0.95, 0.55)
+	if player.has_method("equip_new_phone"):
+		player.call("equip_new_phone")
+	_update_hud()
+
+	var joy_lines: Array[Dictionary] = [
+		{
+			"speaker": "💭 Мысли мальчика",
+			"color": Color(0.98, 0.88, 0.38),
+			"text": "«Ура, у меня новый рабочий телефон! Нажму [F], чтобы наконец-то поиграть в телефон!»",
+		},
+	]
+	call_deferred("_start_dialogue", joy_lines)
 
 
 func _interact_uncle_vanya() -> void:
@@ -295,11 +482,12 @@ func _interact_uncle_vanya() -> void:
 		]
 		_start_dialogue(reminder)
 	else:
+		var msg := "«Вижу, уже с обновкой ходишь! Молодец, сам заработал!»" if phone_bought else ("«Спасибо за помощь с огородом! Если ещё не отнёс пшеницу бабе Лене — её дом сразу за восточной калиткой огорода.»" if not lena_paid else "«Все 100 рублей собрал? Беги в магазин слева от моей избы, покупай телефон!»")
 		var after_lines: Array[Dictionary] = [
 			{
 				"speaker": "Дядя Ваня",
 				"color": Color(0.65, 0.92, 0.58),
-				"text": "«Спасибо за помощь с огородом! Если ещё не отнёс пшеницу бабе Лене — её дом сразу за восточной калиткой огорода.»" if not lena_paid else "«Ну что, накопил все 100 рублей? Ай да молодец!»",
+				"text": msg,
 			},
 		]
 		_start_dialogue(after_lines)
@@ -315,6 +503,7 @@ func _on_vanya_reward() -> void:
 	if not vanya_paid:
 		vanya_paid = true
 		money += 70
+		_play_sfx("coin")
 		_update_hud()
 		_check_goal_reached()
 
@@ -353,11 +542,12 @@ func _interact_baba_lena() -> void:
 		]
 		_start_dialogue(lena_lines, _on_lena_reward)
 	else:
+		var lmsg := "«Ох, какой красивый телефон купил, внучок! Рада за тебя!»" if phone_bought else "«Спасибо за пшеницу, внучок! Славный хлебушек получится. Беги в сельский магазин за новым телефоном!»"
 		var thanks_lines: Array[Dictionary] = [
 			{
 				"speaker": "Баба Лена",
 				"color": Color(1.0, 0.78, 0.58),
-				"text": "«Спасибо за пшеницу, внучок! Славный хлебушек получится. Беги за обновкой, как накопишь все 100 рублей!»",
+				"text": lmsg,
 			},
 		]
 		_start_dialogue(thanks_lines)
@@ -367,6 +557,7 @@ func _on_lena_reward() -> void:
 	if not lena_paid:
 		lena_paid = true
 		money += 30
+		_play_sfx("coin")
 		_update_hud()
 		_check_goal_reached()
 
@@ -375,6 +566,7 @@ func _do_clean_mold() -> void:
 	mold_cleaned = true
 	mold_visuals.visible = false
 	mold_label.visible = false
+	_play_sfx("task")
 	_update_hud()
 	_check_garden_just_finished()
 
@@ -384,6 +576,7 @@ func _do_plant_seedlings() -> void:
 	empty_holes.visible = false
 	new_plants.visible = true
 	plant_label.visible = false
+	_play_sfx("task")
 	_update_hud()
 	_check_garden_just_finished()
 
@@ -393,6 +586,7 @@ func _do_water_garden() -> void:
 	dry_patches.visible = false
 	wet_patches.visible = true
 	water_label.visible = false
+	_play_sfx("splash")
 	_update_hud()
 	_check_garden_just_finished()
 
@@ -401,6 +595,7 @@ func _do_pick_wheat() -> void:
 	wheat_picked = true
 	wheat_bundle.visible = false
 	wheat_label.visible = false
+	_play_sfx("task")
 	_update_hud()
 
 
@@ -417,13 +612,13 @@ func _check_garden_just_finished() -> void:
 
 
 func _check_goal_reached() -> void:
-	if money >= target_money and not celebration_shown:
+	if money >= target_money and not celebration_shown and not phone_bought:
 		celebration_shown = true
 		var win_lines: Array[Dictionary] = [
 			{
 				"speaker": "💭 Мысли мальчика",
 				"color": Color(0.98, 0.88, 0.38),
-				"text": "«Ура! У меня ровно %d рублей! Теперь хватит на новый телефон за 100 рублей!»" % money,
+				"text": "«Ура! Я накопил ровно %d рублей! Побегу в деревенский магазин и куплю новый телефон за 100 рублей!»" % money,
 			},
 		]
 		call_deferred("_start_dialogue", win_lines)
@@ -440,6 +635,7 @@ func _start_dialogue(lines: Array[Dictionary], on_complete: Callable = Callable(
 	player.call("set_controls_enabled", false)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	dialogue_panel.visible = true
+	_play_sfx("blip")
 	_show_current_dialogue_line()
 
 
@@ -452,6 +648,7 @@ func _show_current_dialogue_line() -> void:
 
 func _advance_dialogue() -> void:
 	_dialogue_index += 1
+	_play_sfx("blip")
 	if _dialogue_index < _dialogue_lines.size():
 		_show_current_dialogue_line()
 	else:
@@ -465,9 +662,13 @@ func _advance_dialogue() -> void:
 
 
 func _update_hud() -> void:
+	if phone_bought:
+		quest_label.text = "🎉 Новый телефон куплен! Нажми [F], чтобы поиграть   |   💰 Деньги: %d ₽" % money
+		return
+
 	var task_text := ""
 	if money >= target_money:
-		task_text = "🎉 Цель выполнена: Накоплено 100 ₽ на новый телефон!"
+		task_text = "🏪 Цель: Купить телефон за 100 ₽ у продавца в магазине!"
 	elif not vanya_talked:
 		task_text = "📋 Цель: Поговорить с дядей Ваней у избы"
 	else:

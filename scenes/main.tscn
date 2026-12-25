@@ -6,9 +6,13 @@
 [ext_resource type="PackedScene" path="res://scenes/village.tscn" id="3_85g3d"]
 [ext_resource type="PackedScene" path="res://scenes/broken_phone.tscn" id="3_tipki"]
 [ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_85g3d"]
+[ext_resource type="PackedScene" path="res://scenes/shop.tscn" id="4_trceg"]
 [ext_resource type="Script" path="res://scripts/player.gd" id="5_choun"]
 [ext_resource type="Script" path="res://scripts/intro_cutscene.gd" id="6_ya4ey"]
 [ext_resource type="Script" path="res://scripts/village_quests.gd" id="9_85g3d"]
+[ext_resource type="Script" path="res://scripts/phone_minigame.gd" id="9_a8y0u"]
+[ext_resource type="Script" path="res://scripts/phone_canvas.gd" id="10_jkv2x"]
+[ext_resource type="Script" path="res://scripts/sfx.gd" id="13_jbj1t"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_eb6dy"]
 sky_top_color = Color(0.3, 0.54, 0.85, 1)
@@ -178,38 +182,6 @@ roughness = 0.85
 material = SubResource("StandardMaterial3D_1v6qk")
 size = Vector3(0.32, 0.14, 0.32)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_choun"]
-size = Vector3(220, 1, 119.5)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ya4ey"]
-albedo_color = Color(0.33, 0.54, 0.24, 1)
-roughness = 0.88
-
-[sub_resource type="BoxMesh" id="BoxMesh_eb6dy"]
-material = SubResource("StandardMaterial3D_ya4ey")
-size = Vector3(220, 1, 119.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_trceg"]
-size = Vector3(220, 1, 84.5)
-
-[sub_resource type="BoxMesh" id="BoxMesh_a8y0u"]
-material = SubResource("StandardMaterial3D_ya4ey")
-size = Vector3(220, 1, 84.5)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_jkv2x"]
-size = Vector3(80, 1, 16)
-
-[sub_resource type="BoxMesh" id="BoxMesh_jbj1t"]
-material = SubResource("StandardMaterial3D_ya4ey")
-size = Vector3(80, 1, 16)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_muem4"]
-size = Vector3(124, 1, 16)
-
-[sub_resource type="BoxMesh" id="BoxMesh_dp3eg"]
-material = SubResource("StandardMaterial3D_ya4ey")
-size = Vector3(124, 1, 16)
-
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0ld40"]
 radius = 0.38
 height = 1.76
@@ -312,6 +284,38 @@ height = 0.24
 radial_segments = 14
 rings = 8
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_muem4"]
+size = Vector3(240, 1, 130)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_dp3eg"]
+albedo_color = Color(0.33, 0.54, 0.24, 1)
+roughness = 0.88
+
+[sub_resource type="BoxMesh" id="BoxMesh_0ld40"]
+material = SubResource("StandardMaterial3D_dp3eg")
+size = Vector3(240, 1, 130)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yc10j"]
+size = Vector3(240, 1, 74)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pm3ni"]
+material = SubResource("StandardMaterial3D_dp3eg")
+size = Vector3(240, 1, 74)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y6deb"]
+size = Vector3(62, 1, 36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vxglm"]
+material = SubResource("StandardMaterial3D_dp3eg")
+size = Vector3(62, 1, 36)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2f3dj"]
+size = Vector3(132, 1, 36)
+
+[sub_resource type="BoxMesh" id="BoxMesh_dgi5k"]
+material = SubResource("StandardMaterial3D_dp3eg")
+size = Vector3(132, 1, 36)
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tm6hj"]
 bg_color = Color(0.08, 0.11, 0.16, 0.92)
 border_width_left = 2
@@ -367,6 +371,18 @@ corner_radius_top_left = 14
 corner_radius_top_right = 14
 corner_radius_bottom_right = 14
 corner_radius_bottom_left = 14
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j8jky"]
+bg_color = Color(0.11, 0.22, 0.44, 0.98)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.45, 0.74, 0.98, 1)
+corner_radius_top_left = 28
+corner_radius_top_right = 28
+corner_radius_bottom_right = 28
+corner_radius_bottom_left = 28
 
 [node name="Main" type="Node3D" unique_id=460746253]
 
@@ -489,49 +505,8 @@ text = "Дядя Ваня"
 font_size = 44
 outline_size = 10
 
-[node name="Treehouse" type="Node3D" parent="World" unique_id=35020065 instance=ExtResource("1_tefeu")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 4, 7)
-
-[node name="GroundSouth" type="StaticBody3D" parent="World" unique_id=1517285048]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -50.25)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="World/GroundSouth" unique_id=1578860440]
-shape = SubResource("BoxShape3D_choun")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="World/GroundSouth" unique_id=788310479]
-mesh = SubResource("BoxMesh_eb6dy")
-
-[node name="GroundNorth" type="StaticBody3D" parent="World" unique_id=646114977]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 67.75)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="World/GroundNorth" unique_id=1207320585]
-shape = SubResource("BoxShape3D_trceg")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="World/GroundNorth" unique_id=1881477390]
-mesh = SubResource("BoxMesh_a8y0u")
-
-[node name="GroundWest" type="StaticBody3D" parent="World" unique_id=1305219095]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -70, -0.5, 17.5)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="World/GroundWest" unique_id=1671667591]
-shape = SubResource("BoxShape3D_jkv2x")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="World/GroundWest" unique_id=1062466062]
-mesh = SubResource("BoxMesh_jbj1t")
-
-[node name="GroundEast" type="StaticBody3D" parent="World" unique_id=2033094872]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48, -0.5, 17.5)
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="World/GroundEast" unique_id=2124127643]
-shape = SubResource("BoxShape3D_muem4")
-
-[node name="MeshInstance3D" type="MeshInstance3D" parent="World/GroundEast" unique_id=2026062392]
-mesh = SubResource("BoxMesh_dp3eg")
-
 [node name="UncleVanyaGarden" type="Node3D" parent="World" unique_id=333462934 instance=ExtResource("2_tipki")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -3.5)
-
-[node name="VillageScenery" type="Node3D" parent="World" unique_id=1213949519 instance=ExtResource("3_85g3d")]
 
 [node name="BabaLena" type="StaticBody3D" parent="World" unique_id=859809180]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 28, 0, 5.2)
@@ -600,6 +575,50 @@ mesh = SubResource("SphereMesh_chjal")
 [node name="BreadLoaf2" type="MeshInstance3D" parent="World/BabaLenaBreadTable" unique_id=941891386]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.12, 0.47, 0.22)
 mesh = SubResource("SphereMesh_cjqg0")
+
+[node name="GroundSouth" type="StaticBody3D" parent="World" unique_id=997613971]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -55)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/GroundSouth" unique_id=355851396]
+shape = SubResource("BoxShape3D_muem4")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/GroundSouth" unique_id=982961108]
+mesh = SubResource("BoxMesh_0ld40")
+
+[node name="GroundNorth" type="StaticBody3D" parent="World" unique_id=2094143585]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 83)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/GroundNorth" unique_id=1057236370]
+shape = SubResource("BoxShape3D_yc10j")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/GroundNorth" unique_id=623998749]
+mesh = SubResource("BoxMesh_pm3ni")
+
+[node name="GroundWest" type="StaticBody3D" parent="World" unique_id=1937374485]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -89, -0.5, 28)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/GroundWest" unique_id=2126912194]
+shape = SubResource("BoxShape3D_y6deb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/GroundWest" unique_id=812378206]
+mesh = SubResource("BoxMesh_vxglm")
+
+[node name="GroundEast" type="StaticBody3D" parent="World" unique_id=1122405095]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 54, -0.5, 28)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="World/GroundEast" unique_id=1584430893]
+shape = SubResource("BoxShape3D_2f3dj")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="World/GroundEast" unique_id=820998566]
+mesh = SubResource("BoxMesh_dgi5k")
+
+[node name="Treehouse" type="Node3D" parent="World" unique_id=35020065 instance=ExtResource("1_tefeu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7, 4, 7)
+
+[node name="VillageScenery" type="Node3D" parent="World" unique_id=1213949519 instance=ExtResource("3_85g3d")]
+
+[node name="VillageShop" type="Node3D" parent="World" unique_id=515923842 instance=ExtResource("4_trceg")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -14.5, 0, -13)
 
 [node name="BoyActor" type="Node3D" parent="." unique_id=1121259600 instance=ExtResource("2_o6xl0")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.85, 4.08, 6.85)
@@ -722,7 +741,7 @@ text = "📋 Цель: Спросить про работу у дяди Вани
 modulate = Color(0.82, 0.88, 0.82, 0.9)
 layout_mode = 2
 theme_override_font_sizes/font_size = 14
-text = "WASD — движение | Пробел — прыжок/всплытие | E — действие/диалог | Esc — курсор"
+text = "WASD — ходьба | Shift — бег | Пробел — прыжок/всплытие | E — диалог/действие | F — телефон"
 
 [node name="InteractPromptPanel" type="PanelContainer" parent="HUD" unique_id=2058751408]
 visible = false
@@ -788,6 +807,73 @@ theme_override_font_sizes/font_size = 14
 text = "E / Пробел / ЛКМ — далее ▸"
 horizontal_alignment = 2
 
+[node name="Crosshair" type="ColorRect" parent="HUD" unique_id=1776744800]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -3.0
+offset_top = -3.0
+offset_right = 3.0
+offset_bottom = 3.0
+mouse_filter = 2
+color = Color(1, 1, 1, 0.78)
+
+[node name="PhoneMinigame" type="Control" parent="HUD" unique_id=1675064647]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("9_a8y0u")
+
+[node name="PhoneBody" type="Panel" parent="HUD/PhoneMinigame" unique_id=1610209931]
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -235.0
+offset_right = 150.0
+offset_bottom = 235.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_j8jky")
+
+[node name="Screen" type="Control" parent="HUD/PhoneMinigame/PhoneBody" unique_id=1940025059]
+anchors_preset = 0
+offset_left = 20.0
+offset_top = 26.0
+offset_right = 280.0
+offset_bottom = 446.0
+
+[node name="ScoreLabel" type="Label" parent="HUD/PhoneMinigame/PhoneBody/Screen" unique_id=572309328]
+modulate = Color(1, 0.95, 0.7, 1)
+layout_mode = 0
+offset_right = 260.0
+offset_bottom = 28.0
+theme_override_font_sizes/font_size = 16
+text = "🍎 Урожай-Аркада  |  Очки: 0"
+horizontal_alignment = 1
+
+[node name="PlayArea" type="Control" parent="HUD/PhoneMinigame/PhoneBody/Screen" unique_id=2128887990]
+clip_contents = true
+anchors_preset = 0
+offset_top = 32.0
+offset_right = 260.0
+offset_bottom = 392.0
+script = ExtResource("10_jkv2x")
+
+[node name="PhoneControlsHint" type="Label" parent="HUD/PhoneMinigame/PhoneBody/Screen" unique_id=802112244]
+modulate = Color(0.78, 0.88, 1, 1)
+layout_mode = 0
+offset_top = 396.0
+offset_right = 260.0
+offset_bottom = 420.0
+theme_override_font_sizes/font_size = 12
+text = "A / D (← / →) — ловить  |  F / Esc — выход"
+horizontal_alignment = 1
+
 [node name="IntroCutscene" type="Node" parent="." unique_id=1508352459]
 script = ExtResource("6_ya4ey")
 treehouse_path = NodePath("../World/Treehouse")
@@ -803,7 +889,12 @@ script = ExtResource("9_85g3d")
 player_path = NodePath("../Player")
 uncle_vanya_path = NodePath("../World/UncleVanya")
 baba_lena_path = NodePath("../World/BabaLena")
+shop_path = NodePath("../World/VillageShop")
 garden_path = NodePath("../World/UncleVanyaGarden")
-water_area_path = NodePath("../World/VillageScenery/VillagePond/WaterZone")
+pond_path = NodePath("../World/VillageScenery/VillagePond")
 hud_path = NodePath("../HUD")
 intro_cutscene_path = NodePath("../IntroCutscene")
+sfx_path = NodePath("../SFX")
+
+[node name="SFX" type="Node" parent="." unique_id=927901561]
+script = ExtResource("13_jbj1t")

@@ -469,6 +469,525 @@ roughness = 0.85
 material = SubResource("StandardMaterial3D_ky02o")
 size = Vector3(2.1, 0.02, 1.6)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_bacvh"]
+size = Vector3(1.25, 0.74, 0.68)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wfmge"]
+albedo_color = Color(0.62, 0.43, 0.25, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_iwkcq"]
+material = SubResource("StandardMaterial3D_wfmge")
+size = Vector3(1.25, 0.06, 0.68)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pdgtp"]
+albedo_color = Color(0.46, 0.3, 0.17, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_vtsow"]
+material = SubResource("StandardMaterial3D_pdgtp")
+size = Vector3(0.07, 0.7, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_mxmix"]
+material = SubResource("StandardMaterial3D_pdgtp")
+size = Vector3(0.07, 0.7, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_70imq"]
+material = SubResource("StandardMaterial3D_pdgtp")
+size = Vector3(0.07, 0.7, 0.07)
+
+[sub_resource type="BoxMesh" id="BoxMesh_njdqb"]
+material = SubResource("StandardMaterial3D_pdgtp")
+size = Vector3(0.07, 0.7, 0.07)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ecpsx"]
+size = Vector3(0.46, 0.45, 0.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_khf0r"]
+material = SubResource("StandardMaterial3D_pdgtp")
+size = Vector3(0.46, 0.45, 0.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_vfjiy"]
+material = SubResource("StandardMaterial3D_pdgtp")
+size = Vector3(0.46, 0.46, 0.06)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xm38y"]
+albedo_color = Color(0.96, 0.95, 0.9, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_x5d7m"]
+material = SubResource("StandardMaterial3D_xm38y")
+size = Vector3(0.36, 0.02, 0.26)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hw1gd"]
+albedo_color = Color(0.24, 0.56, 0.78, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_5m6t8"]
+material = SubResource("StandardMaterial3D_hw1gd")
+top_radius = 0.055
+bottom_radius = 0.05
+height = 0.12
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4qlgu"]
+albedo_color = Color(0.88, 0.72, 0.28, 1)
+roughness = 0.35
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_b0e8f"]
+material = SubResource("StandardMaterial3D_4qlgu")
+top_radius = 0.08
+bottom_radius = 0.1
+height = 0.03
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_b33qp"]
+material = SubResource("StandardMaterial3D_4qlgu")
+top_radius = 0.018
+bottom_radius = 0.018
+height = 0.34
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mend6"]
+albedo_color = Color(0.22, 0.56, 0.34, 1)
+roughness = 0.5
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_4etq4"]
+material = SubResource("StandardMaterial3D_mend6")
+top_radius = 0.06
+bottom_radius = 0.13
+height = 0.14
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_prpcy"]
+albedo_color = Color(1, 0.88, 0.55, 1)
+roughness = 0.25
+emission_enabled = true
+emission = Color(1, 0.88, 0.55, 1)
+emission_energy_multiplier = 2.0
+
+[sub_resource type="SphereMesh" id="SphereMesh_ohaxv"]
+material = SubResource("StandardMaterial3D_prpcy")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_df1jm"]
+albedo_color = Color(0.92, 0.92, 0.95, 1)
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_sh5q3"]
+material = SubResource("StandardMaterial3D_df1jm")
+top_radius = 0.055
+bottom_radius = 0.065
+height = 0.24
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g4thl"]
+albedo_color = Color(0.86, 0.2, 0.18, 1)
+roughness = 0.4
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_34m0l"]
+material = SubResource("StandardMaterial3D_g4thl")
+top_radius = 0.005
+bottom_radius = 0.058
+height = 0.11
+radial_segments = 12
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_ayrh2"]
+size = Vector3(1.18, 1.55, 0.34)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rvqpa"]
+material = SubResource("StandardMaterial3D_pdgtp")
+size = Vector3(1.18, 1.55, 0.34)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ju2ys"]
+albedo_color = Color(0.82, 0.22, 0.2, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_ytqof"]
+material = SubResource("StandardMaterial3D_ju2ys")
+size = Vector3(0.085, 0.24, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sjxaf"]
+albedo_color = Color(0.22, 0.52, 0.84, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_16hxb"]
+material = SubResource("StandardMaterial3D_sjxaf")
+size = Vector3(0.085, 0.28, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c3dbx"]
+albedo_color = Color(0.26, 0.64, 0.32, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_lke2h"]
+material = SubResource("StandardMaterial3D_c3dbx")
+size = Vector3(0.085, 0.32, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_imtbo"]
+albedo_color = Color(0.88, 0.68, 0.18, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_b2h47"]
+material = SubResource("StandardMaterial3D_imtbo")
+size = Vector3(0.085, 0.24, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sbwsv"]
+albedo_color = Color(0.58, 0.28, 0.68, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_x0w3g"]
+material = SubResource("StandardMaterial3D_sbwsv")
+size = Vector3(0.085, 0.28, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wird8"]
+albedo_color = Color(0.85, 0.44, 0.18, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_qdslv"]
+material = SubResource("StandardMaterial3D_wird8")
+size = Vector3(0.085, 0.32, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nxgay"]
+albedo_color = Color(0.82, 0.22, 0.2, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_224t8"]
+material = SubResource("StandardMaterial3D_nxgay")
+size = Vector3(0.085, 0.24, 0.22)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_v18cu"]
+albedo_color = Color(0.22, 0.52, 0.84, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_mubuk"]
+material = SubResource("StandardMaterial3D_v18cu")
+size = Vector3(0.085, 0.28, 0.22)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_ehwdy"]
+material = SubResource("StandardMaterial3D_4qlgu")
+top_radius = 0.08
+bottom_radius = 0.1
+height = 0.05
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l3pod"]
+albedo_color = Color(0.2, 0.56, 0.86, 1)
+roughness = 0.45
+
+[sub_resource type="SphereMesh" id="SphereMesh_4hvmi"]
+material = SubResource("StandardMaterial3D_l3pod")
+radius = 0.14
+height = 0.28
+radial_segments = 14
+rings = 8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_4ch63"]
+size = Vector3(0.76, 0.44, 0.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_1gnym"]
+material = SubResource("StandardMaterial3D_wfmge")
+size = Vector3(0.76, 0.44, 0.46)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rbcc2"]
+material = SubResource("StandardMaterial3D_4qlgu")
+size = Vector3(0.05, 0.46, 0.48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fij3c"]
+material = SubResource("StandardMaterial3D_4qlgu")
+size = Vector3(0.05, 0.46, 0.48)
+
+[sub_resource type="BoxMesh" id="BoxMesh_airdo"]
+material = SubResource("StandardMaterial3D_4qlgu")
+size = Vector3(0.1, 0.12, 0.04)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_65bft"]
+albedo_color = Color(0.94, 0.94, 0.94, 1)
+roughness = 0.5
+
+[sub_resource type="SphereMesh" id="SphereMesh_xtrrm"]
+material = SubResource("StandardMaterial3D_65bft")
+radius = 0.15
+height = 0.3
+radial_segments = 14
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_38p7k"]
+albedo_color = Color(0.1, 0.15, 0.3, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_p60n8"]
+material = SubResource("StandardMaterial3D_38p7k")
+size = Vector3(0.92, 0.64, 0.03)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1s3eu"]
+albedo_color = Color(0.94, 0.72, 0.26, 1)
+roughness = 0.85
+
+[sub_resource type="SphereMesh" id="SphereMesh_36f7y"]
+material = SubResource("StandardMaterial3D_1s3eu")
+radius = 0.14
+height = 0.28
+radial_segments = 14
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2pygo"]
+albedo_color = Color(0.76, 0.56, 0.34, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_p6t8a"]
+material = SubResource("StandardMaterial3D_2pygo")
+size = Vector3(0.03, 0.58, 0.88)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mumf8"]
+albedo_color = Color(0.97, 0.96, 0.9, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_bd0st"]
+material = SubResource("StandardMaterial3D_mumf8")
+size = Vector3(0.035, 0.44, 0.72)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_usl6x"]
+albedo_color = Color(0.76, 0.36, 0.22, 1)
+roughness = 0.85
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_njf7y"]
+material = SubResource("StandardMaterial3D_usl6x")
+top_radius = 0.11
+bottom_radius = 0.08
+height = 0.18
+radial_segments = 12
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1dj4m"]
+albedo_color = Color(0.24, 0.62, 0.24, 1)
+roughness = 0.85
+
+[sub_resource type="SphereMesh" id="SphereMesh_hgl20"]
+material = SubResource("StandardMaterial3D_1dj4m")
+radius = 0.14
+height = 0.22
+radial_segments = 14
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hj0jb"]
+albedo_color = Color(0.96, 0.38, 0.52, 1)
+roughness = 0.85
+
+[sub_resource type="SphereMesh" id="SphereMesh_3tcp0"]
+material = SubResource("StandardMaterial3D_hj0jb")
+radius = 0.07
+height = 0.12
+radial_segments = 14
+rings = 8
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h5pwn"]
+albedo_color = Color(1, 0.82, 0.36, 1)
+roughness = 0.25
+emission_enabled = true
+emission = Color(1, 0.82, 0.36, 1)
+emission_energy_multiplier = 2.2
+
+[sub_resource type="SphereMesh" id="SphereMesh_n8c2h"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_hnxbu"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_wxiih"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_h3coq"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_4bs8e"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_feqbf"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_h3jh7"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_wcwrj"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_0wjx3"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_iw63f"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_3c054"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_qappm"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_wy0yb"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_ajrbh"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_0g6hu"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_noova"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_4c1ym"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_x5wfp"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_hsy5m"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_7f6x6"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_aunyu"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_w003m"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_pupw4"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="SphereMesh" id="SphereMesh_bdk6c"]
+material = SubResource("StandardMaterial3D_h5pwn")
+radius = 0.045
+height = 0.09
+radial_segments = 14
+rings = 8
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f8d8x"]
+size = Vector3(0.45, 1.35, 0.45)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gd3xt"]
+material = SubResource("StandardMaterial3D_pdgtp")
+top_radius = 0.02
+bottom_radius = 0.025
+height = 1.15
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rifnv"]
+material = SubResource("StandardMaterial3D_pdgtp")
+top_radius = 0.02
+bottom_radius = 0.025
+height = 1.15
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_jbegr"]
+material = SubResource("StandardMaterial3D_pdgtp")
+top_radius = 0.02
+bottom_radius = 0.025
+height = 1.15
+radial_segments = 12
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_77us4"]
+material = SubResource("StandardMaterial3D_4qlgu")
+top_radius = 0.055
+bottom_radius = 0.08
+height = 0.78
+radial_segments = 12
+
 [node name="Treehouse" type="Node3D" unique_id=35020065]
 
 [node name="Tree" type="Node3D" parent="." unique_id=872408392]
@@ -798,3 +1317,311 @@ mesh = SubResource("BoxMesh_kakpl")
 [node name="WovenRug" type="MeshInstance3D" parent="Furniture" unique_id=174150474]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.45, 0.01, -0.2)
 mesh = SubResource("BoxMesh_pqtxa")
+
+[node name="CozyDecor" type="Node3D" parent="Furniture" unique_id=807758413]
+
+[node name="StudyDesk" type="StaticBody3D" parent="Furniture/CozyDecor" unique_id=1273998007]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.88, 0.37, 1.72)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/CozyDecor/StudyDesk" unique_id=1715945358]
+shape = SubResource("BoxShape3D_bacvh")
+
+[node name="Desktop" type="MeshInstance3D" parent="Furniture/CozyDecor/StudyDesk" unique_id=497358417]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.34, 0)
+mesh = SubResource("BoxMesh_iwkcq")
+
+[node name="Leg_-0_55_-0_28" type="MeshInstance3D" parent="Furniture/CozyDecor/StudyDesk" unique_id=1770446820]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, -0.02, -0.28)
+mesh = SubResource("BoxMesh_vtsow")
+
+[node name="Leg_-0_55_0_28" type="MeshInstance3D" parent="Furniture/CozyDecor/StudyDesk" unique_id=496630658]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.55, -0.02, 0.28)
+mesh = SubResource("BoxMesh_mxmix")
+
+[node name="Leg_0_55_-0_28" type="MeshInstance3D" parent="Furniture/CozyDecor/StudyDesk" unique_id=1251197856]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, -0.02, -0.28)
+mesh = SubResource("BoxMesh_70imq")
+
+[node name="Leg_0_55_0_28" type="MeshInstance3D" parent="Furniture/CozyDecor/StudyDesk" unique_id=199845986]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.55, -0.02, 0.28)
+mesh = SubResource("BoxMesh_njdqb")
+
+[node name="DeskChair" type="StaticBody3D" parent="Furniture/CozyDecor" unique_id=785316659]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0.225, 1.15)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/CozyDecor/DeskChair" unique_id=536813135]
+shape = SubResource("BoxShape3D_ecpsx")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Furniture/CozyDecor/DeskChair" unique_id=1682370665]
+mesh = SubResource("BoxMesh_khf0r")
+
+[node name="ChairBack" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1723391568]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.85, 0.66, 0.94)
+mesh = SubResource("BoxMesh_vfjiy")
+
+[node name="Notebook" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=2035446049]
+transform = Transform3D(0.9781476, 0, 0.2079117, 0, 1, 0, -0.2079117, 0, 0.9781476, 1.82, 0.75, 1.66)
+mesh = SubResource("BoxMesh_x5d7m")
+
+[node name="PencilCup" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=991648752]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.42, 0.8, 1.82)
+mesh = SubResource("CylinderMesh_5m6t8")
+
+[node name="LampBase" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=381270614]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.28, 0.755, 1.84)
+mesh = SubResource("CylinderMesh_b0e8f")
+
+[node name="LampArm" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1538675920]
+transform = Transform3D(0.9702957, -0.2419219, 0, 0.2419219, 0.9702957, 0, 0, 0, 1, 2.28, 0.92, 1.84)
+mesh = SubResource("CylinderMesh_b33qp")
+
+[node name="LampShade" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1000046482]
+transform = Transform3D(0.88294756, -0.46947157, 0, 0.46947157, 0.88294756, 0, 0, 0, 1, 2.2, 1.08, 1.82)
+mesh = SubResource("CylinderMesh_4etq4")
+
+[node name="LampBulb" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=335562546]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.19, 1.03, 1.82)
+mesh = SubResource("SphereMesh_ohaxv")
+
+[node name="DeskLampLight" type="OmniLight3D" parent="Furniture/CozyDecor" unique_id=20347456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.12, 1.02, 1.75)
+light_color = Color(1, 0.88, 0.62, 1)
+light_energy = 0.65
+omni_range = 3.2
+
+[node name="RocketBody" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1868176105]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 0.86, 1.54)
+mesh = SubResource("CylinderMesh_sh5q3")
+
+[node name="RocketNose" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1256822192]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.25, 1.03, 1.54)
+mesh = SubResource("CylinderMesh_34m0l")
+
+[node name="Bookshelf" type="StaticBody3D" parent="Furniture/CozyDecor" unique_id=318970553]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.32, 0.775, 2.04)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/CozyDecor/Bookshelf" unique_id=1756478997]
+shape = SubResource("BoxShape3D_ayrh2")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Furniture/CozyDecor/Bookshelf" unique_id=1916760812]
+mesh = SubResource("BoxMesh_rvqpa")
+
+[node name="Book_0" type="MeshInstance3D" parent="Furniture/CozyDecor/Bookshelf" unique_id=5269034]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.42, 0.16, -0.02)
+mesh = SubResource("BoxMesh_ytqof")
+
+[node name="Book_1" type="MeshInstance3D" parent="Furniture/CozyDecor/Bookshelf" unique_id=1403873291]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.31, 0.16, -0.02)
+mesh = SubResource("BoxMesh_16hxb")
+
+[node name="Book_2" type="MeshInstance3D" parent="Furniture/CozyDecor/Bookshelf" unique_id=2065070077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.16, -0.02)
+mesh = SubResource("BoxMesh_lke2h")
+
+[node name="Book_3" type="MeshInstance3D" parent="Furniture/CozyDecor/Bookshelf" unique_id=1630096404]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.09, 0.16, -0.02)
+mesh = SubResource("BoxMesh_b2h47")
+
+[node name="Book_4" type="MeshInstance3D" parent="Furniture/CozyDecor/Bookshelf" unique_id=1839657601]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.02, 0.16, -0.02)
+mesh = SubResource("BoxMesh_x0w3g")
+
+[node name="Book_5" type="MeshInstance3D" parent="Furniture/CozyDecor/Bookshelf" unique_id=1823919737]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.13, 0.16, -0.02)
+mesh = SubResource("BoxMesh_qdslv")
+
+[node name="Book_6" type="MeshInstance3D" parent="Furniture/CozyDecor/Bookshelf" unique_id=737284300]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.24, 0.16, -0.02)
+mesh = SubResource("BoxMesh_224t8")
+
+[node name="Book_7" type="MeshInstance3D" parent="Furniture/CozyDecor/Bookshelf" unique_id=1300932398]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, 0.16, -0.02)
+mesh = SubResource("BoxMesh_mubuk")
+
+[node name="GlobeStand" type="MeshInstance3D" parent="Furniture/CozyDecor/Bookshelf" unique_id=473376699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.8, 0)
+mesh = SubResource("CylinderMesh_ehwdy")
+
+[node name="GlobeSphere" type="MeshInstance3D" parent="Furniture/CozyDecor/Bookshelf" unique_id=565095345]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.25, 0.96, 0)
+mesh = SubResource("SphereMesh_4hvmi")
+
+[node name="TreasureChest" type="StaticBody3D" parent="Furniture/CozyDecor" unique_id=83481328]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.92, 0.22, -1.72)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/CozyDecor/TreasureChest" unique_id=193380457]
+shape = SubResource("BoxShape3D_4ch63")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Furniture/CozyDecor/TreasureChest" unique_id=1032898744]
+mesh = SubResource("BoxMesh_1gnym")
+
+[node name="BrassBandL" type="MeshInstance3D" parent="Furniture/CozyDecor/TreasureChest" unique_id=1629719278]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.26, 0, 0)
+mesh = SubResource("BoxMesh_rbcc2")
+
+[node name="BrassBandR" type="MeshInstance3D" parent="Furniture/CozyDecor/TreasureChest" unique_id=2070475596]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26, 0, 0)
+mesh = SubResource("BoxMesh_fij3c")
+
+[node name="BrassLock" type="MeshInstance3D" parent="Furniture/CozyDecor/TreasureChest" unique_id=2141876037]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.06, 0.24)
+mesh = SubResource("BoxMesh_airdo")
+
+[node name="SoccerBall" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1293016692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.32, 0.15, -1.76)
+mesh = SubResource("SphereMesh_xtrrm")
+
+[node name="SpacePoster" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=2027020563]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.25, 1.68, 2.2)
+mesh = SubResource("BoxMesh_p60n8")
+
+[node name="PosterPlanet" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=468443894]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 0.2, -1.25, 1.68, 2.18)
+mesh = SubResource("SphereMesh_36f7y")
+
+[node name="DreamBoard" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1673689478]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.6, 1.65, -0.15)
+mesh = SubResource("BoxMesh_p6t8a")
+
+[node name="DreamPaper" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=486169795]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.59, 1.65, -0.15)
+mesh = SubResource("BoxMesh_bd0st")
+
+[node name="DreamNoteLabel" type="Label3D" parent="Furniture/CozyDecor" unique_id=83811401]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -2.56, 1.65, -0.15)
+modulate = Color(0.18, 0.28, 0.52, 1)
+text = "МОЯ МЕЧТА:
+📱 Новый телефон
+Цена: 100 ₽"
+font_size = 24
+outline_size = 2
+
+[node name="FlowerPot" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=382545850]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 1.08, 0.76)
+mesh = SubResource("CylinderMesh_njf7y")
+
+[node name="PotLeaves" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1050340182]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 1.23, 0.76)
+mesh = SubResource("SphereMesh_hgl20")
+
+[node name="PotBloom" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=632727159]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.65, 1.35, 0.76)
+mesh = SubResource("SphereMesh_3tcp0")
+
+[node name="FairyBulbA_0" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1948591715]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 2.52, -2)
+mesh = SubResource("SphereMesh_n8c2h")
+
+[node name="FairyBulbB_0" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1359015576]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, 2.52, 2)
+mesh = SubResource("SphereMesh_hnxbu")
+
+[node name="FairyBulbA_1" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1940194540]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9636364, 2.469288, -1.6363636)
+mesh = SubResource("SphereMesh_wxiih")
+
+[node name="FairyBulbB_1" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=707287903]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.9636364, 2.469288, 1.6363636)
+mesh = SubResource("SphereMesh_h3coq")
+
+[node name="FairyBulbA_2" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1483847890]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5272727, 2.4226847, -1.2727273)
+mesh = SubResource("SphereMesh_4bs8e")
+
+[node name="FairyBulbB_2" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=738058907]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5272727, 2.4226847, 1.2727273)
+mesh = SubResource("SphereMesh_feqbf")
+
+[node name="FairyBulbA_3" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1071691666]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0909091, 2.383965, -0.90909094)
+mesh = SubResource("SphereMesh_h3jh7")
+
+[node name="FairyBulbB_3" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=572879736]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0909091, 2.383965, 0.90909094)
+mesh = SubResource("SphereMesh_wcwrj")
+
+[node name="FairyBulbA_4" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1552488944]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6545454, 2.3562663, -0.54545456)
+mesh = SubResource("SphereMesh_0wjx3")
+
+[node name="FairyBulbB_4" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=488250749]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6545454, 2.3562663, 0.54545456)
+mesh = SubResource("SphereMesh_iw63f")
+
+[node name="FairyBulbA_5" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1317445241]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21818182, 2.3418322, -0.18181819)
+mesh = SubResource("SphereMesh_3c054")
+
+[node name="FairyBulbB_5" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=818518778]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.21818182, 2.3418322, 0.18181819)
+mesh = SubResource("SphereMesh_qappm")
+
+[node name="FairyBulbA_6" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1426550262]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21818182, 2.3418322, 0.18181819)
+mesh = SubResource("SphereMesh_wy0yb")
+
+[node name="FairyBulbB_6" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=826593339]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.21818182, 2.3418322, -0.18181819)
+mesh = SubResource("SphereMesh_ajrbh")
+
+[node name="FairyBulbA_7" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1746334382]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6545454, 2.3562663, 0.54545456)
+mesh = SubResource("SphereMesh_0g6hu")
+
+[node name="FairyBulbB_7" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=877986521]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6545454, 2.3562663, -0.54545456)
+mesh = SubResource("SphereMesh_noova")
+
+[node name="FairyBulbA_8" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1697460068]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0909091, 2.383965, 0.90909094)
+mesh = SubResource("SphereMesh_4c1ym")
+
+[node name="FairyBulbB_8" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=2007148821]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.0909091, 2.383965, -0.90909094)
+mesh = SubResource("SphereMesh_x5wfp")
+
+[node name="FairyBulbA_9" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=334544120]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5272727, 2.4226847, 1.2727273)
+mesh = SubResource("SphereMesh_hsy5m")
+
+[node name="FairyBulbB_9" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1992984158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5272727, 2.4226847, -1.2727273)
+mesh = SubResource("SphereMesh_7f6x6")
+
+[node name="FairyBulbA_10" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1410708272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9636364, 2.469288, 1.6363636)
+mesh = SubResource("SphereMesh_aunyu")
+
+[node name="FairyBulbB_10" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=2044433893]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.9636364, 2.469288, -1.6363636)
+mesh = SubResource("SphereMesh_w003m")
+
+[node name="FairyBulbA_11" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=1727650761]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 2.52, 2)
+mesh = SubResource("SphereMesh_pupw4")
+
+[node name="FairyBulbB_11" type="MeshInstance3D" parent="Furniture/CozyDecor" unique_id=891611272]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 2.52, -2)
+mesh = SubResource("SphereMesh_bdk6c")
+
+[node name="BalconyTelescope" type="StaticBody3D" parent="Furniture/CozyDecor" unique_id=155493720]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.92, 0.675, -3.72)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Furniture/CozyDecor/BalconyTelescope" unique_id=1465535106]
+shape = SubResource("BoxShape3D_f8d8x")
+
+[node name="TripodLeg1" type="MeshInstance3D" parent="Furniture/CozyDecor/BalconyTelescope" unique_id=1671588207]
+transform = Transform3D(0.9781476, -0.2079117, 0, 0.20336834, 0.9567728, -0.2079117, 0.043227274, 0.20336834, 0.9781476, -0.14, -0.12, 0.12)
+mesh = SubResource("CylinderMesh_gd3xt")
+
+[node name="TripodLeg2" type="MeshInstance3D" parent="Furniture/CozyDecor/BalconyTelescope" unique_id=1785549645]
+transform = Transform3D(0.9781476, 0.2079117, 0, -0.20336834, 0.9567728, -0.2079117, -0.043227274, 0.20336834, 0.9781476, 0.14, -0.12, 0.12)
+mesh = SubResource("CylinderMesh_rifnv")
+
+[node name="TripodLeg3" type="MeshInstance3D" parent="Furniture/CozyDecor/BalconyTelescope" unique_id=892323591]
+transform = Transform3D(1, 0, 0, 0, 0.9702957, 0.2419219, 0, -0.2419219, 0.9702957, 0, -0.12, -0.16)
+mesh = SubResource("CylinderMesh_jbegr")
+
+[node name="BrassTube" type="MeshInstance3D" parent="Furniture/CozyDecor/BalconyTelescope" unique_id=821373575]
+transform = Transform3D(0.7880108, 0.5855289, 0.19024986, 0, 0.30901697, -0.95105654, -0.6156615, 0.7494428, 0.24350871, -0.06, 0.48, -0.05)
+mesh = SubResource("CylinderMesh_77us4")
