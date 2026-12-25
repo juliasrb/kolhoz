@@ -5,6 +5,7 @@ var current_speaker_id: String = ""
 var _sfx_players: Array[AudioStreamPlayer] = []
 var _step_player: AudioStreamPlayer
 var _voice_player: AudioStreamPlayer
+var _work_player: AudioStreamPlayer
 var _ambience_player: AudioStreamPlayer
 
 var _voice_bus_idx: int = -1
@@ -16,7 +17,6 @@ var _last_step_idx: int = -1
 
 
 func _ready() -> void:
-	# Create dedicated Voice audio bus so we can measure real-time speech amplitude for lip-sync
 	_voice_bus_idx = AudioServer.get_bus_index("Voice")
 	if _voice_bus_idx == -1:
 		AudioServer.add_bus()
@@ -40,6 +40,10 @@ func _ready() -> void:
 	_voice_player.finished.connect(_on_voice_finished)
 	add_child(_voice_player)
 
+	_work_player = AudioStreamPlayer.new()
+	_work_player.volume_db = -4.5
+	add_child(_work_player)
+
 	_ambience_player = AudioStreamPlayer.new()
 	_ambience_player.volume_db = -15.5
 	add_child(_ambience_player)
@@ -54,6 +58,11 @@ func _ready() -> void:
 	_streams["coin"] = _make_tone([587.33, 783.99, 1046.5], 0.10, 0.48, false)
 	_streams["splash"] = _step_banks["water"][0] if not (_step_banks["water"] as Array).is_empty() else _make_tone([200.0, 140.0], 0.1, 0.4, true)
 	_streams["catch"] = _make_tone([698.46, 880.0], 0.05, 0.38, false)
+
+	for extra_wav in ["work_mold", "work_plant", "work_water", "work_wheat", "hurt", "heal"]:
+		var wpath := "res://assets/audio/%s.wav" % extra_wav
+		if ResourceLoader.exists(wpath):
+			_streams[extra_wav] = load(wpath)
 
 	if ResourceLoader.exists("res://assets/audio/ambience_summer.wav"):
 		_ambience_player.stream = load("res://assets/audio/ambience_summer.wav")
@@ -104,20 +113,29 @@ func play_vo(vo_id: String, speaker_id: String = "") -> float:
 	return stream.get_length()
 
 
+func play_work_sound(work_key: String) -> void:
+	stop_work_sound()
+	if _streams.has(work_key):
+		_work_player.stream = _streams[work_key]
+		_work_player.play()
+
+
+func stop_work_sound() -> void:
+	if _work_player and _work_player.playing:
+		_work_player.stop()
+
+
 func get_voice_mouth_open() -> float:
 	if not is_vo_playing():
 		return 0.0
 
-	# Natural syllable articulation rhythm so lips close briefly on consonants
 	var syll := 0.55 + 0.45 * sin(_vo_elapsed * 17.5) * cos(_vo_elapsed * 7.2)
-
 	if _voice_bus_idx >= 0:
 		var db := AudioServer.get_bus_peak_volume_left_db(_voice_bus_idx, 0)
 		if db > -75.0:
 			var env := clampf(inverse_lerp(-40.0, -7.0, db), 0.0, 1.0)
 			return clampf(env * (0.45 + 0.65 * syll), 0.0, 1.0)
 
-	# Fallback for headless/dummy audio driver where bus peak is -200 dB
 	return clampf(syll, 0.08, 0.95)
 
 

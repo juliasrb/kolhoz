@@ -12,6 +12,7 @@ extends Node
 @export var hud_path: NodePath
 @export var intro_cutscene_path: NodePath
 @export var sfx_path: NodePath
+@export var garden_work_duration: float = 5.0
 
 const HERO_NAME := "Миша"
 
@@ -33,6 +34,9 @@ var celebration_shown: bool = false
 var gameplay_active: bool = false
 var dialogue_open: bool = false
 var phone_game_open: bool = false
+var working_task_id: String = ""
+var work_elapsed: float = 0.0
+
 var _dialogue_lines: Array[Dictionary] = []
 var _dialogue_index: int = 0
 var _dialogue_callback: Callable = Callable()
@@ -45,6 +49,7 @@ var _portraits: Dictionary = {}
 
 var _current_target_id: String = ""
 var _anim_time: float = 0.0
+var _damage_flash_alpha: float = 0.0
 var _fish_data: Array[Dictionary] = []
 
 @onready var player: CharacterBody3D = get_node(player_path)
@@ -60,6 +65,9 @@ var _fish_data: Array[Dictionary] = []
 @onready var water_area: Area3D = pond.get_node("WaterZone")
 @onready var rowboat: StaticBody3D = pond.get_node("WoodenRowboat")
 @onready var fish_school: Node3D = pond.get_node_or_null("FishSchool")
+
+@onready var village_well: Node3D = get_parent().get_node_or_null("World/VillageScenery/VillageWell")
+@onready var bread_table: Node3D = get_parent().get_node_or_null("World/BabaLenaBreadTable")
 
 @onready var treehouse: Node3D = get_node(treehouse_path)
 @onready var study_desk: Node3D = treehouse.get_node("Furniture/CozyDecor/StudyDesk")
@@ -92,6 +100,16 @@ var _fish_data: Array[Dictionary] = []
 @onready var wheat_label: Label3D = wheat_spot.get_node("TaskLabel")
 
 @onready var quest_label: Label = hud.get_node("QuestPanel/VBox/QuestLabel")
+@onready var health_bar: ProgressBar = hud.get_node_or_null("QuestPanel/VBox/HealthRow/HealthBar")
+@onready var health_label: Label = hud.get_node_or_null("QuestPanel/VBox/HealthRow/HealthValueLabel")
+@onready var breath_label: Label = hud.get_node_or_null("QuestPanel/VBox/HealthRow/BreathLabel")
+@onready var damage_flash: ColorRect = hud.get_node_or_null("DamageFlash")
+
+@onready var work_panel: PanelContainer = hud.get_node_or_null("WorkProgressPanel")
+@onready var work_title_label: Label = hud.get_node_or_null("WorkProgressPanel/VBox/WorkTitleLabel")
+@onready var work_bar: ProgressBar = hud.get_node_or_null("WorkProgressPanel/VBox/WorkBar")
+@onready var work_time_label: Label = hud.get_node_or_null("WorkProgressPanel/VBox/WorkTimeLabel")
+
 @onready var prompt_panel: PanelContainer = hud.get_node("InteractPromptPanel")
 @onready var prompt_label: Label = hud.get_node("InteractPromptPanel/PromptLabel")
 @onready var underwater_tint: ColorRect = hud.get_node("UnderwaterTint")
@@ -108,8 +126,17 @@ func _ready() -> void:
 	prompt_panel.visible = false
 	dialogue_panel.visible = false
 	underwater_tint.visible = false
+	if work_panel:
+		work_panel.visible = false
+	if damage_flash:
+		damage_flash.visible = false
 	if desk_marker_label:
 		desk_marker_label.visible = false
+
+	if player.has_signal("health_changed"):
+		player.connect("health_changed", _on_player_health_changed)
+	if player.has_signal("player_damaged"):
+		player.connect("player_damaged", _on_player_damaged)
 
 	if phone_minigame:
 		phone_minigame.visible = false
@@ -148,7 +175,23 @@ func _ready() -> void:
 	else:
 		gameplay_active = true
 
+	_on_player_health_changed(int(player.get("health")), int(player.get("max_health")))
 	_update_hud()
+
+
+func _on_player_health_changed(cur: int, mx: int) -> void:
+	if health_bar:
+		health_bar.max_value = float(mx)
+		health_bar.value = float(cur)
+	if health_label:
+		health_label.text = "❤️ Здоровье: %d / %d" % [cur, mx]
+
+
+func _on_player_damaged() -> void:
+	_damage_flash_alpha = 0.42
+	if damage_flash:
+		damage_flash.visible = true
+		damage_flash.color.a = _damage_flash_alpha
 
 
 func _play_sfx(sound_name: String) -> void:
@@ -183,6 +226,12 @@ func _process(delta: float) -> void:
 	_anim_time += delta
 	_animate_world(delta)
 	_process_dialogue_speech(delta)
+	_process_damage_flash(delta)
+	_process_breath_ui()
+
+	if working_task_id != "":
+		_process_garden_hand_work(delta)
+		return
 
 	if player.has_method("is_camera_underwater"):
 		underwater_tint.visible = bool(player.call("is_camera_underwater"))
@@ -197,7 +246,6 @@ func _process(delta: float) -> void:
 			prompt_panel.visible = false
 		return
 
-	# Auto-trigger home desk -> yard friends scene when Misha walks into his treehouse room with the newly bought phone!
 	if phone_bought and not phone_placed_on_desk and not bool(rowboat.get("occupied")):
 		if player.global_position.distance_to(study_desk.global_position) < 2.25:
 			_start_home_and_friends_scene()
@@ -210,6 +258,145 @@ func _process(delta: float) -> void:
 		return
 
 	_update_interaction_target()
+
+
+func _process_damage_flash(delta: float) -> void:
+	if _damage_flash_alpha > 0.0:
+		_damage_flash_alpha = maxf(0.0, _damage_flash_alpha - delta * 1.1)
+		if damage_flash:
+			damage_flash.color.a = _damage_flash_alpha
+			if _damage_flash_alpha <= 0.005:
+				damage_flash.visible = false
+
+
+func _process_breath_ui() -> void:
+	if breath_label == null:
+		return
+	var uw := player.has_method("is_camera_underwater") and bool(player.call("is_camera_underwater"))
+	var br := float(player.get("underwater_breath"))
+	var mx := float(player.get("max_breath"))
+	if uw or br < mx - 0.1:
+		breath_label.visible = true
+		breath_label.text = "  |  🫧 Воздух: %.0f сек" % ceilf(br)
+	else:
+		breath_label.visible = false
+
+
+# 5-SECOND REALISTIC GARDEN HAND-WORK SYSTEM ("задержку 5 секунд со звучкой, чтобы делал руками")
+func _begin_garden_hand_work(task_id: String) -> void:
+	working_task_id = task_id
+	work_elapsed = 0.0
+	prompt_panel.visible = false
+	if crosshair:
+		crosshair.visible = false
+
+	# Face toward the target bed spot and tilt view slightly down so working 3D hands & bed are clearly visible!
+	var spot_pos := Vector3.ZERO
+	var title_txt := ""
+	var work_sfx_key := ""
+	var work_vo_key := ""
+
+	match task_id:
+		"mold":
+			spot_pos = mold_spot.global_position
+			title_txt = "🧤 Миша убирает плесень руками..."
+			work_sfx_key = "work_mold"
+			work_vo_key = "work_vo_mold"
+		"plant":
+			spot_pos = plant_spot.global_position
+			title_txt = "🌱 Миша сажает новые растения руками..."
+			work_sfx_key = "work_plant"
+			work_vo_key = "work_vo_plant"
+			new_plants.visible = true
+			for ch in new_plants.get_children():
+				(ch as Node3D).visible = false
+		"water":
+			spot_pos = water_spot.global_position + Vector3(1.5, 0.0, 0.0)
+			title_txt = "💧 Миша поливает грядки из лейки..."
+			work_sfx_key = "work_water"
+			work_vo_key = "work_vo_water"
+			wet_patches.visible = true
+			for ch in wet_patches.get_children():
+				(ch as Node3D).scale = Vector3(0.05, 1.0, 0.05)
+		"wheat":
+			spot_pos = wheat_spot.global_position
+			title_txt = "🌾 Миша собирает руками стог пшеницы..."
+			work_sfx_key = "work_wheat"
+			work_vo_key = "work_vo_wheat"
+
+	var dir_to_spot := spot_pos - player.global_position
+	if Vector2(dir_to_spot.x, dir_to_spot.z).length() > 0.15:
+		var yaw := atan2(-dir_to_spot.x, -dir_to_spot.z)
+		player.call("look_in_direction", yaw, deg_to_rad(-22.0))
+
+	player.call("start_hand_work", task_id)
+	player.call("set_controls_enabled", false)
+
+	if sfx:
+		if sfx.has_method("play_work_sound"):
+			sfx.call("play_work_sound", work_sfx_key)
+		if sfx.has_method("play_vo"):
+			sfx.call("play_vo", work_vo_key, "misha")
+
+	if work_panel:
+		work_title_label.text = title_txt
+		work_bar.max_value = garden_work_duration
+		work_bar.value = 0.0
+		work_time_label.text = "Осталось: %.1f сек" % garden_work_duration
+		work_panel.visible = true
+
+
+func _process_garden_hand_work(delta: float) -> void:
+	work_elapsed += delta
+	var ratio := clampf(work_elapsed / maxf(garden_work_duration, 0.05), 0.0, 1.0)
+
+	if work_panel:
+		work_bar.value = minf(work_elapsed, garden_work_duration)
+		work_time_label.text = "Осталось: %.1f сек" % maxf(0.0, garden_work_duration - work_elapsed)
+
+	# Progressive 3D transformation on the garden bed while Misha works with his hands!
+	match working_task_id:
+		"mold":
+			var total_m := mold_visuals.get_child_count()
+			var hidden_cnt := int(floor(ratio * float(total_m)))
+			for i in range(total_m):
+				(mold_visuals.get_child(i) as Node3D).visible = (i >= hidden_cnt)
+		"plant":
+			var total_p := new_plants.get_child_count()
+			var shown_cnt := int(floor(ratio * float(total_p)))
+			for i in range(total_p):
+				(new_plants.get_child(i) as Node3D).visible = (i < shown_cnt)
+			var total_h := empty_holes.get_child_count()
+			var holes_hidden := int(floor(ratio * float(total_h)))
+			for i in range(total_h):
+				(empty_holes.get_child(i) as Node3D).visible = (i >= holes_hidden)
+		"water":
+			var s := clampf(0.05 + ratio * 0.95, 0.05, 1.0)
+			for ch in wet_patches.get_children():
+				(ch as Node3D).scale = Vector3(s, 1.0, s)
+
+	if work_elapsed >= garden_work_duration:
+		var finished_id := working_task_id
+		working_task_id = ""
+		if work_panel:
+			work_panel.visible = false
+		if sfx:
+			if sfx.has_method("stop_work_sound"):
+				sfx.call("stop_work_sound")
+			if sfx.has_method("stop_voice"):
+				sfx.call("stop_voice")
+		player.call("stop_hand_work")
+		player.call("set_controls_enabled", true)
+
+		match finished_id:
+			"mold":
+				_finish_clean_mold()
+			"plant":
+				_finish_plant_seedlings()
+			"water":
+				_finish_water_garden()
+			"wheat":
+				_finish_pick_wheat()
 
 
 func _process_dialogue_speech(delta: float) -> void:
@@ -247,6 +434,7 @@ func _update_interaction_target() -> void:
 	var best_id := ""
 	var best_dist := 999.0
 	var best_prompt := ""
+	var need_heal := int(player.get("health")) < int(player.get("max_health"))
 
 	var candidates: Array[Dictionary] = [
 		{
@@ -272,8 +460,8 @@ func _update_interaction_target() -> void:
 		},
 		{
 			"id": "kolya",
-			"pos": kolya.global_position + Vector3(0.0, 1.0, 0.0),
-			"radius": 3.6,
+			"pos": kolya.global_position + Vector3(0.0, 1.2, 0.0),
+			"radius": 3.8,
 			"prompt": "[E] Поговорить с Колей и ребятами",
 			"enabled": true,
 		},
@@ -292,31 +480,45 @@ func _update_interaction_target() -> void:
 			"enabled": phone_bought,
 		},
 		{
+			"id": "well_drink",
+			"pos": village_well.global_position if village_well else Vector3(999, 999, 999),
+			"radius": 2.9,
+			"prompt": "[E] Попить студёной воды из колодца (+30 ❤️)" if need_heal else "[E] Колодец (здоровье полное: 100/100 ❤️)",
+			"enabled": village_well != null,
+		},
+		{
+			"id": "bread_eat",
+			"pos": bread_table.global_position if bread_table else Vector3(999, 999, 999),
+			"radius": 2.6,
+			"prompt": "[E] Перекусить тёплым хлебом (+40 ❤️)",
+			"enabled": bread_table != null and need_heal,
+		},
+		{
 			"id": "mold",
 			"pos": mold_spot.global_position,
 			"radius": 3.2,
-			"prompt": "[E] Убрать плесень с грядок",
+			"prompt": "[E] Убрать плесень руками (5 сек)",
 			"enabled": vanya_talked and not mold_cleaned,
 		},
 		{
 			"id": "plant",
 			"pos": plant_spot.global_position,
 			"radius": 3.2,
-			"prompt": "[E] Засадить пустые места новыми растениями",
+			"prompt": "[E] Засадить пустые места руками (5 сек)",
 			"enabled": vanya_talked and not plants_planted,
 		},
 		{
 			"id": "water",
 			"pos": water_spot.global_position,
 			"radius": 3.2,
-			"prompt": "[E] Полить огород из бочки",
+			"prompt": "[E] Полить огород из лейки (5 сек)",
 			"enabled": vanya_talked and not garden_watered,
 		},
 		{
 			"id": "wheat",
 			"pos": wheat_spot.global_position,
 			"radius": 3.4,
-			"prompt": "[E] Взять один стог пшеницы с грядки для бабы Лены",
+			"prompt": "[E] Собрать руками один стог пшеницы (5 сек)",
 			"enabled": vanya_talked and not wheat_picked,
 		},
 	]
@@ -357,7 +559,7 @@ func _is_garden_work_done() -> bool:
 
 
 func _unhandled_input(event: InputEvent) -> void:
-	if not gameplay_active:
+	if not gameplay_active or working_task_id != "":
 		return
 	if friends_cutscene != null and bool(friends_cutscene.get("running")):
 		return
@@ -437,14 +639,13 @@ func _trigger_interaction(target_id: String) -> void:
 				_start_home_and_friends_scene()
 			else:
 				_open_phone_game()
-		"mold":
-			_do_clean_mold()
-		"plant":
-			_do_plant_seedlings()
-		"water":
-			_do_water_garden()
-		"wheat":
-			_do_pick_wheat()
+		"well_drink":
+			if not bool(player.call("heal", 30)):
+				_play_sfx("splash")
+		"bread_eat":
+			player.call("heal", 40)
+		"mold", "plant", "water", "wheat":
+			_begin_garden_hand_work(target_id)
 
 
 func _start_home_and_friends_scene() -> void:
@@ -474,7 +675,6 @@ func _interact_kolya() -> void:
 		]
 		_start_dialogue(after_k)
 	elif phone_bought:
-		# If player walked straight to Kolya with the new phone before visiting the desk, still let them brag or remind about desk!
 		var pre_desk: Array[Dictionary] = [
 			{
 				"speaker": HERO_NAME,
@@ -790,7 +990,7 @@ func _on_lena_reward() -> void:
 		_check_goal_reached()
 
 
-func _do_clean_mold() -> void:
+func _finish_clean_mold() -> void:
 	mold_cleaned = true
 	mold_visuals.visible = false
 	mold_label.visible = false
@@ -799,27 +999,31 @@ func _do_clean_mold() -> void:
 	_check_garden_just_finished()
 
 
-func _do_plant_seedlings() -> void:
+func _finish_plant_seedlings() -> void:
 	plants_planted = true
 	empty_holes.visible = false
 	new_plants.visible = true
+	for ch in new_plants.get_children():
+		(ch as Node3D).visible = true
 	plant_label.visible = false
 	_play_sfx("task")
 	_update_hud()
 	_check_garden_just_finished()
 
 
-func _do_water_garden() -> void:
+func _finish_water_garden() -> void:
 	garden_watered = true
 	dry_patches.visible = false
 	wet_patches.visible = true
+	for ch in wet_patches.get_children():
+		(ch as Node3D).scale = Vector3.ONE
 	water_label.visible = false
-	_play_sfx("splash")
+	_play_sfx("task")
 	_update_hud()
 	_check_garden_just_finished()
 
 
-func _do_pick_wheat() -> void:
+func _finish_pick_wheat() -> void:
 	wheat_picked = true
 	wheat_bundle.visible = false
 	wheat_label.visible = false

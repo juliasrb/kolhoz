@@ -67,7 +67,8 @@ func play_scene(hud: CanvasLayer, portraits: Dictionary) -> void:
 	player.call("set_phone_in_hand_visible", false)
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-	# Reset BoyActor to standing upright pose inside the treehouse doorway
+	# Shot 1: Inside treehouse (boy scale 1.0 fits room furniture proportionally)
+	boy.scale = Vector3.ONE
 	torso_pivot.rotation = Vector3.ZERO
 	neck_pivot.rotation = Vector3.ZERO
 	hip_left.rotation = Vector3.ZERO
@@ -78,7 +79,6 @@ func play_scene(hud: CanvasLayer, portraits: Dictionary) -> void:
 	boy.global_position = treehouse.to_global(Vector3(0.15, 0.0, -1.1))
 	boy.rotation = Vector3(0.0, deg_to_rad(-135.0), 0.0)
 
-	# Shot 1: Inside our cozy treehouse — Misha walks to his desk and places the new phone on the tabletop!
 	cam.global_position = treehouse.to_global(Vector3(-0.35, 1.55, -0.35))
 	cam.fov = 54.0
 	cam.look_at(treehouse.to_global(Vector3(1.85, 0.92, 1.65)), Vector3.UP)
@@ -94,7 +94,6 @@ func play_scene(hud: CanvasLayer, portraits: Dictionary) -> void:
 		sfx.call("play_footstep", "wood", false)
 	await _wait_or_advance(0.60)
 
-	# Reach out arm and place the shiny new smartphone onto the desk!
 	var put_tw := create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
 	put_tw.tween_property(shoulder_right, "rotation:x", deg_to_rad(78.0), 0.35)
 	await _wait_or_advance(0.35)
@@ -107,15 +106,16 @@ func play_scene(hud: CanvasLayer, portraits: Dictionary) -> void:
 	lower_arm.tween_property(shoulder_right, "rotation:x", 0.0, 0.35)
 	await _wait_or_advance(0.75)
 
-	# Shot 2: Cut to the sunny yard where Misha walks up to chubby Kolya & friends!
-	var yard_meet_pos := friends_group.to_global(Vector3(0.0, 0.0, 2.35))
-	var yard_start_pos := friends_group.to_global(Vector3(-1.4, 0.0, 4.1))
+	# Shot 2: In the sunny yard — scale Misha to 1.36x so he matches player & friends' full 1.77m height!
+	boy.scale = Vector3.ONE * 1.36
+	var yard_meet_pos := friends_group.to_global(Vector3(0.0, 0.0, 2.75))
+	var yard_start_pos := friends_group.to_global(Vector3(-1.5, 0.0, 4.6))
 	boy.global_position = yard_start_pos
 	boy.rotation = Vector3(0.0, deg_to_rad(-18.0), 0.0)
 
-	cam.global_position = friends_group.to_global(Vector3(2.35, 1.52, 2.85))
-	cam.fov = 52.0
-	cam.look_at(friends_group.to_global(Vector3(-0.15, 1.05, 0.55)), Vector3.UP)
+	cam.global_position = friends_group.to_global(Vector3(2.85, 1.78, 3.45))
+	cam.fov = 54.0
+	cam.look_at(friends_group.to_global(Vector3(-0.15, 1.35, 0.75)), Vector3.UP)
 
 	var walk_yard := create_tween().set_parallel(true).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	walk_yard.tween_property(boy, "global_position", yard_meet_pos, 1.15)
@@ -127,7 +127,7 @@ func play_scene(hud: CanvasLayer, portraits: Dictionary) -> void:
 		sfx.call("play_footstep", "grass", false)
 	await _wait_or_advance(0.65)
 
-	# Shot 3: Misha waves to the boys and says: "Братки, я купил новый телефон!"
+	# Shot 3: Misha waves and says: "Братки, я купил новый телефон!"
 	var wave_tw := create_tween().set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	wave_tw.tween_property(shoulder_right, "rotation", Vector3(deg_to_rad(125.0), 0.0, deg_to_rad(-15.0)), 0.35)
 
@@ -147,10 +147,10 @@ func play_scene(hud: CanvasLayer, portraits: Dictionary) -> void:
 	var arm_down := create_tween().set_trans(Tween.TRANS_SINE)
 	arm_down.tween_property(shoulder_right, "rotation", Vector3.ZERO, 0.35)
 
-	# Shot 4: Close-medium angle on chubby Kolya ("Коля, такой пузатый") grinning & saying: "Классно!"
-	cam.global_position = friends_group.to_global(Vector3(-0.75, 1.32, 1.85))
+	# Shot 4: Eye-level shot on full-size chubby Kolya grinning & saying: "Классно!"
+	cam.global_position = friends_group.to_global(Vector3(-0.95, 1.65, 2.25))
 	cam.fov = 46.0
-	cam.look_at(kolya.global_position + Vector3(0.0, 1.02, 0.0), Vector3.UP)
+	cam.look_at(kolya.global_position + Vector3(0.0, 1.44, 0.0), Vector3.UP)
 
 	spk_lbl.text = "Коля"
 	spk_lbl.modulate = Color(1.0, 0.78, 0.42)
@@ -167,8 +167,8 @@ func play_scene(hud: CanvasLayer, portraits: Dictionary) -> void:
 		sfx.call("stop_voice")
 	dlg_panel.visible = false
 
-	# Handoff back to Misha first-person player standing right in front of Kolya & friends in the yard!
 	boy.visible = false
+	boy.scale = Vector3.ONE
 	player.global_position = yard_meet_pos + Vector3(0.0, 0.05, 0.25)
 	player.rotation = Vector3.ZERO
 	player.call("look_in_direction", friends_group.global_rotation.y, deg_to_rad(-4.0))
