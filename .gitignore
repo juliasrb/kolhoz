@@ -10,7 +10,9 @@ data_*/
 mono_crash.*.json
 
 # Exported builds
+build/
 builds/
+dist/
 export/
 
 # OS / Editor files

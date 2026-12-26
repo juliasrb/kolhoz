@@ -1,0 +1,268 @@
+name: Release & Build (Windows + Linux)
+
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+  workflow_dispatch:
+    inputs:
+      version_label:
+        description: "Метка версии для тестовой сборки (например, v0.0.0-test)"
+        required: false
+        default: "dev"
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.8"
+  GODOT_STATUS: "stable"
+  GAME_NAME: "Kolhoz"
+  APP_SLUG: "kolhoz"
+
+jobs:
+  build-windows:
+    name: Build Windows (.exe)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine version label
+        id: ver
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            echo "version=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=${{ inputs.version_label || 'dev' }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Cache Godot binary and export templates
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/godot-ci
+            ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.${{ env.GODOT_STATUS }}
+          key: godot-${{ env.GODOT_VERSION }}-${{ env.GODOT_STATUS }}-linux-x86_64
+
+      - name: Install Godot ${{ env.GODOT_VERSION }}-${{ env.GODOT_STATUS }} and templates
+        run: |
+          set -euo pipefail
+          REL="${GODOT_VERSION}-${GODOT_STATUS}"
+          TPL_DIR="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.${GODOT_STATUS}"
+          BIN_CACHE="$HOME/.cache/godot-ci"
+          mkdir -p "$BIN_CACHE" "$HOME/.local/bin"
+
+          download_with_fallback() {
+            local file="$1"
+            local out="$2"
+            local url1="https://github.com/godotengine/godot/releases/download/${REL}/${file}"
+            local url2="https://github.com/godotengine/godot-builds/releases/download/${REL}/${file}"
+            curl -fL --retry 3 -o "$out" "$url1" || curl -fL --retry 3 -o "$out" "$url2"
+          }
+
+          if [[ ! -x "${BIN_CACHE}/godot" ]]; then
+            download_with_fallback "Godot_v${REL}_linux.x86_64.zip" /tmp/godot.zip
+            unzip -q /tmp/godot.zip -d /tmp/godot_bin
+            mv "/tmp/godot_bin/Godot_v${REL}_linux.x86_64" "${BIN_CACHE}/godot"
+            chmod +x "${BIN_CACHE}/godot"
+            rm -rf /tmp/godot.zip /tmp/godot_bin
+          fi
+          ln -sf "${BIN_CACHE}/godot" "$HOME/.local/bin/godot"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+          if [[ ! -f "${TPL_DIR}/windows_release_x86_64.exe" ]]; then
+            mkdir -p "$TPL_DIR"
+            download_with_fallback "Godot_v${REL}_export_templates.tpz" /tmp/templates.tpz
+            unzip -q /tmp/templates.tpz -d /tmp/godot_tpl
+            mv /tmp/godot_tpl/templates/* "$TPL_DIR/"
+            rm -rf /tmp/templates.tpz /tmp/godot_tpl
+          fi
+
+      - name: Import resources and export Windows .exe
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          OUT_EXE="dist/${GAME_NAME}-${{ steps.ver.outputs.version }}-windows-x86_64.exe"
+          godot --headless --import
+          godot --headless --export-release "Windows Desktop" "$OUT_EXE"
+          test -s "$OUT_EXE"
+          ls -lh "$OUT_EXE"
+
+      - name: Upload Windows build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: windows-exe
+          path: dist/*.exe
+          if-no-files-found: error
+
+  build-linux:
+    name: Build Linux (AppImage & Executable)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Determine version label
+        id: ver
+        run: |
+          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
+            echo "version=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
+          else
+            echo "version=${{ inputs.version_label || 'dev' }}" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Cache Godot binary and export templates
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/godot-ci
+            ~/.local/share/godot/export_templates/${{ env.GODOT_VERSION }}.${{ env.GODOT_STATUS }}
+          key: godot-${{ env.GODOT_VERSION }}-${{ env.GODOT_STATUS }}-linux-x86_64
+
+      - name: Install Godot ${{ env.GODOT_VERSION }}-${{ env.GODOT_STATUS }}, templates, and SVG tools
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq librsvg2-bin file
+
+          REL="${GODOT_VERSION}-${GODOT_STATUS}"
+          TPL_DIR="$HOME/.local/share/godot/export_templates/${GODOT_VERSION}.${GODOT_STATUS}"
+          BIN_CACHE="$HOME/.cache/godot-ci"
+          mkdir -p "$BIN_CACHE" "$HOME/.local/bin"
+
+          download_with_fallback() {
+            local file="$1"
+            local out="$2"
+            local url1="https://github.com/godotengine/godot/releases/download/${REL}/${file}"
+            local url2="https://github.com/godotengine/godot-builds/releases/download/${REL}/${file}"
+            curl -fL --retry 3 -o "$out" "$url1" || curl -fL --retry 3 -o "$out" "$url2"
+          }
+
+          if [[ ! -x "${BIN_CACHE}/godot" ]]; then
+            download_with_fallback "Godot_v${REL}_linux.x86_64.zip" /tmp/godot.zip
+            unzip -q /tmp/godot.zip -d /tmp/godot_bin
+            mv "/tmp/godot_bin/Godot_v${REL}_linux.x86_64" "${BIN_CACHE}/godot"
+            chmod +x "${BIN_CACHE}/godot"
+            rm -rf /tmp/godot.zip /tmp/godot_bin
+          fi
+          ln -sf "${BIN_CACHE}/godot" "$HOME/.local/bin/godot"
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+          if [[ ! -f "${TPL_DIR}/linux_release.x86_64" ]]; then
+            mkdir -p "$TPL_DIR"
+            download_with_fallback "Godot_v${REL}_export_templates.tpz" /tmp/templates.tpz
+            unzip -q /tmp/templates.tpz -d /tmp/godot_tpl
+            mv /tmp/godot_tpl/templates/* "$TPL_DIR/"
+            rm -rf /tmp/templates.tpz /tmp/godot_tpl
+          fi
+
+      - name: Import resources and export Linux executable
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          OUT_BIN="dist/${GAME_NAME}-${{ steps.ver.outputs.version }}-linux-x86_64"
+          godot --headless --import
+          godot --headless --export-release "Linux" "$OUT_BIN"
+          chmod +x "$OUT_BIN"
+          test -s "$OUT_BIN"
+          ls -lh "$OUT_BIN"
+
+      - name: Package Linux AppImage
+        run: |
+          set -euo pipefail
+          VER="${{ steps.ver.outputs.version }}"
+          OUT_BIN="dist/${GAME_NAME}-${VER}-linux-x86_64"
+          OUT_APPIMAGE="dist/${GAME_NAME}-${VER}-linux-x86_64.AppImage"
+          APPDIR="build/AppDir"
+
+          rm -rf "$APPDIR"
+          mkdir -p "$APPDIR/usr/bin" "$APPDIR/usr/share/icons/hicolor/256x256/apps" "$APPDIR/usr/share/applications"
+
+          cp "$OUT_BIN" "$APPDIR/usr/bin/${APP_SLUG}"
+          chmod +x "$APPDIR/usr/bin/${APP_SLUG}"
+
+          cat <<EOF > "$APPDIR/AppRun"
+          #!/bin/sh
+          HERE="\$(dirname "\$(readlink -f "\${0}")")"
+          exec "\${HERE}/usr/bin/${APP_SLUG}" "\$@"
+          EOF
+          chmod +x "$APPDIR/AppRun"
+
+          cat <<EOF > "$APPDIR/${APP_SLUG}.desktop"
+          [Desktop Entry]
+          Type=Application
+          Name=${GAME_NAME}
+          Comment=3D village adventure game on Godot ${GODOT_VERSION}
+          Exec=${APP_SLUG}
+          Icon=${APP_SLUG}
+          Terminal=false
+          Categories=Game;AdventureGame;
+          EOF
+          cp "$APPDIR/${APP_SLUG}.desktop" "$APPDIR/usr/share/applications/${APP_SLUG}.desktop"
+
+          rsvg-convert -w 256 -h 256 icon.svg -o "$APPDIR/${APP_SLUG}.png"
+          cp "$APPDIR/${APP_SLUG}.png" "$APPDIR/.DirIcon"
+          cp "$APPDIR/${APP_SLUG}.png" "$APPDIR/usr/share/icons/hicolor/256x256/apps/${APP_SLUG}.png"
+
+          curl -fL --retry 3 \
+            -o /tmp/appimagetool \
+            https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
+          chmod +x /tmp/appimagetool
+
+          APPIMAGE_EXTRACT_AND_RUN=1 ARCH=x86_64 /tmp/appimagetool "$APPDIR" "$OUT_APPIMAGE"
+          chmod +x "$OUT_APPIMAGE"
+          test -s "$OUT_APPIMAGE"
+          ls -lh dist/
+
+      - name: Upload Linux build artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: linux-builds
+          path: |
+            dist/*-linux-x86_64
+            dist/*-linux-x86_64.AppImage
+          if-no-files-found: error
+
+  publish-release:
+    name: Generate Changelog & Publish GitHub Release
+    needs: [build-windows, build-linux]
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout full git history and tags
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate Release Changelog
+        run: |
+          chmod +x ./tools/generate_changelog.sh
+          ./tools/generate_changelog.sh "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" > RELEASE_NOTES.md
+          ./tools/generate_changelog.sh --full CHANGELOG.md
+          cat RELEASE_NOTES.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Download build artifacts
+        uses: actions/download-artifact@v4
+        with:
+          path: release_assets
+          merge-multiple: true
+
+      - name: Restore executable permissions and list release files
+        run: |
+          chmod +x release_assets/*-linux-x86_64 release_assets/*.AppImage || true
+          ls -lh release_assets/ CHANGELOG.md RELEASE_NOTES.md
+
+      - name: Create GitHub Release with Changelog and Builds
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: "${{ env.GAME_NAME }} ${{ github.ref_name }}"
+          body_path: RELEASE_NOTES.md
+          draft: false
+          prerelease: false
+          files: |
+            release_assets/*-windows-x86_64.exe
+            release_assets/*-linux-x86_64.AppImage
+            release_assets/*-linux-x86_64
+            CHANGELOG.md

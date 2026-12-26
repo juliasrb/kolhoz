@@ -59,3 +59,23 @@ godot --editor --path /media/projects/game1
 git config core.hooksPath .githooks
 git config commit.template .gitmessage
 ```
+
+## Релизы и автоматическая сборка (CI/CD)
+
+Для автоматического расчёта очередного SemVer-тега (`vMAJOR.MINOR.PATCH`) и генерации `CHANGELOG.md` используется скрипт `tools/release.sh`:
+
+```bash
+# Посмотреть расчёт следующей версии и превью changelog без изменений
+./tools/release.sh --dry-run
+
+# Создать очередной релизный тег и отправить его в GitHub (для автора)
+./tools/release.sh --push
+
+# Режим для ИИ-агента (автоматически разрешает minor/patch, а для major требует подтверждения автора)
+./tools/release.sh --agent --push
+```
+
+При отправке тега `v*.*.*` в GitHub автоматически запускается пайплайн `.github/workflows/release.yml`:
+- формирует релизный **Changelog** по истории коммитов между тегами;
+- собирает игру для **Windows** (`Kolhoz-vX.Y.Z-windows-x86_64.exe`) и **Linux** (`Kolhoz-vX.Y.Z-linux-x86_64.AppImage` и автономный исполняемый файл `Kolhoz-vX.Y.Z-linux-x86_64`);
+- публикует **GitHub Release** с готовым списком изменений и файлами сборок.
