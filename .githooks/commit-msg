@@ -1,0 +1,78 @@
+#!/usr/bin/env bash
+# Git commit-msg hook: проверка семантических названий коммитов (Conventional Commits)
+
+set -euo pipefail
+
+COMMIT_MSG_FILE="$1"
+FIRST_LINE="$(head -n 1 "$COMMIT_MSG_FILE" | tr -d '\r')"
+
+# Пропускаем системные коммиты Git (merge, revert от git, fixup/squash)
+if [[ "$FIRST_LINE" =~ ^(Merge\ |Revert\ \"|fixup!\ |squash!\ |amend!\ ) ]]; then
+    exit 0
+fi
+
+TYPES="feat|fix|patch|balance|perf|assets|refactor|style|docs|test|build|ci|chore|revert"
+SCOPE_RE="(\([a-z0-9][a-z0-9_/-]*\))?"
+BANG_RE="(!)?"
+HEADER_RE="^(${TYPES})${SCOPE_RE}${BANG_RE}: [^[:space:]].*$"
+
+if ! [[ "$FIRST_LINE" =~ $HEADER_RE ]]; then
+    cat >&2 <<EOF
+✖ Ошибка: название коммита не соответствует правилам проекта (Conventional Commits).
+
+  Получено:
+    $FIRST_LINE
+
+  Ожидаемый формат:
+    <type>(<scope>): <description>
+    или
+    <type>: <description>
+
+  Разрешённые типы (<type>):
+    feat     — новая фича / механика / квест / локация
+    fix      — исправление бага (фикс)
+    patch    — мелкий игровой патч / полировка механики
+    balance  — правка игрового баланса (цены, здоровье, тайминги)
+    perf     — оптимизация производительности (FPS, шейдеры)
+    assets   — 3D-модели, текстуры, звуки, озвучка (vo)
+    refactor — рефакторинг кода или сцен без изменения поведения
+    style    — форматирование GDScript-кода
+    docs     — документация (README, AGENTS.md)
+    test     — тесты и тестовые сцены
+    build    — настройки сборки и project.godot
+    ci       — настройки CI/CD
+    chore    — обслуживание репозитория (.gitignore, хуки)
+    revert   — откат изменений
+
+  Примеры для игры Kolhoz:
+    feat(boat): add anchor mechanic near wooden pier
+    fix(player): prevent camera clipping inside treehouse roof
+    patch(garden): adjust hand animation timing during watering
+    balance(shop): tune smartphone arcade score multiplier
+    assets(audio): add ambient evening crickets loop
+
+  Подробные правила: см. AGENTS.md
+EOF
+    exit 1
+fi
+
+# Проверка длины заголовка (рекомендация известных проектов: до 100 символов жёсткий лимит, 72 мягкий)
+HEADER_LEN=${#FIRST_LINE}
+if (( HEADER_LEN > 100 )); then
+    cat >&2 <<EOF
+✖ Ошибка: первая строка коммита слишком длинная (${HEADER_LEN} символов, максимум — 100).
+  Перенесите подробности в тело коммита после пустой строки.
+EOF
+    exit 1
+fi
+
+# Проверка на точку в конце заголовка
+if [[ "$FIRST_LINE" =~ \.$ ]]; then
+    cat >&2 <<EOF
+✖ Ошибка: не ставьте точку в конце первой строки коммита.
+  Получено: $FIRST_LINE
+EOF
+    exit 1
+fi
+
+exit 0

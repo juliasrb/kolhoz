@@ -48,3 +48,14 @@ godot --editor --path /media/projects/game1
 - `Пробел` — прыжок (в воде — всплытие наверх)
 - `Мышь` — поворот камеры
 - `Esc` — освободить / захватить курсор мыши (или закрыть экран телефона)
+
+## Разработка и правила коммитов
+
+В проекте используется стандарт семантических коммитов **Conventional Commits** (`feat`, `fix`, `patch`, `balance`, `perf`, `assets`, `refactor`, `docs` и др.) — подробные правила и список областей (`<scope>`) описаны в `AGENTS.md`.
+
+Для включения локальной проверки коммитов и шаблона сообщения после клонирования выполните:
+
+```bash
+git config core.hooksPath .githooks
+git config commit.template .gitmessage
+```
