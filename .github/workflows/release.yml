@@ -26,7 +26,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Determine version label
         id: ver
@@ -38,7 +38,7 @@ jobs:
           fi
 
       - name: Cache Godot binary and export templates
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cache/godot-ci
@@ -90,7 +90,7 @@ jobs:
           ls -lh "$OUT_EXE"
 
       - name: Upload Windows build artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: windows-exe
           path: dist/*.exe
@@ -101,7 +101,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Determine version label
         id: ver
@@ -113,7 +113,7 @@ jobs:
           fi
 
       - name: Cache Godot binary and export templates
-        uses: actions/cache@v4
+        uses: actions/cache@v6
         with:
           path: |
             ~/.cache/godot-ci
@@ -177,7 +177,11 @@ jobs:
           APPDIR="build/AppDir"
 
           rm -rf "$APPDIR"
-          mkdir -p "$APPDIR/usr/bin" "$APPDIR/usr/share/icons/hicolor/256x256/apps" "$APPDIR/usr/share/applications"
+          mkdir -p \
+            "$APPDIR/usr/bin" \
+            "$APPDIR/usr/share/icons/hicolor/256x256/apps" \
+            "$APPDIR/usr/share/applications" \
+            "$APPDIR/usr/share/metainfo"
 
           cp "$OUT_BIN" "$APPDIR/usr/bin/${APP_SLUG}"
           chmod +x "$APPDIR/usr/bin/${APP_SLUG}"
@@ -201,6 +205,29 @@ jobs:
           EOF
           cp "$APPDIR/${APP_SLUG}.desktop" "$APPDIR/usr/share/applications/${APP_SLUG}.desktop"
 
+          cat <<EOF > "$APPDIR/usr/share/metainfo/${APP_SLUG}.appdata.xml"
+          <?xml version="1.0" encoding="UTF-8"?>
+          <component type="desktop-application">
+            <id>io.github.juliasrb.${APP_SLUG}</id>
+            <metadata_license>CC0-1.0</metadata_license>
+            <project_license>LicenseRef-proprietary</project_license>
+            <name>${GAME_NAME}</name>
+            <summary>3D village adventure game on Godot ${GODOT_VERSION}</summary>
+            <developer id="io.github.juliasrb">
+              <name>juliasrb</name>
+            </developer>
+            <description>
+              <p>3D village adventure game featuring Misha, quests in the garden and village, a sailable rowboat on the lake, and full Russian voiceover.</p>
+            </description>
+            <launchable type="desktop-id">${APP_SLUG}.desktop</launchable>
+            <url type="homepage">https://github.com/juliasrb/kolhoz</url>
+            <provides>
+              <binary>${APP_SLUG}</binary>
+            </provides>
+            <content_rating type="oars-1.1" />
+          </component>
+          EOF
+
           rsvg-convert -w 256 -h 256 icon.svg -o "$APPDIR/${APP_SLUG}.png"
           cp "$APPDIR/${APP_SLUG}.png" "$APPDIR/.DirIcon"
           cp "$APPDIR/${APP_SLUG}.png" "$APPDIR/usr/share/icons/hicolor/256x256/apps/${APP_SLUG}.png"
@@ -216,7 +243,7 @@ jobs:
           ls -lh dist/
 
       - name: Upload Linux build artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: linux-builds
           path: |
@@ -231,7 +258,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout full git history and tags
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
 
@@ -243,7 +270,7 @@ jobs:
           cat RELEASE_NOTES.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: Download build artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           path: release_assets
           merge-multiple: true
@@ -254,7 +281,7 @@ jobs:
           ls -lh release_assets/ CHANGELOG.md RELEASE_NOTES.md
 
       - name: Create GitHub Release with Changelog and Builds
-        uses: softprops/action-gh-release@v2
+        uses: softprops/action-gh-release@v3
         with:
           tag_name: ${{ github.ref_name }}
           name: "${{ env.GAME_NAME }} ${{ github.ref_name }}"
