@@ -4706,7 +4706,7 @@ mesh = SubResource("SphereMesh_1mbgh")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0)
 billboard = 1
 modulate = Color(0.85, 1, 0.78, 1)
-text = "🦠 Плесень на грядках
+text = "🌿 Сорняки на грядках
 [E — убрать]"
 font_size = 36
 outline_size = 9
@@ -4870,7 +4870,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.45, 0)
 billboard = 1
 modulate = Color(1, 0.9, 0.45, 1)
 text = "🌾 Грядка с пшеницей
-[E — взять один стог для бабы Лены]"
+[E — собрать один стог для бабы Лены]"
 font_size = 36
 outline_size = 9
 

@@ -299,7 +299,7 @@ func _begin_garden_hand_work(task_id: String) -> void:
 	match task_id:
 		"mold":
 			spot_pos = mold_spot.global_position
-			title_txt = "🧤 Миша убирает плесень руками..."
+			title_txt = "🧤 Миша убирает сорняки руками..."
 			work_sfx_key = "work_mold"
 			work_vo_key = "work_vo_mold"
 		"plant":
@@ -497,7 +497,7 @@ func _update_interaction_target() -> void:
 			"id": "mold",
 			"pos": mold_spot.global_position,
 			"radius": 3.2,
-			"prompt": "[E] Убрать плесень руками (5 сек)",
+			"prompt": "[E] Убрать сорняки руками (5 сек)",
 			"enabled": vanya_talked and not mold_cleaned,
 		},
 		{
@@ -832,14 +832,14 @@ func _interact_uncle_vanya() -> void:
 				"voice": "vanya",
 				"vo": "vanya_intro_2",
 				"color": Color(0.65, 0.92, 0.58),
-				"text": "«Накопить легко, Миша. Поработай у кого-нибудь в деревне. Например, у меня тут огород весь уже в плесени. Помоги, пожалуйста, милок, а я тебе и дам денег.»",
+				"text": "«Накопить легко, Миша. Поработай у кого-нибудь в деревне. Например, у меня тут огород весь уже в сорняках. Помоги, пожалуйста, милок, а я тебе и дам денег.»",
 			},
 			{
 				"speaker": "Дядя Ваня",
 				"voice": "vanya",
 				"vo": "vanya_intro_3",
 				"color": Color(0.65, 0.92, 0.58),
-				"text": "«Всего лишь полить, добавить новые растения в пустые места и это всё засадить. И ещё я помню, баба Лена печёт хлеб, ей нужна пшеница. Я разрешаю тебе сорвать немного и отдать ей.»",
+				"text": "«Всего лишь полить, добавить новые растения в пустые места и это всё засадить. И ещё я помню, баба Лена печёт хлеб, ей нужна пшеница. Я разрешаю тебе собрать немного и отдать ей.»",
 			},
 			{
 				"speaker": HERO_NAME,
@@ -864,7 +864,7 @@ func _interact_uncle_vanya() -> void:
 				"voice": "misha",
 				"vo": "vanya_pay_1",
 				"color": Color(0.62, 0.85, 1.0),
-				"text": "«Дядя Ваня, я всё сделал: плесень убрал, новые растения в пустые места посадил и весь огород полил!»",
+				"text": "«Дядя Ваня, я всё сделал: сорняки убрал, новые растения в пустые места посадил и весь огород полил!»",
 			},
 			{
 				"speaker": "Дядя Ваня",
@@ -878,7 +878,7 @@ func _interact_uncle_vanya() -> void:
 	elif not vanya_paid:
 		var todo: PackedStringArray = []
 		if not mold_cleaned:
-			todo.append("убрать плесень")
+			todo.append("убрать сорняки")
 		if not plants_planted:
 			todo.append("засадить пустые места")
 		if not garden_watered:
@@ -889,7 +889,7 @@ func _interact_uncle_vanya() -> void:
 				"voice": "vanya",
 				"vo": "vanya_remind",
 				"color": Color(0.65, 0.92, 0.58),
-				"text": "«Заходи в калитку на огород, Миша! Закончи дела на грядках (%s) и возьми один стог пшеницы с грядки для бабы Лены — её синяя изба сразу за моим огородом.»" % ", ".join(todo),
+				"text": "«Заходи в калитку на огород, Миша! Закончи дела на грядках (%s) и собери один стог пшеницы с грядки для бабы Лены — её синяя изба сразу за моим огородом.»" % ", ".join(todo),
 			},
 		]
 		_start_dialogue(reminder)
@@ -942,7 +942,7 @@ func _interact_baba_lena() -> void:
 				"voice": "lena",
 				"vo": "lena_need_wheat",
 				"color": Color(1.0, 0.78, 0.58),
-				"text": "«Здравствуй, Мишенька! Мне для хлеба пшеница ой как нужна. Возьми один стог пшеницы с новой грядки на огороде дяди Вани и приноси мне!»",
+				"text": "«Здравствуй, Мишенька! Мне для хлеба пшеница ой как нужна. Собери один стог пшеницы с новой грядки на огороде дяди Вани и приноси мне!»",
 			},
 		]
 		_start_dialogue(need_wheat_lines)
@@ -1041,7 +1041,7 @@ func _check_garden_just_finished() -> void:
 				"voice": "misha",
 				"vo": "misha_garden_done",
 				"color": Color(0.62, 0.85, 1.0),
-				"text": "«Отлично! Плесень убрал, пустые места засадил и весь огород полил. Пойду скажу дяде Ване и заберу 70 рублей!»",
+				"text": "«Отлично! Сорняки убрал, пустые места засадил и весь огород полил. Пойду скажу дяде Ване и заберу 70 рублей!»",
 			},
 		]
 		_start_dialogue(done_lines)
@@ -1143,7 +1143,7 @@ func _update_hud() -> void:
 				parts.append("Огород (%d/3)" % done_cnt)
 		if not lena_paid:
 			if not wheat_picked:
-				parts.append("Взять 1 стог пшеницы с грядки")
+				parts.append("Собрать 1 стог пшеницы с грядки")
 			else:
 				parts.append("Отнести стог пшеницы бабе Лене (30 ₽)")
 		task_text = "📋 " + "  •  ".join(parts)
