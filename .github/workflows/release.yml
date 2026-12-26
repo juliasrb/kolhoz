@@ -242,6 +242,15 @@ jobs:
         run: |
           chmod +x ./tools/generate_changelog.sh
           ./tools/generate_changelog.sh "${GITHUB_REF_NAME}" --title "${GITHUB_REF_NAME}" > RELEASE_NOTES.md
+          REPO_URL="${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}"
+          cat <<EOF >> RELEASE_NOTES.md
+
+          ---
+          ### 📥 Постоянные ссылки на последнюю версию
+          - 🪟 **Windows (.exe):** ${REPO_URL}/releases/latest/download/${GAME_NAME}-windows-x86_64.exe
+          - 🐧 **Linux (.AppImage):** ${REPO_URL}/releases/latest/download/${GAME_NAME}-linux-x86_64.AppImage
+          - 🐧 **Linux (исполняемый файл x86_64):** ${REPO_URL}/releases/latest/download/${GAME_NAME}-linux-x86_64
+          EOF
           ./tools/generate_changelog.sh --full CHANGELOG.md
           cat RELEASE_NOTES.md >> "$GITHUB_STEP_SUMMARY"
 

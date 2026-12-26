@@ -1,15 +1,19 @@
 # Kolhoz
 
+[![Последний релиз](https://img.shields.io/github/v/release/juliasrb/kolhoz?label=%D0%9F%D0%BE%D1%81%D0%BB%D0%B5%D0%B4%D0%BD%D0%B8%D0%B9%20%D1%80%D0%B5%D0%BB%D0%B8%D0%B7)](https://github.com/juliasrb/kolhoz/releases/latest)
+[![Скачать для Windows (.exe)](https://img.shields.io/badge/Windows-Скачать_.exe-0078D6?logo=windows&logoColor=white)](https://github.com/juliasrb/kolhoz/releases/latest/download/Kolhoz-windows-x86_64.exe)
+[![Скачать для Linux (.AppImage)](https://img.shields.io/badge/Linux-Скачать_.AppImage-FCC624?logo=linux&logoColor=black)](https://github.com/juliasrb/kolhoz/releases/latest/download/Kolhoz-linux-x86_64.AppImage)
+
 3D-игра (с гибридными 2D/3D-элементами и полной русской озвучкой) на **Godot Engine 4.8**.
 
 ## Скачать последнюю версию
 
-Постоянные ссылки, которые всегда отдают файлы самого свежего релиза:
+Постоянные прямые ссылки (всегда скачивают самую свежую версию после любого обновления):
 
-- **Windows (`.exe`):** https://github.com/juliasrb/kolhoz/releases/latest/download/Kolhoz-windows-x86_64.exe
-- **Linux (`.AppImage`):** https://github.com/juliasrb/kolhoz/releases/latest/download/Kolhoz-linux-x86_64.AppImage
-- **Linux (исполняемый файл `x86_64`):** https://github.com/juliasrb/kolhoz/releases/latest/download/Kolhoz-linux-x86_64
-- **Страница последнего релиза и список изменений:** https://github.com/juliasrb/kolhoz/releases/latest
+- 🪟 **Windows (`exe`):** [Kolhoz-windows-x86_64.exe](https://github.com/juliasrb/kolhoz/releases/latest/download/Kolhoz-windows-x86_64.exe)
+- 🐧 **Linux (`AppImage`):** [Kolhoz-linux-x86_64.AppImage](https://github.com/juliasrb/kolhoz/releases/latest/download/Kolhoz-linux-x86_64.AppImage)
+- 🐧 **Linux (исполняемый файл `x86_64`):** [Kolhoz-linux-x86_64](https://github.com/juliasrb/kolhoz/releases/latest/download/Kolhoz-linux-x86_64)
+- 📦 **Страница последнего релиза и список изменений:** [github.com/juliasrb/kolhoz/releases/latest](https://github.com/juliasrb/kolhoz/releases/latest)
 
 ## Сюжет и геймплей
 
