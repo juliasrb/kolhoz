@@ -5,11 +5,6 @@ on:
     tags:
       - "v[0-9]+.[0-9]+.[0-9]+"
   workflow_dispatch:
-    inputs:
-      version_label:
-        description: "Метка версии для тестовой сборки (например, v0.0.0-test)"
-        required: false
-        default: "dev"
 
 permissions:
   contents: write
@@ -27,15 +22,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-
-      - name: Determine version label
-        id: ver
-        run: |
-          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
-            echo "version=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
-          else
-            echo "version=${{ inputs.version_label || 'dev' }}" >> "$GITHUB_OUTPUT"
-          fi
 
       - name: Cache Godot binary and export templates
         uses: actions/cache@v6
@@ -83,7 +69,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          OUT_EXE="dist/${GAME_NAME}-${{ steps.ver.outputs.version }}-windows-x86_64.exe"
+          OUT_EXE="dist/${GAME_NAME}-windows-x86_64.exe"
           godot --headless --import
           godot --headless --export-release "Windows Desktop" "$OUT_EXE"
           test -s "$OUT_EXE"
@@ -93,7 +79,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: windows-exe
-          path: dist/*.exe
+          path: dist/${{ env.GAME_NAME }}-windows-x86_64.exe
           if-no-files-found: error
 
   build-linux:
@@ -102,15 +88,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v7
-
-      - name: Determine version label
-        id: ver
-        run: |
-          if [[ "${GITHUB_REF}" == refs/tags/* ]]; then
-            echo "version=${GITHUB_REF_NAME}" >> "$GITHUB_OUTPUT"
-          else
-            echo "version=${{ inputs.version_label || 'dev' }}" >> "$GITHUB_OUTPUT"
-          fi
 
       - name: Cache Godot binary and export templates
         uses: actions/cache@v6
@@ -161,7 +138,7 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p dist
-          OUT_BIN="dist/${GAME_NAME}-${{ steps.ver.outputs.version }}-linux-x86_64"
+          OUT_BIN="dist/${GAME_NAME}-linux-x86_64"
           godot --headless --import
           godot --headless --export-release "Linux" "$OUT_BIN"
           chmod +x "$OUT_BIN"
@@ -171,9 +148,8 @@ jobs:
       - name: Package Linux AppImage
         run: |
           set -euo pipefail
-          VER="${{ steps.ver.outputs.version }}"
-          OUT_BIN="dist/${GAME_NAME}-${VER}-linux-x86_64"
-          OUT_APPIMAGE="dist/${GAME_NAME}-${VER}-linux-x86_64.AppImage"
+          OUT_BIN="dist/${GAME_NAME}-linux-x86_64"
+          OUT_APPIMAGE="dist/${GAME_NAME}-linux-x86_64.AppImage"
           APPDIR="build/AppDir"
 
           rm -rf "$APPDIR"
@@ -247,8 +223,8 @@ jobs:
         with:
           name: linux-builds
           path: |
-            dist/*-linux-x86_64
-            dist/*-linux-x86_64.AppImage
+            dist/${{ env.GAME_NAME }}-linux-x86_64
+            dist/${{ env.GAME_NAME }}-linux-x86_64.AppImage
           if-no-files-found: error
 
   publish-release:
@@ -289,7 +265,7 @@ jobs:
           draft: false
           prerelease: false
           files: |
-            release_assets/*-windows-x86_64.exe
-            release_assets/*-linux-x86_64.AppImage
-            release_assets/*-linux-x86_64
+            release_assets/${{ env.GAME_NAME }}-windows-x86_64.exe
+            release_assets/${{ env.GAME_NAME }}-linux-x86_64.AppImage
+            release_assets/${{ env.GAME_NAME }}-linux-x86_64
             CHANGELOG.md

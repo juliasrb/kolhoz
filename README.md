@@ -2,6 +2,15 @@
 
 3D-игра (с гибридными 2D/3D-элементами и полной русской озвучкой) на **Godot Engine 4.8**.
 
+## Скачать последнюю версию
+
+Постоянные ссылки, которые всегда отдают файлы самого свежего релиза:
+
+- **Windows (`.exe`):** https://github.com/juliasrb/kolhoz/releases/latest/download/Kolhoz-windows-x86_64.exe
+- **Linux (`.AppImage`):** https://github.com/juliasrb/kolhoz/releases/latest/download/Kolhoz-linux-x86_64.AppImage
+- **Linux (исполняемый файл `x86_64`):** https://github.com/juliasrb/kolhoz/releases/latest/download/Kolhoz-linux-x86_64
+- **Страница последнего релиза и список изменений:** https://github.com/juliasrb/kolhoz/releases/latest
+
 ## Сюжет и геймплей
 
 Главный герой — деревенский мальчик **Миша** (у игрока есть динамическая 3D-тень на земле, повторяющая движения рук и ног при ходьбе и беге).
@@ -77,5 +86,5 @@ git config commit.template .gitmessage
 
 При отправке тега `v*.*.*` в GitHub автоматически запускается пайплайн `.github/workflows/release.yml`:
 - формирует релизный **Changelog** по истории коммитов между тегами;
-- собирает игру для **Windows** (`Kolhoz-vX.Y.Z-windows-x86_64.exe`) и **Linux** (`Kolhoz-vX.Y.Z-linux-x86_64.AppImage` и автономный исполняемый файл `Kolhoz-vX.Y.Z-linux-x86_64`);
+- собирает игру для **Windows** (`Kolhoz-windows-x86_64.exe`) и **Linux** (`Kolhoz-linux-x86_64.AppImage` и автономный исполняемый файл `Kolhoz-linux-x86_64`) с постоянными именами файлов для ссылок `releases/latest/download/...`;
 - публикует **GitHub Release** с готовым списком изменений и файлами сборок.

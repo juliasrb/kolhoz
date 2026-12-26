@@ -105,6 +105,6 @@ docs: add semantic commit guidelines and git hook setup instructions
 
 При пуше тега вида `vX.Y.Z` автоматически запускается GitHub Actions workflow `.github/workflows/release.yml`, который:
 - формирует релизный Changelog по коммитам между тегами (`./tools/generate_changelog.sh`) и полный `CHANGELOG.md`;
-- экспортирует проект Godot 4.8 (по пресетам `export_presets.cfg`) для **Windows** (`Kolhoz-vX.Y.Z-windows-x86_64.exe` со встроенным `.pck`) и **Linux** (`Kolhoz-vX.Y.Z-linux-x86_64.AppImage` + автономный исполняемый файл `Kolhoz-vX.Y.Z-linux-x86_64`);
+- экспортирует проект Godot 4.8 (по пресетам `export_presets.cfg`) для **Windows** (`Kolhoz-windows-x86_64.exe` со встроенным `.pck`) и **Linux** (`Kolhoz-linux-x86_64.AppImage` + автономный исполняемый файл `Kolhoz-linux-x86_64`);
 - создаёт GitHub Release для тега с сгенерированным описанием изменений и прикреплёнными сборками.
 
