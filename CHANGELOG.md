@@ -3,6 +3,12 @@
 Все заметные изменения проекта **Kolhoz** документируются в этом файле.
 Формат основан на [Conventional Commits](https://www.conventionalcommits.org/) и [Semantic Versioning](https://semver.org/).
 
+## v0.1.2 (2026-12-27)
+
+### ♻️ Прочие изменения (Maintenance)
+
+- **release**: align AppImage metainfo and desktop IDs with component ID (`0c591d9`)
+
 ## v0.1.1 (2026-12-26)
 
 ### 🔧 Патчи и баланс (Patches & Balance)
@@ -14,6 +20,7 @@
 - **release**: add latest download badges and release notes links (`2c99920`)
 - **release**: use fixed asset names for permanent latest download links (`410f60a`)
 - **actions**: bump GitHub Actions to Node 24 and add AppStream metadata (`85e6501`)
+
 
 ## v0.1.0 (2026-12-26)
 
