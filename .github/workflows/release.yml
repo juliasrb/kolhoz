@@ -151,6 +151,13 @@ jobs:
           OUT_BIN="dist/${GAME_NAME}-linux-x86_64"
           OUT_APPIMAGE="dist/${GAME_NAME}-linux-x86_64.AppImage"
           APPDIR="build/AppDir"
+          APP_ID="io.github.juliasrb.${APP_SLUG}"
+          if [[ "${GITHUB_REF_NAME:-}" =~ ^v([0-9]+\.[0-9]+\.[0-9]+)$ ]]; then
+            REL_VER="${BASH_REMATCH[1]}"
+          else
+            REL_VER="0.0.0"
+          fi
+          REL_DATE="$(date -u +%Y-%m-%d)"
 
           rm -rf "$APPDIR"
           mkdir -p \
@@ -169,22 +176,22 @@ jobs:
           EOF
           chmod +x "$APPDIR/AppRun"
 
-          cat <<EOF > "$APPDIR/${APP_SLUG}.desktop"
+          cat <<EOF > "$APPDIR/${APP_ID}.desktop"
           [Desktop Entry]
           Type=Application
           Name=${GAME_NAME}
           Comment=3D village adventure game on Godot ${GODOT_VERSION}
           Exec=${APP_SLUG}
-          Icon=${APP_SLUG}
+          Icon=${APP_ID}
           Terminal=false
           Categories=Game;AdventureGame;
           EOF
-          cp "$APPDIR/${APP_SLUG}.desktop" "$APPDIR/usr/share/applications/${APP_SLUG}.desktop"
+          cp "$APPDIR/${APP_ID}.desktop" "$APPDIR/usr/share/applications/${APP_ID}.desktop"
 
-          cat <<EOF > "$APPDIR/usr/share/metainfo/${APP_SLUG}.appdata.xml"
+          cat <<EOF > "$APPDIR/usr/share/metainfo/${APP_ID}.appdata.xml"
           <?xml version="1.0" encoding="UTF-8"?>
           <component type="desktop-application">
-            <id>io.github.juliasrb.${APP_SLUG}</id>
+            <id>${APP_ID}</id>
             <metadata_license>CC0-1.0</metadata_license>
             <project_license>LicenseRef-proprietary</project_license>
             <name>${GAME_NAME}</name>
@@ -195,18 +202,21 @@ jobs:
             <description>
               <p>3D village adventure game featuring Misha, quests in the garden and village, a sailable rowboat on the lake, and full Russian voiceover.</p>
             </description>
-            <launchable type="desktop-id">${APP_SLUG}.desktop</launchable>
+            <launchable type="desktop-id">${APP_ID}.desktop</launchable>
             <url type="homepage">https://github.com/juliasrb/kolhoz</url>
             <provides>
               <binary>${APP_SLUG}</binary>
             </provides>
+            <releases>
+              <release version="${REL_VER}" date="${REL_DATE}" />
+            </releases>
             <content_rating type="oars-1.1" />
           </component>
           EOF
 
-          rsvg-convert -w 256 -h 256 icon.svg -o "$APPDIR/${APP_SLUG}.png"
-          cp "$APPDIR/${APP_SLUG}.png" "$APPDIR/.DirIcon"
-          cp "$APPDIR/${APP_SLUG}.png" "$APPDIR/usr/share/icons/hicolor/256x256/apps/${APP_SLUG}.png"
+          rsvg-convert -w 256 -h 256 icon.svg -o "$APPDIR/${APP_ID}.png"
+          cp "$APPDIR/${APP_ID}.png" "$APPDIR/.DirIcon"
+          cp "$APPDIR/${APP_ID}.png" "$APPDIR/usr/share/icons/hicolor/256x256/apps/${APP_ID}.png"
 
           curl -fL --retry 3 \
             -o /tmp/appimagetool \
